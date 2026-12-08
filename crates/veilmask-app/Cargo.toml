@@ -6,6 +6,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+build = "build.rs"
 
 [[bin]]
 name = "veilmask"
@@ -22,3 +23,7 @@ eframe = "0.38"
 egui = "0.38"
 arboard = "3.7"
 rfd = "0.18"
+
+# Embeds the .exe icon and version info on Windows (build.rs).
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1.34"

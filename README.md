@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/banner.png" alt="veilmask — Mask secrets and personal data in text, images and video. 100% offline." width="100%"></p>
+
 # veilmask
 
 **テキスト・画像・動画に写り込んだシークレットや個人情報を、完全ローカルで自動マスクするデスクトップアプリ**（Windows / macOS / Linux、Rust 製）
@@ -67,6 +69,16 @@ veilmask-cli spec                       # マシン性能と有効な機能
 - 処理は「解析 → 書き出し → 書き出したファイルを再 OCR して検証」の順に進み、検証で見つかった取りこぼしは自動で修正して再書き出しします。仕組みは [docs/DESIGN.md](docs/DESIGN.md) を参照してください。
 - マスクは不透明な塗りつぶしです。シークレットはモザイク設定でも必ず塗りつぶします（モザイクやぼかしは復元される恐れがあるため）。
 
+### Linux でアプリメニューに登録する（任意）
+
+展開したフォルダで次を実行すると、アプリ一覧にアイコン付きで表示されます。
+
+```sh
+mkdir -p ~/.local/share/applications ~/.local/share/icons/hicolor/512x512/apps
+sed "s|^Exec=veilmask|Exec=$PWD/veilmask|" veilmask.desktop > ~/.local/share/applications/veilmask.desktop
+cp veilmask.png ~/.local/share/icons/hicolor/512x512/apps/veilmask.png
+```
+
 ### macOS / Windows の初回起動
 
 コード署名をしていないため、初回は警告が出ます。
@@ -96,4 +108,4 @@ scripts/e2e.sh target/release/veilmask-cli   # 動画の E2E テスト (ffmpeg, 
 
 ## ライセンス
 
-MIT OR Apache-2.0。同梱物のライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+MIT OR Apache-2.0。アイコン・ロゴなどの素材とその出典は [assets/README.md](assets/README.md)、同梱物のライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
