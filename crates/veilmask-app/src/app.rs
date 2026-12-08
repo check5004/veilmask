@@ -10,7 +10,7 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use veilmask_core::imaging::{self, MaskOp};
 use veilmask_core::spec::Capabilities;
-use veilmask_core::{Class, Engine, ImageStyle, Profile, Rect, TextStyle, UserConfig};
+use veilmask_core::{AlwaysMask, Class, Engine, ImageStyle, Profile, Rect, TextStyle, UserConfig};
 use veilmask_ocr::PaddleOcr;
 use veilmask_video::{ManualMask, Stage, VideoOptions, ffmpeg};
 
@@ -44,6 +44,8 @@ pub struct App {
     /// Set by Ctrl+S / Ctrl+C and consumed by the current editor.
     shortcut_save: bool,
     shortcut_copy: bool,
+    /// Editable contents of the always-mask word list.
+    always_mask_text: String,
 }
 
 impl App {
@@ -87,6 +89,9 @@ impl App {
             history: History::default(),
             shortcut_save: false,
             shortcut_copy: false,
+            always_mask_text: AlwaysMask::default_path()
+                .and_then(|p| std::fs::read_to_string(p).ok())
+                .unwrap_or_default(),
         };
         // Files given on the command line (also "Open with" from the OS).
         for arg in std::env::args_os().skip(1) {
@@ -507,6 +512,16 @@ impl App {
                     changed = true;
                 }
             }
+            changed |= ui
+                .checkbox(
+                    &mut self.profile.mask_all_text,
+                    egui::RichText::new("すべての文字を隠す").strong(),
+                )
+                .on_hover_text(
+                    "OCR で見つかった文字をすべて隠します。チャットやメール一覧のように、\n\
+                     名前やメッセージをルールでは見分けられない画面向けです。",
+                )
+                .changed();
             ui.separator();
             egui::ComboBox::from_id_salt("text_style")
                 .selected_text(match self.profile.text_style {
@@ -586,6 +601,19 @@ impl App {
                             }
                         }
                     });
+                ui.separator();
+                ui.label(egui::RichText::new("常に隠す語句").strong())
+                    .on_hover_text("自分や家族の名前・ふりがな・住所・会社名など。どのプロファイルでも必ず隠します。");
+                ui.small("1行に1つ (自分の名前・フリガナ・住所・会社名など)");
+                ui.add(
+                    egui::TextEdit::multiline(&mut self.always_mask_text)
+                        .desired_rows(4)
+                        .hint_text("山田 太郎\nヤマダ タロウ\n○○市△△町"),
+                );
+                if ui.button("保存して反映").clicked() {
+                    self.save_always_mask();
+                }
+                ui.separator();
                 if let Some(p) = &self.config_path {
                     ui.small(format!(
                         "独自ルール (会員IDなど) は設定ファイルに追加できます:\n{}",
@@ -602,6 +630,19 @@ impl App {
         if changed {
             self.profile_changed();
         }
+    }
+
+    fn save_always_mask(&mut self) {
+        let words = AlwaysMask::parse(&self.always_mask_text);
+        if let Some(path) = AlwaysMask::default_path()
+            && let Err(e) = AlwaysMask::save(&path, &self.always_mask_text)
+        {
+            self.config_error = Some(format!("保存できませんでした: {e}"));
+            return;
+        }
+        self.engine.set_always_mask(&words);
+        self.status = format!("常に隠す語句を {} 件反映しました", words.len());
+        self.profile_changed();
     }
 
     fn reload_config(&mut self) {

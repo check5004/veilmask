@@ -3,7 +3,7 @@
 use crate::class::Class;
 use crate::profile::{Profile, TextStyle};
 use crate::rules::Rule;
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::sync::Arc;
 
 /// A sensitive span in a text (byte offsets, always on char boundaries).
@@ -14,12 +14,16 @@ pub struct Finding {
     pub class: Class,
     pub rule_id: Arc<str>,
     pub rule_name: Arc<str>,
+    /// Found by a broad catch-all rule.
+    pub fallback: bool,
 }
 
 /// Runs the active rules of a profile over text.
 #[derive(Debug, Clone)]
 pub struct Scanner {
     rules: Vec<Rule>,
+    classes: BTreeSet<Class>,
+    all_text: bool,
 }
 
 impl Scanner {
@@ -31,7 +35,20 @@ impl Scanner {
                 .filter(|r| profile.is_active(r))
                 .cloned()
                 .collect(),
+            classes: profile.classes.clone(),
+            all_text: profile.mask_all_text,
         }
+    }
+
+    /// Whether the profile masks `class`. Layout heuristics (address blocks,
+    /// form fields, …) only add regions of classes the profile masks.
+    pub fn masks_class(&self, class: Class) -> bool {
+        self.classes.contains(&class)
+    }
+
+    /// Whether every OCR line is to be masked.
+    pub fn masks_all_text(&self) -> bool {
+        self.all_text
     }
 
     pub fn rules(&self) -> &[Rule] {
@@ -39,7 +56,7 @@ impl Scanner {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.rules.is_empty()
+        self.rules.is_empty() && !self.all_text
     }
 
     /// Find all sensitive spans. Overlapping spans are merged into one span
@@ -55,6 +72,7 @@ impl Scanner {
                     class: rule.class,
                     rule_id: rule.id.clone(),
                     rule_name: rule.name.clone(),
+                    fallback: rule.fallback,
                 });
             }
         }
@@ -70,10 +88,13 @@ fn merge_overlaps(mut all: Vec<Finding>) -> Vec<Finding> {
             && f.start < last.end
         {
             last.end = last.end.max(f.end);
-            if f.class.severity() < last.class.severity() {
+            let more_severe = f.class.severity() < last.class.severity();
+            let more_specific = f.class == last.class && last.fallback && !f.fallback;
+            if more_severe || more_specific {
                 last.class = f.class;
                 last.rule_id = f.rule_id;
                 last.rule_name = f.rule_name;
+                last.fallback = f.fallback;
             }
             continue;
         }

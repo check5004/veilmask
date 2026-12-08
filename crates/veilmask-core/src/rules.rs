@@ -42,6 +42,11 @@ pub struct RuleSpec {
     /// When false the rule is only active if a profile enables it explicitly.
     #[serde(default = "default_true", skip_serializing_if = "is_true")]
     pub default_enabled: bool,
+    /// A broad catch-all rule (long numbers, mixed IDs, …). When it overlaps
+    /// a more specific rule of the same class, the specific rule names the
+    /// finding.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub fallback: bool,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -65,6 +70,7 @@ pub struct Rule {
     pub name: Arc<str>,
     pub class: Class,
     pub default_enabled: bool,
+    pub fallback: bool,
     regex: Regex,
     group: usize,
     validator: Option<Validator>,
@@ -101,6 +107,7 @@ impl Rule {
             name: spec.name.as_str().into(),
             class: spec.class,
             default_enabled: spec.default_enabled,
+            fallback: spec.fallback,
             regex,
             group: spec.group.unwrap_or(0),
             validator: spec.validator,
@@ -135,6 +142,8 @@ impl Rule {
             Some(Validator::Luhn) => validators::luhn(s),
             Some(Validator::MyNumber) => validators::my_number(s),
             Some(Validator::Entropy) => validators::looks_random(s, self.min_entropy),
+            Some(Validator::MixedAlnum) => validators::mixed_alnum(s),
+            Some(Validator::HonorificName) => validators::honorific_name(s),
         }
     }
 }
@@ -284,6 +293,9 @@ mod tests {
             hits("name_with_honorific", "山田 太郎様へ"),
             ["山田 太郎様"]
         );
+        assert_eq!(hits("name_with_honorific", "架さん、皆さん"), ["架さん"]);
+        assert!(hits("name_with_honorific", "お客様番号").is_empty());
+        assert_eq!(hits("name_with_honorific", "架空さん"), ["架空さん"]);
         assert_eq!(
             hits("address_jp", "東京都千代田区丸の内1-1-1 に送付"),
             ["東京都千代田区丸の内1-1-1"]
@@ -301,6 +313,62 @@ mod tests {
     }
 
     #[test]
+    fn broad_rules() {
+        // All values below are made up.
+        assert_eq!(
+            hits("long_number", "No. 123456789 / 111-2222222-3333333"),
+            ["123456789", "111-2222222-3333333"]
+        );
+        assert_eq!(hits("number_only_line", "  4821 "), ["4821"]);
+        assert!(hits("number_only_line", "残り 4821 件").is_empty());
+        assert_eq!(hits("mixed_id", "user taro2024 and abc"), ["taro2024"]);
+        assert_eq!(
+            hits("key_fragment", "Prod key (a1f) / 本番（9cd）"),
+            ["a1f", "9cd"]
+        );
+        assert_eq!(
+            hits("masked_value_tail", "••••••••••••Ab3xZ9 / Card •••• 1234"),
+            ["Ab3xZ9", "1234"]
+        );
+        assert_eq!(hits("card_last4", "Example Mastercard …· 4321"), ["4321"]);
+        assert_eq!(
+            hits("url", "see example.com/u/someone now"),
+            ["example.com/u/someone"]
+        );
+        assert_eq!(hits("handle", "by @some_user, not a@b.c"), ["@some_user"]);
+        assert_eq!(hits("name_common_surname", "佐藤太郎"), ["佐藤太郎"]);
+        assert_eq!(
+            hits("name_common_surname", "担当: 高橋 花子"),
+            ["高橋 花子"]
+        );
+        assert!(hits("name_common_surname", "関連商品").is_empty());
+        assert_eq!(hits("name_spaced_line", "架空 太郎"), ["架空 太郎"]);
+        assert_eq!(hits("city_town", "架空市見本町 1-2"), ["架空市見本町"]);
+        assert_eq!(hits("prefecture", "神奈川県"), ["神奈川県"]);
+        assert_eq!(
+            hits(
+                "date",
+                "2025/01/02 2025年1月2日 03/04/2025 Jan 5, 2025 金曜日"
+            ),
+            [
+                "2025/01/02",
+                "2025年1月2日",
+                "03/04/2025",
+                "Jan 5, 2025",
+                "金曜日"
+            ]
+        );
+        assert_eq!(
+            hits("time", "12:34:56 3:07 PM GMT+9 7 days ago"),
+            ["12:34:56", "3:07 PM", "GMT+9", "7 days ago"]
+        );
+        assert_eq!(
+            hits("money", "¥1,234 $0.50 < $0.001 -￥99 300円 1,000,000"),
+            ["¥1,234", "$0.50", "< $0.001", "-￥99", "300円", "1,000,000"]
+        );
+    }
+
+    #[test]
     fn keywords_rule() {
         let spec = RuleSpec {
             id: "customers".into(),
@@ -314,6 +382,7 @@ mod tests {
             min_entropy: None,
             case_insensitive: false,
             default_enabled: true,
+            fallback: false,
         };
         let r = Rule::compile(&spec).unwrap();
         let m = r.find_all("担当: 山田太郎");

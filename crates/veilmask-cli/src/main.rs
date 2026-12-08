@@ -24,6 +24,9 @@ struct Cli {
     /// Profile id (see `veilmask-cli rules`).
     #[arg(long, short, global = true, default_value = "ai_upload")]
     profile: String,
+    /// Mask every piece of text the OCR finds (images and videos).
+    #[arg(long, global = true)]
+    all_text: bool,
     #[command(subcommand)]
     cmd: Cmd,
 }
@@ -154,10 +157,11 @@ fn main() -> Result<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("warn")).init();
     let cli = Cli::parse();
     let engine = Engine::load(cli.config.as_deref())?;
-    let profile: Profile = engine
+    let mut profile: Profile = engine
         .profile(&cli.profile)
         .cloned()
         .with_context(|| format!("unknown profile `{}`", cli.profile))?;
+    profile.mask_all_text |= cli.all_text;
 
     match cli.cmd {
         Cmd::Text { input, output } => {

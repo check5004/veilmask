@@ -12,6 +12,59 @@ pub enum Validator {
     /// Shannon entropy per character must reach `min_entropy`, and the string
     /// must mix letters and digits.
     Entropy,
+    /// Must contain both an ASCII letter and a digit (IDs such as `user42`).
+    MixedAlnum,
+    /// A name with an honorific, but not a common word such as "皆さん" or
+    /// "お客様".
+    HonorificName,
+}
+
+/// Words that end in an honorific but are not names.
+const NOT_NAMES: &[&str] = &[
+    "皆",
+    "客",
+    "奥",
+    "神",
+    "王",
+    "殿",
+    "皇",
+    "仏",
+    "各",
+    "貴",
+    "先",
+    "今",
+    "同",
+    "様",
+    "お客",
+    "お疲れ",
+    "ご苦労",
+    "ご馳走",
+    "お世話",
+    "お互い",
+    "皆々",
+    "王子",
+    "姫",
+    "社長",
+    "部長",
+    "課長",
+    "先生",
+];
+
+pub fn honorific_name(s: &str) -> bool {
+    let core = ["さま", "さん", "くん", "様", "樣", "殿", "氏", "君"]
+        .iter()
+        .find_map(|h| s.strip_suffix(h))
+        .unwrap_or(s)
+        .trim();
+    !core.is_empty()
+        && !NOT_NAMES
+            .iter()
+            .any(|w| core == *w || core.ends_with(&format!("お{w}")))
+}
+
+/// Both an ASCII letter and an ASCII digit occur.
+pub fn mixed_alnum(s: &str) -> bool {
+    s.chars().any(|c| c.is_ascii_alphabetic()) && s.chars().any(|c| c.is_ascii_digit())
 }
 
 fn digits(s: &str) -> Vec<u32> {

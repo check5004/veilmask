@@ -8,6 +8,7 @@ pub mod class;
 pub mod engine;
 pub mod geometry;
 pub mod imaging;
+pub mod layout;
 pub mod ocr;
 pub mod profile;
 pub mod rules;
@@ -16,7 +17,7 @@ pub mod text;
 pub mod validators;
 
 pub use class::Class;
-pub use engine::{Engine, UserConfig};
+pub use engine::{AlwaysMask, Engine, UserConfig};
 pub use geometry::Rect;
 pub use ocr::{Detection, OcrLine, TextLocator};
 pub use profile::{ImageStyle, Profile, TextStyle};

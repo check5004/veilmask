@@ -5,6 +5,7 @@
 
 use crate::class::Class;
 use crate::geometry::Rect;
+use crate::layout::{self, LineHit};
 use crate::text::Scanner;
 use image::RgbImage;
 use std::sync::Arc;
@@ -67,19 +68,43 @@ impl Default for MapOptions {
 }
 
 /// Scan OCR lines and return the pixel regions to mask.
+///
+/// Rules run on each line; layout heuristics (form labels, address blocks,
+/// table columns, repeated names) then add what the rules alone miss.
 pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<Detection> {
-    let mut out = Vec::new();
-    for line in lines {
+    let mut hits = Vec::new();
+    for (i, line) in lines.iter().enumerate() {
         for f in scanner.scan(&line.text) {
-            let rect = span_rect(line, f.start, f.end);
-            out.push(Detection {
-                rect: pad(rect, line.bbox.h, opt),
+            hits.push(LineHit {
+                line: i,
+                start: f.start,
+                end: f.end,
                 class: f.class,
                 rule_id: f.rule_id,
                 rule_name: f.rule_name,
             });
         }
     }
+    let extra = layout::layout_hits(scanner, lines, &hits);
+    let mut out: Vec<Detection> = hits
+        .into_iter()
+        .chain(extra)
+        .filter(|x| x.end > x.start || lines[x.line].text.is_empty())
+        .map(|x| {
+            let line = &lines[x.line];
+            let rect = if line.text.is_empty() {
+                line.bbox
+            } else {
+                span_rect(line, x.start, x.end)
+            };
+            Detection {
+                rect: pad(rect, line.bbox.h, opt),
+                class: x.class,
+                rule_id: x.rule_id,
+                rule_name: x.rule_name,
+            }
+        })
+        .collect();
     if opt.join_adjacent_lines {
         out.extend(detect_wrapped(scanner, lines, opt));
     }

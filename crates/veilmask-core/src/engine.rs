@@ -72,6 +72,40 @@ impl UserConfig {
     }
 }
 
+/// Words the user always wants hidden (own name, address, company, …), one
+/// per line in `<config dir>/veilmask/always_mask.txt`. Lines starting with
+/// `#` are comments.
+pub struct AlwaysMask;
+
+impl AlwaysMask {
+    pub const RULE_ID: &'static str = "always_mask";
+
+    pub fn default_path() -> Option<PathBuf> {
+        dirs::config_dir().map(|d| d.join("veilmask").join("always_mask.txt"))
+    }
+
+    pub fn parse(text: &str) -> Vec<String> {
+        text.lines()
+            .map(str::trim)
+            .filter(|l| !l.is_empty() && !l.starts_with('#'))
+            .map(str::to_owned)
+            .collect()
+    }
+
+    pub fn load(path: &Path) -> Vec<String> {
+        std::fs::read_to_string(path)
+            .map(|t| AlwaysMask::parse(&t))
+            .unwrap_or_default()
+    }
+
+    pub fn save(path: &Path, text: &str) -> std::io::Result<()> {
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        std::fs::write(path, text)
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct Engine {
     pub specs: Vec<RuleSpec>,
@@ -114,9 +148,55 @@ impl Engine {
             Some(p) => Some(p.to_owned()),
             None => UserConfig::default_path().filter(|p| p.exists()),
         };
-        match path {
-            Some(p) => Engine::with_config(&UserConfig::load(&p)?),
-            None => Ok(Engine::builtin()),
+        let mut engine = match path {
+            Some(p) => Engine::with_config(&UserConfig::load(&p)?)?,
+            None => Engine::builtin(),
+        };
+        if let Some(w) = AlwaysMask::default_path() {
+            engine.set_always_mask(&AlwaysMask::load(&w));
+        }
+        Ok(engine)
+    }
+
+    /// Add (or replace) the rule that hides the user's own word list. The
+    /// rule is personal information and also active under profiles that do
+    /// not mask that class, because the user asked for these words
+    /// explicitly.
+    pub fn set_always_mask(&mut self, words: &[String]) {
+        self.rules.retain(|r| r.id.as_ref() != AlwaysMask::RULE_ID);
+        self.specs.retain(|r| r.id != AlwaysMask::RULE_ID);
+        // OCR often drops the space inside a name: match both spellings.
+        let mut words: Vec<String> = words
+            .iter()
+            .map(|w| w.trim().to_string())
+            .filter(|w| !w.is_empty())
+            .collect();
+        let joined: Vec<String> = words
+            .iter()
+            .filter(|w| w.contains([' ', '　']))
+            .map(|w| w.replace([' ', '　'], ""))
+            .collect();
+        words.extend(joined);
+        if words.is_empty() {
+            return;
+        }
+        let spec = RuleSpec {
+            id: AlwaysMask::RULE_ID.into(),
+            name: "常に隠す語句".into(),
+            class: crate::Class::Personal,
+            description: None,
+            pattern: None,
+            keywords: words,
+            group: None,
+            validator: None,
+            min_entropy: None,
+            case_insensitive: true,
+            default_enabled: true,
+            fallback: false,
+        };
+        if let Ok(rule) = Rule::compile(&spec) {
+            self.rules.insert(0, rule);
+            self.specs.insert(0, spec);
         }
     }
 
@@ -157,5 +237,19 @@ mod tests {
         let text = "会員 M12345678 / taro@example.com";
         let out = TextMasker::new(p.text_style).mask(text, &s.scan(text));
         assert_eq!(out, "会員 [SYSTEM:member_id] / taro@example.com");
+    }
+
+    #[test]
+    fn always_mask_words_apply_to_every_profile() {
+        let mut e = Engine::builtin();
+        e.set_always_mask(&AlwaysMask::parse("# comment\n架空\n\nミホン\n"));
+        let p = e.profile("log_analysis").unwrap();
+        let s = e.scanner(p);
+        let text = "担当は架空 (ミホン) です";
+        let out = TextMasker::new(p.text_style).mask(text, &s.scan(text));
+        assert_eq!(
+            out,
+            "担当は[PERSONAL:always_mask] ([PERSONAL:always_mask]) です"
+        );
     }
 }
