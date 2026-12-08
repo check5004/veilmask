@@ -1,0 +1,39 @@
+# veilmask user config.
+#
+# Location:
+#   Windows: %APPDATA%\veilmask\config.toml
+#   macOS:   ~/Library/Application Support/veilmask/config.toml
+#   Linux:   ~/.config/veilmask/config.toml
+#
+# Rules with the same id as a built-in rule replace it.
+# class = "secret" | "personal" | "system" | "infra"
+
+# Example: member IDs of your own system (M + 8 digits).
+[[rules]]
+id = "member_id"
+name = "会員ID"
+class = "system"
+pattern = '\bM\d{8}\b'
+
+# Example: names of customers / staff to always hide.
+[[rules]]
+id = "customer_names"
+name = "顧客名リスト"
+class = "personal"
+keywords = ["株式会社サンプル", "山田太郎"]
+
+# Example: an internal domain.
+[[rules]]
+id = "internal_domain"
+name = "社内ドメイン"
+class = "infra"
+pattern = '(?i)\b[\w.-]+\.example-corp\.co\.jp\b'
+
+# Example profile: hide secrets and your system IDs, keep personal data.
+[[profiles]]
+id = "bug_report"
+name = "バグ報告 (シークレット + システムID)"
+description = "社外の開発者にログを渡すとき用"
+classes = ["secret", "system"]
+text_style = "pseudonym"
+image_style = "solid"

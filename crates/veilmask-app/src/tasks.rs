@@ -1,0 +1,120 @@
+//! Background work: loading OCR, image detection, video jobs.
+
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::{Arc, Mutex};
+use veilmask_core::ocr::{OcrLine, TextLocator};
+use veilmask_core::{Profile, Scanner};
+use veilmask_ocr::{OcrOptions, PaddleOcr};
+use veilmask_video::{ManualMask, Progress, VideoJob, VideoOptions, VideoReport};
+
+pub enum TaskResult {
+    OcrLoaded(Result<Arc<PaddleOcr>, String>),
+    ImageLines {
+        item_id: u64,
+        lines: Result<Vec<OcrLine>, String>,
+    },
+    VideoDone {
+        item_id: u64,
+        output: PathBuf,
+        result: Result<VideoReport, String>,
+    },
+}
+
+pub struct Tasks {
+    pub tx: Sender<TaskResult>,
+    pub rx: Receiver<TaskResult>,
+}
+
+impl Tasks {
+    pub fn new() -> Tasks {
+        let (tx, rx) = channel();
+        Tasks { tx, rx }
+    }
+
+    pub fn load_ocr(&self, ctx: egui::Context) {
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let r = PaddleOcr::load_default(&OcrOptions::default())
+                .map(Arc::new)
+                .map_err(|e| e.to_string());
+            let _ = tx.send(TaskResult::OcrLoaded(r));
+            ctx.request_repaint();
+        });
+    }
+
+    pub fn detect_image(
+        &self,
+        ctx: egui::Context,
+        ocr: Arc<PaddleOcr>,
+        item_id: u64,
+        image: image::RgbImage,
+    ) {
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let lines = ocr.locate(&image).map_err(|e| e.to_string());
+            let _ = tx.send(TaskResult::ImageLines { item_id, lines });
+            ctx.request_repaint();
+        });
+    }
+}
+
+/// A running video job, shared with the UI.
+pub struct VideoRun {
+    pub item_id: u64,
+    pub progress: Arc<Mutex<Option<Progress>>>,
+    pub cancel: Arc<AtomicBool>,
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn start_video(
+    tasks: &Tasks,
+    ctx: egui::Context,
+    item_id: u64,
+    input: PathBuf,
+    output: PathBuf,
+    ffmpeg: PathBuf,
+    profile: Profile,
+    scanner: Scanner,
+    ocr: Option<Arc<PaddleOcr>>,
+    manual: Vec<ManualMask>,
+    options: VideoOptions,
+) -> VideoRun {
+    let progress = Arc::new(Mutex::new(None));
+    let cancel = Arc::new(AtomicBool::new(false));
+    let (p2, c2, tx) = (progress.clone(), cancel.clone(), tasks.tx.clone());
+    std::thread::spawn(move || {
+        let job = VideoJob {
+            input,
+            output: output.clone(),
+            ffmpeg,
+            profile: &profile,
+            scanner,
+            locator: ocr.as_deref().map(|o| o as &dyn TextLocator),
+            manual,
+            options,
+        };
+        let mut last = std::time::Instant::now();
+        let result = veilmask_video::process(&job, &mut |p| {
+            *p2.lock().unwrap() = Some(p);
+            if last.elapsed().as_millis() > 100 {
+                ctx.request_repaint();
+                last = std::time::Instant::now();
+            }
+            !c2.load(Ordering::Relaxed)
+        })
+        .map_err(|e| e.to_string());
+        let _ = tx.send(TaskResult::VideoDone {
+            item_id,
+            output,
+            result,
+        });
+        ctx.request_repaint();
+    });
+    VideoRun {
+        item_id,
+        progress,
+        cancel,
+    }
+}

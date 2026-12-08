@@ -1,0 +1,24 @@
+[package]
+name = "veilmask-app"
+description = "Desktop app of veilmask: mask secrets in text, images and videos, fully offline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "veilmask"
+path = "src/main.rs"
+
+[dependencies]
+veilmask-core.workspace = true
+veilmask-ocr.workspace = true
+veilmask-video.workspace = true
+image.workspace = true
+log.workspace = true
+env_logger.workspace = true
+eframe = "0.38"
+egui = "0.38"
+arboard = "3.7"
+rfd = "0.18"

@@ -1,0 +1,1137 @@
+//! Main window.
+
+use crate::items::{Content, ImageItem, ImageMask, Item, Kind, TextItem, VideoItem, kind_of};
+use crate::tasks::{self, TaskResult, Tasks, VideoRun};
+use egui::{Color32, Pos2, Sense, Stroke, StrokeKind, Vec2};
+use image::{DynamicImage, RgbaImage};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::Ordering;
+use veilmask_core::imaging::{self, MaskOp};
+use veilmask_core::spec::Capabilities;
+use veilmask_core::{Class, Engine, ImageStyle, Profile, Rect, TextStyle, UserConfig};
+use veilmask_ocr::PaddleOcr;
+use veilmask_video::{ManualMask, Stage, VideoOptions, ffmpeg};
+
+enum OcrState {
+    Loading,
+    Ready(Arc<PaddleOcr>),
+    Failed(String),
+}
+
+pub struct App {
+    engine: Engine,
+    config_path: Option<PathBuf>,
+    config_error: Option<String>,
+    profile: Profile,
+    items: Vec<Item>,
+    selected: Option<usize>,
+    next_id: u64,
+    ocr: OcrState,
+    ffmpeg: Option<PathBuf>,
+    caps: Capabilities,
+    tasks: Tasks,
+    video_run: Option<VideoRun>,
+    video_options: VideoOptions,
+    // Image editor state.
+    drag_start: Option<Pos2>,
+    selected_mask: Option<usize>,
+    preview_masked: bool,
+    manual_class: Class,
+    status: String,
+}
+
+impl App {
+    pub fn new(cc: &eframe::CreationContext<'_>) -> App {
+        let config_path = UserConfig::default_path();
+        let (engine, config_error) = match Engine::load(None) {
+            Ok(e) => (e, None),
+            Err(e) => (Engine::builtin(), Some(e.to_string())),
+        };
+        let profile = engine
+            .profile("ai_upload")
+            .cloned()
+            .unwrap_or_else(Profile::all_classes);
+        let tasks = Tasks::new();
+        tasks.load_ocr(cc.egui_ctx.clone());
+        let caps = Capabilities::detect();
+        let mut video_options = VideoOptions::default();
+        // Weak machines: OCR whole frames less often and verify every 2nd frame.
+        if caps.tier == veilmask_core::spec::Tier::Low {
+            video_options.verify_step = 2;
+        }
+        let mut app = App {
+            engine,
+            config_path,
+            config_error,
+            profile,
+            items: Vec::new(),
+            selected: None,
+            next_id: 1,
+            ocr: OcrState::Loading,
+            ffmpeg: ffmpeg::find_ffmpeg(),
+            caps,
+            tasks,
+            video_run: None,
+            video_options,
+            drag_start: None,
+            selected_mask: None,
+            preview_masked: false,
+            manual_class: Class::Secret,
+            status: "ファイルをドロップするか、Ctrl+V で貼り付けてください".into(),
+        };
+        // Files given on the command line (also "Open with" from the OS).
+        for arg in std::env::args_os().skip(1) {
+            let p = PathBuf::from(arg);
+            if p.is_file() {
+                app.add_path(&cc.egui_ctx, &p);
+            }
+        }
+        app
+    }
+
+    fn ocr(&self) -> Option<Arc<PaddleOcr>> {
+        match &self.ocr {
+            OcrState::Ready(o) => Some(o.clone()),
+            _ => None,
+        }
+    }
+
+    // ------------------------------------------------------------- adding
+
+    fn push_item(
+        &mut self,
+        ctx: &egui::Context,
+        name: String,
+        source: Option<PathBuf>,
+        content: Content,
+    ) {
+        let id = self.next_id;
+        self.next_id += 1;
+        let mut item = Item {
+            id,
+            name,
+            source,
+            content,
+        };
+        if let Content::Text(t) = &mut item.content {
+            t.refresh(&self.engine, &self.profile);
+        }
+        self.items.push(item);
+        let idx = self.items.len() - 1;
+        self.select(idx);
+        if self.items[idx].kind() == Kind::Image {
+            self.detect_image(ctx, idx);
+        }
+    }
+
+    fn add_path(&mut self, ctx: &egui::Context, path: &Path) {
+        let name = path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("file")
+            .to_string();
+        match kind_of(path) {
+            Some(Kind::Image) => match imaging::load_oriented(path) {
+                Ok(img) => self.push_item(
+                    ctx,
+                    name,
+                    Some(path.to_owned()),
+                    Content::Image(ImageItem::new(img)),
+                ),
+                Err(e) => self.status = format!("{name}: 画像を開けません: {e}"),
+            },
+            Some(Kind::Video) => {
+                let Some(ff) = self.ffmpeg.clone() else {
+                    self.status =
+                        "動画には ffmpeg が必要です (同梱版を使うか PATH に追加してください)"
+                            .into();
+                    return;
+                };
+                match ffmpeg::probe(&ff, path) {
+                    Ok(info) => {
+                        let item = VideoItem {
+                            path: path.to_owned(),
+                            info,
+                            frame: 0,
+                            preview: None,
+                            texture: None,
+                            manual: Vec::new(),
+                            report: None,
+                            output: None,
+                            error: None,
+                        };
+                        self.push_item(
+                            ctx,
+                            name,
+                            Some(path.to_owned()),
+                            Content::Video(Box::new(item)),
+                        );
+                    }
+                    Err(e) => self.status = format!("{name}: {e}"),
+                }
+            }
+            _ => match std::fs::read(path) {
+                Ok(bytes) => match String::from_utf8(bytes) {
+                    Ok(text) => self.push_item(
+                        ctx,
+                        name,
+                        Some(path.to_owned()),
+                        Content::Text(TextItem::new(text)),
+                    ),
+                    Err(_) => self.status = format!("{name}: 対応していない形式です"),
+                },
+                Err(e) => self.status = format!("{name}: {e}"),
+            },
+        }
+    }
+
+    fn handle_input(&mut self, ctx: &egui::Context) {
+        let (dropped, events, paste_key) = ctx.input(|i| {
+            (
+                i.raw.dropped_files.clone(),
+                i.events.clone(),
+                i.events.iter().any(|e| {
+                    matches!(e, egui::Event::Key { key: egui::Key::V, pressed: true, modifiers, .. } if modifiers.command)
+                }),
+            )
+        });
+        for f in dropped {
+            let p = f.path().to_path_buf();
+            if !p.as_os_str().is_empty() {
+                self.add_path(ctx, &p);
+            }
+        }
+        let text_focused = ctx.memory(|m| m.focused().is_some());
+        let mut wants_paste = paste_key
+            || events
+                .iter()
+                .any(|e| matches!(e, egui::Event::Paste(_) | egui::Event::PasteImage(_)));
+        if text_focused {
+            // A text field consumes the paste itself.
+            wants_paste = false;
+        }
+        if !wants_paste {
+            return;
+        }
+        // 1. Files copied in Explorer / Finder.
+        if let Ok(mut cb) = arboard::Clipboard::new()
+            && let Ok(files) = cb.get().file_list()
+            && !files.is_empty()
+        {
+            for f in files {
+                self.add_path(ctx, &f);
+            }
+            return;
+        }
+        // 2. Image or text pasted.
+        for e in &events {
+            match e {
+                egui::Event::PasteImage(img) => {
+                    let [w, h] = img.resolution();
+                    let mut rgba = RgbaImage::new(w as u32, h as u32);
+                    for (p, c) in rgba.pixels_mut().zip(img.pixels().iter()) {
+                        let [r, g, b, a] = c.to_srgba_unmultiplied();
+                        *p = image::Rgba([r, g, b, a]);
+                    }
+                    let name = format!("clipboard-{}.png", self.next_id);
+                    self.push_item(
+                        ctx,
+                        name,
+                        None,
+                        Content::Image(ImageItem::new(DynamicImage::ImageRgba8(rgba))),
+                    );
+                    return;
+                }
+                egui::Event::Paste(text) => {
+                    let name = format!("clipboard-{}.txt", self.next_id);
+                    self.push_item(ctx, name, None, Content::Text(TextItem::new(text.clone())));
+                    return;
+                }
+                _ => {}
+            }
+        }
+        // 3. Some platforms do not send PasteImage: ask arboard directly.
+        if let Ok(mut cb) = arboard::Clipboard::new()
+            && let Ok(img) = cb.get_image()
+            && let Some(rgba) =
+                RgbaImage::from_raw(img.width as u32, img.height as u32, img.bytes.into_owned())
+        {
+            let name = format!("clipboard-{}.png", self.next_id);
+            self.push_item(
+                ctx,
+                name,
+                None,
+                Content::Image(ImageItem::new(DynamicImage::ImageRgba8(rgba))),
+            );
+        }
+    }
+
+    fn select(&mut self, idx: usize) {
+        self.selected = Some(idx);
+        self.selected_mask = None;
+        self.drag_start = None;
+    }
+
+    // ---------------------------------------------------------- background
+
+    fn poll_tasks(&mut self, ctx: &egui::Context) {
+        while let Ok(r) = self.tasks.rx.try_recv() {
+            match r {
+                TaskResult::OcrLoaded(Ok(o)) => {
+                    self.ocr = OcrState::Ready(o);
+                    // Detect images that were added while loading.
+                    for i in 0..self.items.len() {
+                        if let Content::Image(im) = &self.items[i].content
+                            && im.lines.is_none()
+                            && !im.detecting
+                        {
+                            self.detect_image(ctx, i);
+                        }
+                    }
+                }
+                TaskResult::OcrLoaded(Err(e)) => self.ocr = OcrState::Failed(e),
+                TaskResult::ImageLines { item_id, lines } => {
+                    let (engine, profile) = (&self.engine, &self.profile);
+                    if let Some(item) = self.items.iter_mut().find(|i| i.id == item_id)
+                        && let Content::Image(im) = &mut item.content
+                    {
+                        im.detecting = false;
+                        match lines {
+                            Ok(l) => {
+                                im.lines = Some(l);
+                                im.rescan(engine, profile);
+                                let n = im.masks.iter().filter(|m| m.auto).count();
+                                self.status =
+                                    format!("{}: {} 箇所を自動検出しました", item.name, n);
+                            }
+                            Err(e) => self.status = format!("OCR に失敗しました: {e}"),
+                        }
+                    }
+                }
+                TaskResult::VideoDone {
+                    item_id,
+                    output,
+                    result,
+                } => {
+                    self.video_run = None;
+                    if let Some(item) = self.items.iter_mut().find(|i| i.id == item_id)
+                        && let Content::Video(v) = &mut item.content
+                    {
+                        match result {
+                            Ok(rep) => {
+                                self.status = format!("動画を書き出しました: {}", output.display());
+                                v.report = Some(rep);
+                                v.output = Some(output);
+                                v.error = None;
+                            }
+                            Err(e) => {
+                                self.status = format!("動画の処理に失敗しました: {e}");
+                                v.error = Some(e);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fn detect_image(&mut self, ctx: &egui::Context, idx: usize) {
+        let Some(ocr) = self.ocr() else { return };
+        let id = self.items[idx].id;
+        if let Content::Image(im) = &mut self.items[idx].content {
+            im.detecting = true;
+            let rgb = DynamicImage::ImageRgba8(im.image.clone()).to_rgb8();
+            self.tasks.detect_image(ctx.clone(), ocr, id, rgb);
+        }
+    }
+
+    fn profile_changed(&mut self) {
+        for item in &mut self.items {
+            match &mut item.content {
+                Content::Text(t) => t.refresh(&self.engine, &self.profile),
+                Content::Image(im) => im.rescan(&self.engine, &self.profile),
+                Content::Video(_) => {}
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ UI
+
+    fn top_bar(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_wrapped(|ui| {
+            ui.strong("プロファイル");
+            let mut changed = false;
+            let current = self.profile.id.clone();
+            egui::ComboBox::from_id_salt("profile")
+                .selected_text(&self.profile.name)
+                .width(240.0)
+                .show_ui(ui, |ui| {
+                    for p in self.engine.profiles.clone() {
+                        if ui
+                            .selectable_label(p.id == current, &p.name)
+                            .on_hover_text(&p.description)
+                            .clicked()
+                        {
+                            self.profile = p;
+                            changed = true;
+                        }
+                    }
+                });
+            ui.separator();
+            ui.strong("隠す種類");
+            for c in Class::ALL {
+                let mut on = self.profile.classes.contains(&c);
+                let color = Color32::from_rgb(
+                    c.outline_color()[0],
+                    c.outline_color()[1],
+                    c.outline_color()[2],
+                );
+                if ui
+                    .checkbox(&mut on, egui::RichText::new(c.label_ja()).color(color))
+                    .changed()
+                {
+                    if on {
+                        self.profile.classes.insert(c);
+                    } else {
+                        self.profile.classes.remove(&c);
+                    }
+                    changed = true;
+                }
+            }
+            ui.separator();
+            egui::ComboBox::from_id_salt("text_style")
+                .selected_text(match self.profile.text_style {
+                    TextStyle::Label => "テキスト: ラベル",
+                    TextStyle::Fill => "テキスト: ****",
+                    TextStyle::Pseudonym => "テキスト: 仮名",
+                })
+                .show_ui(ui, |ui| {
+                    for (s, l) in [
+                        (TextStyle::Label, "ラベル [SECRET:種類]"),
+                        (TextStyle::Fill, "伏せ字 ****"),
+                        (TextStyle::Pseudonym, "仮名 <PERSONAL:email#1>"),
+                    ] {
+                        changed |= ui
+                            .selectable_value(&mut self.profile.text_style, s, l)
+                            .changed();
+                    }
+                });
+            egui::ComboBox::from_id_salt("image_style")
+                .selected_text(match self.profile.image_style {
+                    ImageStyle::Solid => "画像: 塗りつぶし",
+                    ImageStyle::Mosaic => "画像: モザイク",
+                })
+                .show_ui(ui, |ui| {
+                    changed |= ui
+                        .selectable_value(
+                            &mut self.profile.image_style,
+                            ImageStyle::Solid,
+                            "塗りつぶし (推奨)",
+                        )
+                        .changed();
+                    changed |= ui
+                        .selectable_value(
+                            &mut self.profile.image_style,
+                            ImageStyle::Mosaic,
+                            "粗いモザイク (シークレットは常に塗りつぶし)",
+                        )
+                        .changed();
+                });
+            if changed {
+                self.profile_changed();
+            }
+        });
+    }
+
+    fn rules_panel(&mut self, ui: &mut egui::Ui) {
+        let mut changed = false;
+        egui::CollapsingHeader::new("検出ルール")
+            .default_open(false)
+            .show(ui, |ui| {
+                egui::ScrollArea::vertical()
+                    .max_height(260.0)
+                    .show(ui, |ui| {
+                        for c in Class::ALL {
+                            ui.label(egui::RichText::new(c.label_ja()).strong());
+                            for r in self.engine.rules.iter().filter(|r| r.class == c) {
+                                let mut on = self.profile.is_active(r);
+                                if ui
+                                    .checkbox(&mut on, r.name.as_ref())
+                                    .on_hover_text(r.id.as_ref())
+                                    .changed()
+                                {
+                                    let id = r.id.to_string();
+                                    if on {
+                                        self.profile.disable_rules.remove(&id);
+                                        if !(r.default_enabled
+                                            && self.profile.classes.contains(&r.class))
+                                        {
+                                            self.profile.enable_rules.insert(id);
+                                        }
+                                    } else {
+                                        self.profile.enable_rules.remove(&id);
+                                        self.profile.disable_rules.insert(id);
+                                    }
+                                    changed = true;
+                                }
+                            }
+                        }
+                    });
+                if let Some(p) = &self.config_path {
+                    ui.small(format!(
+                        "独自ルール (会員IDなど) は設定ファイルに追加できます:\n{}",
+                        p.display()
+                    ));
+                    if ui.small_button("設定ファイルを作成/再読み込み").clicked() {
+                        self.reload_config();
+                    }
+                }
+                if let Some(e) = &self.config_error {
+                    ui.colored_label(Color32::RED, e);
+                }
+            });
+        if changed {
+            self.profile_changed();
+        }
+    }
+
+    fn reload_config(&mut self) {
+        let Some(path) = self.config_path.clone() else {
+            return;
+        };
+        if !path.exists() {
+            let _ = UserConfig::default().save(&path);
+            let example = include_str!("../../../examples/config.toml");
+            let _ = std::fs::write(&path, example);
+        }
+        match Engine::load(Some(&path)) {
+            Ok(e) => {
+                self.engine = e;
+                self.config_error = None;
+                self.status = format!("設定を読み込みました: {}", path.display());
+                self.profile_changed();
+            }
+            Err(e) => self.config_error = Some(e.to_string()),
+        }
+    }
+
+    fn file_list(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            if ui.button("＋ ファイルを追加").clicked()
+                && let Some(files) = rfd::FileDialog::new().pick_files()
+            {
+                for f in files {
+                    self.add_path(ui.ctx(), &f);
+                }
+            }
+        });
+        ui.small("ドラッグ＆ドロップ / Ctrl+V でも追加できます");
+        ui.separator();
+        let mut remove = None;
+        egui::ScrollArea::vertical().show(ui, |ui| {
+            for (i, item) in self.items.iter().enumerate() {
+                let icon = match item.kind() {
+                    Kind::Text => "📄",
+                    Kind::Image => "🖼",
+                    Kind::Video => "🎞",
+                };
+                ui.horizontal(|ui| {
+                    if ui
+                        .selectable_label(self.selected == Some(i), format!("{icon} {}", item.name))
+                        .clicked()
+                    {
+                        self.selected = Some(i);
+                        self.selected_mask = None;
+                    }
+                    if ui.small_button("✖").on_hover_text("一覧から外す").clicked() {
+                        remove = Some(i);
+                    }
+                });
+            }
+        });
+        if let Some(i) = remove {
+            if self
+                .video_run
+                .as_ref()
+                .is_some_and(|r| r.item_id == self.items[i].id)
+            {
+                self.status = "処理中の動画は外せません".into();
+            } else {
+                self.items.remove(i);
+                self.selected = None;
+            }
+        }
+    }
+
+    fn status_bar(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal(|ui| {
+            match &self.ocr {
+                OcrState::Loading => ui.label("OCR: 読み込み中…"),
+                OcrState::Ready(_) => ui.label("OCR: 準備完了"),
+                OcrState::Failed(e) => ui
+                    .colored_label(Color32::from_rgb(200, 80, 0), "OCR: モデルなし")
+                    .on_hover_text(e),
+            };
+            ui.separator();
+            match &self.ffmpeg {
+                Some(p) => ui
+                    .label("ffmpeg: OK")
+                    .on_hover_text(p.display().to_string()),
+                None => ui.colored_label(
+                    Color32::from_rgb(200, 80, 0),
+                    "ffmpeg: なし (動画は使えません)",
+                ),
+            };
+            ui.separator();
+            ui.label(format!(
+                "性能: {:?} ({} コア / {} GB)",
+                self.caps.tier, self.caps.logical_cores, self.caps.total_memory_gb
+            ));
+            ui.separator();
+            ui.label(&self.status);
+        });
+    }
+
+    fn editor(&mut self, ui: &mut egui::Ui) {
+        let Some(idx) = self.selected.filter(|&i| i < self.items.len()) else {
+            ui.centered_and_justified(|ui| {
+                ui.heading(
+                    "ここにファイルをドロップ、または Ctrl+V で画像・ファイル・テキストを貼り付け",
+                );
+            });
+            return;
+        };
+        match self.items[idx].kind() {
+            Kind::Text => self.text_editor(ui, idx),
+            Kind::Image => self.image_editor(ui, idx),
+            Kind::Video => self.video_editor(ui, idx),
+        }
+    }
+
+    fn text_editor(&mut self, ui: &mut egui::Ui, idx: usize) {
+        let item = &mut self.items[idx];
+        let out_name = item.default_output("txt");
+        let Content::Text(t) = &mut item.content else {
+            return;
+        };
+        let mut changed = false;
+        ui.horizontal(|ui| {
+            ui.label(format!("{} 件検出", t.findings.len()));
+            if ui.button("マスク後をコピー").clicked() {
+                ui.ctx().copy_text(t.masked.clone());
+                self.status = "マスク後のテキストをコピーしました".into();
+            }
+            if ui.button("保存…").clicked()
+                && let Some(p) = rfd::FileDialog::new().set_file_name(&out_name).save_file()
+            {
+                self.status = match std::fs::write(&p, &t.masked) {
+                    Ok(()) => format!("保存しました: {}", p.display()),
+                    Err(e) => format!("保存できません: {e}"),
+                };
+            }
+        });
+        ui.columns(2, |cols| {
+            cols[0].label("元のテキスト (編集可)");
+            egui::ScrollArea::vertical()
+                .id_salt("orig")
+                .show(&mut cols[0], |ui| {
+                    changed = ui
+                        .add(
+                            egui::TextEdit::multiline(&mut t.original)
+                                .code_editor()
+                                .desired_width(f32::INFINITY),
+                        )
+                        .changed();
+                });
+            cols[1].label("マスク後");
+            egui::ScrollArea::vertical()
+                .id_salt("masked")
+                .show(&mut cols[1], |ui| {
+                    let mut m = t.masked.as_str();
+                    ui.add(
+                        egui::TextEdit::multiline(&mut m)
+                            .code_editor()
+                            .desired_width(f32::INFINITY),
+                    );
+                });
+        });
+        if changed {
+            t.refresh(&self.engine, &self.profile);
+        }
+    }
+
+    fn masked_image(&self, im: &ImageItem) -> RgbaImage {
+        let ops: Vec<MaskOp> = im
+            .masks
+            .iter()
+            .filter(|m| m.enabled)
+            .map(|m| MaskOp {
+                rect: m.rect,
+                class: m.class,
+                style: self.profile.image_style_for(m.class),
+            })
+            .collect();
+        let mut out = im.image.clone();
+        imaging::apply_masks_rgba(&mut out, &ops);
+        out
+    }
+
+    fn image_editor(&mut self, ui: &mut egui::Ui, idx: usize) {
+        let ctx = ui.ctx().clone();
+        let out_name = self.items[idx].default_output("png");
+        let ocr_ready = self.ocr().is_some();
+        // Toolbar.
+        let mut redetect = false;
+        let mut save = false;
+        let mut copy = false;
+        ui.horizontal(|ui| {
+            let Content::Image(im) = &self.items[idx].content else {
+                return;
+            };
+            if im.detecting {
+                ui.spinner();
+                ui.label("自動検出中…");
+            } else if ui
+                .add_enabled(ocr_ready, egui::Button::new("自動検出をやり直す"))
+                .clicked()
+            {
+                redetect = true;
+            }
+            ui.separator();
+            ui.checkbox(&mut self.preview_masked, "仕上がりを表示");
+            ui.separator();
+            ui.label("手動マスクの種類:");
+            egui::ComboBox::from_id_salt("manual_class")
+                .selected_text(self.manual_class.label_ja())
+                .show_ui(ui, |ui| {
+                    for c in Class::ALL {
+                        ui.selectable_value(&mut self.manual_class, c, c.label_ja());
+                    }
+                });
+            ui.separator();
+            save = ui.button("保存 (メタデータ除去)…").clicked();
+            copy = ui.button("コピー").clicked();
+        });
+        ui.small("ドラッグで手動マスクを追加 / クリックで選択 / Delete キーで削除 / 右クリックで有効・無効を切替");
+        if redetect {
+            self.detect_image(&ctx, idx);
+        }
+        if save || copy {
+            let Content::Image(im) = &self.items[idx].content else {
+                return;
+            };
+            let out = self.masked_image(im);
+            if save {
+                if let Some(p) = rfd::FileDialog::new()
+                    .set_file_name(&out_name)
+                    .add_filter("PNG", &["png"])
+                    .add_filter("JPEG", &["jpg", "jpeg"])
+                    .add_filter("WebP", &["webp"])
+                    .save_file()
+                {
+                    self.status = match imaging::save_clean(&DynamicImage::ImageRgba8(out), &p) {
+                        Ok(()) => format!("保存しました (メタデータなし): {}", p.display()),
+                        Err(e) => format!("保存できません: {e}"),
+                    };
+                }
+            } else {
+                let size = [out.width() as usize, out.height() as usize];
+                ctx.copy_image(egui::ColorImage::from_rgba_unmultiplied(size, out.as_raw()));
+                self.status = "マスク後の画像をコピーしました".into();
+            }
+        }
+
+        // Texture of the current view.
+        let view = {
+            let Content::Image(im) = &self.items[idx].content else {
+                return;
+            };
+            if self.preview_masked {
+                self.masked_image(im)
+            } else {
+                im.image.clone()
+            }
+        };
+        let Content::Image(im) = &mut self.items[idx].content else {
+            return;
+        };
+        let size = [view.width() as usize, view.height() as usize];
+        let color = egui::ColorImage::from_rgba_unmultiplied(size, view.as_raw());
+        match &mut im.texture {
+            Some(t) => t.set(color, egui::TextureOptions::LINEAR),
+            None => {
+                im.texture = Some(ctx.load_texture("image", color, egui::TextureOptions::LINEAR))
+            }
+        }
+        let tex = im.texture.clone().expect("texture");
+        let (img_w, img_h) = (view.width() as f32, view.height() as f32);
+
+        let avail = ui.available_size();
+        let scale = (avail.x / img_w).min(avail.y / img_h).min(4.0);
+        let (resp, painter) = ui.allocate_painter(
+            Vec2::new(img_w * scale, img_h * scale),
+            Sense::click_and_drag(),
+        );
+        let origin = resp.rect.min;
+        painter.image(
+            tex.id(),
+            resp.rect,
+            egui::Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+        let to_screen = |r: Rect| {
+            egui::Rect::from_min_size(
+                origin + Vec2::new(r.x as f32 * scale, r.y as f32 * scale),
+                Vec2::new(r.w as f32 * scale, r.h as f32 * scale),
+            )
+        };
+        let to_image = |p: Pos2| ((p.x - origin.x) / scale, (p.y - origin.y) / scale);
+
+        if !self.preview_masked {
+            for (i, m) in im.masks.iter().enumerate() {
+                let c = m.class.outline_color();
+                let col = Color32::from_rgb(c[0], c[1], c[2]);
+                let r = to_screen(m.rect);
+                if m.enabled {
+                    painter.rect_filled(r, 0.0, col.gamma_multiply(0.35));
+                }
+                let width = if self.selected_mask == Some(i) {
+                    3.0
+                } else {
+                    1.5
+                };
+                painter.rect_stroke(r, 0.0, Stroke::new(width, col), StrokeKind::Outside);
+            }
+        }
+
+        // Interaction.
+        if resp.drag_started()
+            && let Some(p) = resp.interact_pointer_pos()
+        {
+            self.drag_start = Some(p);
+        }
+        if let (Some(start), Some(cur)) = (self.drag_start, resp.interact_pointer_pos())
+            && resp.dragged()
+        {
+            painter.rect_stroke(
+                egui::Rect::from_two_pos(start, cur),
+                0.0,
+                Stroke::new(2.0, Color32::YELLOW),
+                StrokeKind::Outside,
+            );
+        }
+        if resp.drag_stopped()
+            && let (Some(start), Some(end)) = (self.drag_start.take(), resp.interact_pointer_pos())
+        {
+            let (x0, y0) = to_image(start);
+            let (x1, y1) = to_image(end);
+            let r = Rect::from_corners(x0, y0, x1, y1);
+            if r.w >= 3 && r.h >= 3 {
+                im.masks.push(ImageMask {
+                    rect: r,
+                    class: self.manual_class,
+                    label: "手動".into(),
+                    auto: false,
+                    enabled: true,
+                });
+                self.selected_mask = Some(im.masks.len() - 1);
+            }
+        }
+        let hit = |p: Pos2, masks: &[ImageMask]| {
+            let (x, y) = to_image(p);
+            masks
+                .iter()
+                .rposition(|m| m.rect.contains(x as i32, y as i32))
+        };
+        if resp.clicked()
+            && let Some(p) = resp.interact_pointer_pos()
+        {
+            self.selected_mask = hit(p, &im.masks);
+        }
+        if resp.secondary_clicked()
+            && let Some(p) = resp.interact_pointer_pos()
+            && let Some(i) = hit(p, &im.masks)
+        {
+            im.masks[i].enabled = !im.masks[i].enabled;
+        }
+        if let Some(i) = self.selected_mask
+            && i < im.masks.len()
+        {
+            let m = &im.masks[i];
+            resp.clone()
+                .on_hover_text(format!("{} / {}", m.class.label_ja(), m.label));
+            if ctx.input(|inp| {
+                inp.key_pressed(egui::Key::Delete) || inp.key_pressed(egui::Key::Backspace)
+            }) {
+                im.masks.remove(i);
+                self.selected_mask = None;
+            }
+        }
+    }
+
+    fn video_editor(&mut self, ui: &mut egui::Ui, idx: usize) {
+        let ctx = ui.ctx().clone();
+        let ffmpeg = self.ffmpeg.clone();
+        let running_here = self
+            .video_run
+            .as_ref()
+            .is_some_and(|r| r.item_id == self.items[idx].id);
+        let any_running = self.video_run.is_some();
+        let item_id = self.items[idx].id;
+        let out_name = self.items[idx].default_output("mp4");
+        let Content::Video(v) = &mut self.items[idx].content else {
+            return;
+        };
+
+        ui.horizontal(|ui| {
+            ui.label(format!(
+                "{}x{}  {:.2} fps  {:.1} 秒  約 {} フレーム",
+                v.info.width,
+                v.info.height,
+                v.info.fps,
+                v.info.duration_secs,
+                v.frame_count()
+            ));
+        });
+
+        // Options.
+        let mut start = false;
+        ui.horizontal_wrapped(|ui| {
+            ui.add_enabled_ui(!running_here, |ui| {
+                ui.checkbox(&mut self.video_options.auto_detect, "OCR で自動検出");
+                ui.checkbox(
+                    &mut self.video_options.analyzer.full_ocr_on_change,
+                    "厳密モード (変化したら毎回全体を OCR)",
+                );
+                ui.checkbox(&mut self.video_options.verify, "書き出し後に再検証");
+                ui.checkbox(&mut self.video_options.keep_audio, "音声を残す");
+                ui.add(
+                    egui::DragValue::new(&mut self.video_options.temporal_pad)
+                        .range(0..=30)
+                        .prefix("前後 ")
+                        .suffix(" フレームも隠す"),
+                );
+            });
+            start = ui
+                .add_enabled(
+                    !any_running && ffmpeg.is_some(),
+                    egui::Button::new("▶ 書き出し…"),
+                )
+                .clicked();
+        });
+
+        // Progress.
+        if let Some(run) = &self.video_run
+            && run.item_id == item_id
+        {
+            let p = *run.progress.lock().unwrap();
+            ui.horizontal(|ui| {
+                if let Some(p) = p {
+                    let stage = match p.stage {
+                        Stage::Analyze => "解析".to_string(),
+                        Stage::Render(r) => format!("書き出し ({} 回目)", r + 1),
+                        Stage::Verify(r) => format!("再検証 ({} 回目)", r + 1),
+                    };
+                    let f = p.frame as f32 / p.total.max(1) as f32;
+                    ui.add(
+                        egui::ProgressBar::new(f)
+                            .text(format!("{stage} {}/{}", p.frame, p.total))
+                            .desired_width(400.0),
+                    );
+                } else {
+                    ui.spinner();
+                }
+                if ui.button("中止").clicked() {
+                    run.cancel.store(true, Ordering::Relaxed);
+                }
+            });
+        }
+        if let Some(rep) = &v.report {
+            let fixed = rep.leak_frames_fixed.len();
+            ui.label(format!(
+                "結果: {} フレーム / 全体OCR {}・部分OCR {}・再利用 {} / 再検証 {} 回{} / 追従ロスト {} / 全面マスク {}",
+                rep.frames,
+                rep.full_ocr_frames,
+                rep.partial_ocr_frames,
+                rep.reused_frames,
+                rep.verify_rounds,
+                if fixed > 0 { format!(" (取りこぼし {fixed} フレームを自動修正)") } else { String::new() },
+                rep.lost_track_frames.len(),
+                rep.full_frame_masked.len()
+            ));
+        }
+        if let Some(e) = &v.error {
+            ui.colored_label(Color32::RED, e);
+        }
+        ui.separator();
+
+        // Frame slider and preview.
+        let total = v.frame_count().max(1);
+        ui.horizontal(|ui| {
+            ui.label("フレーム");
+            ui.add(egui::Slider::new(&mut v.frame, 0..=total - 1));
+        });
+        if v.preview.as_ref().map(|(f, _)| *f) != Some(v.frame)
+            && let Some(ff) = &ffmpeg
+        {
+            let t = v.frame as f64 / v.info.fps.max(1.0);
+            if let Ok(img) = ffmpeg::grab_frame(ff, &v.path, &v.info, t) {
+                v.preview = Some((v.frame, DynamicImage::ImageRgb8(img).to_rgba8()));
+            }
+        }
+        if let Some((_, img)) = &v.preview {
+            let size = [img.width() as usize, img.height() as usize];
+            let color = egui::ColorImage::from_rgba_unmultiplied(size, img.as_raw());
+            match &mut v.texture {
+                Some(t) => t.set(color, egui::TextureOptions::LINEAR),
+                None => {
+                    v.texture = Some(ctx.load_texture("video", color, egui::TextureOptions::LINEAR))
+                }
+            }
+        }
+        ui.horizontal(|ui| {
+            ui.label(format!("手動マスク {} 件", v.manual.len()));
+            ui.small("プレビュー上をドラッグすると、このフレームから最後まで追従する手動マスクを追加します");
+        });
+        let mut remove = None;
+        for (i, m) in v.manual.iter_mut().enumerate() {
+            ui.horizontal(|ui| {
+                ui.label(format!("#{}  {:?}", i + 1, m.rect));
+                ui.add(egui::DragValue::new(&mut m.start).prefix("開始 "));
+                let mut end = if m.end == u64::MAX { total - 1 } else { m.end };
+                if ui
+                    .add(egui::DragValue::new(&mut end).prefix("終了 "))
+                    .changed()
+                {
+                    m.end = end;
+                }
+                if ui.small_button("終了=現在").clicked() {
+                    m.end = v.frame;
+                }
+                ui.checkbox(&mut m.track, "追従");
+                if ui.small_button("✖").clicked() {
+                    remove = Some(i);
+                }
+            });
+        }
+        if let Some(i) = remove {
+            v.manual.remove(i);
+        }
+        if let (Some(tex), Some((_, img))) = (&v.texture, &v.preview) {
+            let (iw, ih) = (img.width() as f32, img.height() as f32);
+            let avail = ui.available_size();
+            let scale = (avail.x / iw).min(avail.y / ih).clamp(0.05, 2.0);
+            let (resp, painter) =
+                ui.allocate_painter(Vec2::new(iw * scale, ih * scale), Sense::drag());
+            let origin = resp.rect.min;
+            painter.image(
+                tex.id(),
+                resp.rect,
+                egui::Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
+                Color32::WHITE,
+            );
+            for m in &v.manual {
+                if v.frame >= m.start && v.frame <= m.end {
+                    let r = egui::Rect::from_min_size(
+                        origin + Vec2::new(m.rect.x as f32 * scale, m.rect.y as f32 * scale),
+                        Vec2::new(m.rect.w as f32 * scale, m.rect.h as f32 * scale),
+                    );
+                    painter.rect_stroke(
+                        r,
+                        0.0,
+                        Stroke::new(2.0, Color32::from_rgb(230, 57, 70)),
+                        StrokeKind::Outside,
+                    );
+                }
+            }
+            if resp.drag_started() {
+                self.drag_start = resp.interact_pointer_pos();
+            }
+            if let (Some(s), Some(c)) = (self.drag_start, resp.interact_pointer_pos())
+                && resp.dragged()
+            {
+                painter.rect_stroke(
+                    egui::Rect::from_two_pos(s, c),
+                    0.0,
+                    Stroke::new(2.0, Color32::YELLOW),
+                    StrokeKind::Outside,
+                );
+            }
+            if resp.drag_stopped()
+                && let (Some(s), Some(e)) = (self.drag_start.take(), resp.interact_pointer_pos())
+            {
+                let to_img = |p: Pos2| ((p.x - origin.x) / scale, (p.y - origin.y) / scale);
+                let (x0, y0) = to_img(s);
+                let (x1, y1) = to_img(e);
+                let r = Rect::from_corners(x0, y0, x1, y1);
+                if r.w >= 3 && r.h >= 3 {
+                    v.manual.push(ManualMask {
+                        rect: r,
+                        class: self.manual_class,
+                        start: v.frame,
+                        end: u64::MAX,
+                        track: true,
+                    });
+                }
+            }
+        }
+
+        if start
+            && let Some(ff) = ffmpeg
+            && let Some(out) = rfd::FileDialog::new()
+                .set_file_name(&out_name)
+                .add_filter("MP4", &["mp4"])
+                .add_filter("WebM", &["webm"])
+                .save_file()
+        {
+            if self.video_options.auto_detect && self.ocr().is_none() {
+                self.status = "OCR モデルが読み込まれていないため自動検出できません".into();
+                return;
+            }
+            let Content::Video(v) = &self.items[idx].content else {
+                return;
+            };
+            let run = tasks::start_video(
+                &self.tasks,
+                ctx,
+                item_id,
+                v.path.clone(),
+                out,
+                ff,
+                self.profile.clone(),
+                self.engine.scanner(&self.profile),
+                self.ocr(),
+                v.manual.clone(),
+                self.video_options.clone(),
+            );
+            self.video_run = Some(run);
+        }
+    }
+}
+
+impl eframe::App for App {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        let ctx = ui.ctx().clone();
+        self.poll_tasks(&ctx);
+        self.handle_input(&ctx);
+        egui::Panel::top("top").show(ui, |ui| {
+            ui.add_space(4.0);
+            self.top_bar(ui);
+            ui.add_space(4.0);
+        });
+        egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
+        egui::Panel::left("files")
+            .default_size(240.0)
+            .resizable(true)
+            .show(ui, |ui| {
+                self.file_list(ui);
+                ui.separator();
+                self.rules_panel(ui);
+            });
+        egui::CentralPanel::default().show(ui, |ui| self.editor(ui));
+        if self.video_run.is_some() || matches!(self.ocr, OcrState::Loading) {
+            ctx.request_repaint_after(std::time::Duration::from_millis(250));
+        }
+    }
+}

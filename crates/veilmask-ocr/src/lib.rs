@@ -1,0 +1,159 @@
+//! Local OCR for veilmask, using PaddleOCR PP-OCRv5 mobile models
+//! (Apache-2.0) through the `oar-ocr` crate and ONNX Runtime.
+//!
+//! Models are never downloaded at run time. They are looked up in:
+//! 1. `$VEILMASK_MODELS`
+//! 2. `<executable dir>/models`
+//! 3. `<executable dir>/../Resources/models` (macOS app bundle)
+//! 4. `<data dir>/veilmask/models`
+
+use oar_ocr::domain::tasks::{TextDetectionConfig, TextRecognitionConfig};
+use oar_ocr::oarocr::{OAROCR, OAROCRBuilder};
+use oar_ocr::processors::LimitType;
+use std::path::{Path, PathBuf};
+use veilmask_core::Rect;
+use veilmask_core::ocr::{OcrError, OcrLine, TextLocator};
+
+pub const DET_MODEL: &str = "pp-ocrv5_mobile_det.onnx";
+pub const REC_MODEL: &str = "pp-ocrv5_mobile_rec.onnx";
+pub const DICT: &str = "ppocrv5_dict.txt";
+
+/// Candidate model directories, in search order.
+pub fn model_dirs() -> Vec<PathBuf> {
+    let mut v = Vec::new();
+    if let Ok(p) = std::env::var("VEILMASK_MODELS") {
+        v.push(PathBuf::from(p));
+    }
+    if let Ok(exe) = std::env::current_exe()
+        && let Some(dir) = exe.parent()
+    {
+        v.push(dir.join("models"));
+        v.push(dir.join("../Resources/models"));
+    }
+    if let Some(d) = dirs::data_dir() {
+        v.push(d.join("veilmask").join("models"));
+    }
+    v
+}
+
+/// First directory that contains all model files.
+pub fn find_models() -> Option<PathBuf> {
+    model_dirs().into_iter().find(|d| has_models(d))
+}
+
+pub fn has_models(dir: &Path) -> bool {
+    [DET_MODEL, REC_MODEL, DICT]
+        .iter()
+        .all(|f| dir.join(f).is_file())
+}
+
+#[derive(Debug, Clone)]
+pub struct OcrOptions {
+    /// Longest image side used for text detection. Screens have small text,
+    /// so the default keeps full HD frames at full resolution.
+    pub max_side: u32,
+    /// ONNX Runtime intra-op threads (None = library default).
+    pub threads: Option<usize>,
+}
+
+impl Default for OcrOptions {
+    fn default() -> Self {
+        OcrOptions {
+            max_side: 2560,
+            threads: None,
+        }
+    }
+}
+
+pub struct PaddleOcr {
+    inner: OAROCR,
+    dir: PathBuf,
+}
+
+impl PaddleOcr {
+    pub fn load(dir: &Path, opt: &OcrOptions) -> Result<PaddleOcr, OcrError> {
+        if !has_models(dir) {
+            return Err(OcrError::ModelMissing(dir.display().to_string()));
+        }
+        // Tuned for recall: masking a little too much is fine, missing text
+        // is not.
+        let det = TextDetectionConfig {
+            score_threshold: 0.25,
+            box_threshold: 0.45,
+            unclip_ratio: 1.8,
+            max_candidates: 3000,
+            limit_side_len: Some(opt.max_side),
+            limit_type: Some(LimitType::Max),
+            max_side_len: Some(opt.max_side.max(4000)),
+        };
+        let rec = TextRecognitionConfig {
+            score_threshold: 0.0,
+        };
+        let mut b = OAROCRBuilder::new(dir.join(DET_MODEL), dir.join(REC_MODEL), dir.join(DICT))
+            .text_detection_config(det)
+            .text_recognition_config(rec)
+            .return_word_box(true);
+        if let Some(t) = opt.threads {
+            b = b.ort_session(
+                oar_ocr::core::config::OrtSessionConfig::default().with_intra_threads(t),
+            );
+        }
+        let inner = b.build().map_err(|e| OcrError::Engine(e.to_string()))?;
+        Ok(PaddleOcr {
+            inner,
+            dir: dir.to_owned(),
+        })
+    }
+
+    /// Load from the first model directory that has the files.
+    pub fn load_default(opt: &OcrOptions) -> Result<PaddleOcr, OcrError> {
+        let dir = find_models().ok_or_else(|| {
+            OcrError::ModelMissing(
+                model_dirs()
+                    .iter()
+                    .map(|p| p.display().to_string())
+                    .collect::<Vec<_>>()
+                    .join(", "),
+            )
+        })?;
+        PaddleOcr::load(&dir, opt)
+    }
+}
+
+fn bbox_rect(b: &oar_ocr::processors::BoundingBox) -> Rect {
+    Rect::from_corners(b.x_min(), b.y_min(), b.x_max(), b.y_max())
+}
+
+impl TextLocator for PaddleOcr {
+    fn locate(&self, image: &image::RgbImage) -> Result<Vec<OcrLine>, OcrError> {
+        let mut results = self
+            .inner
+            .predict(vec![image.clone()])
+            .map_err(|e| OcrError::Engine(e.to_string()))?;
+        let Some(page) = results.pop() else {
+            return Ok(Vec::new());
+        };
+        let mut lines = Vec::with_capacity(page.text_regions.len());
+        for region in &page.text_regions {
+            let bbox = bbox_rect(&region.bounding_box);
+            // Text that was detected but not recognised is still kept with
+            // empty text: callers in strict mode may mask it anyway.
+            let text = region.text.as_deref().unwrap_or("").to_string();
+            let char_boxes = region
+                .word_boxes
+                .as_ref()
+                .map(|v| v.iter().map(bbox_rect).collect::<Vec<_>>());
+            lines.push(OcrLine {
+                text,
+                bbox,
+                char_boxes,
+                confidence: region.confidence.unwrap_or(0.0),
+            });
+        }
+        Ok(lines)
+    }
+
+    fn name(&self) -> String {
+        format!("PaddleOCR PP-OCRv5 mobile ({})", self.dir.display())
+    }
+}

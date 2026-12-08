@@ -1,0 +1,249 @@
+# veilmask built-in detection rules.
+#
+# Every rule belongs to one sensitivity class:
+#   secret   : must never be shown (API keys, passwords, private keys, tokens)
+#   personal : personal information (names, e-mail, phone, address, card numbers)
+#   system   : identifiers specific to a system (member IDs, UUIDs, ...)
+#   infra    : infrastructure details (IP addresses, internal host names, MAC)
+#
+# Fields:
+#   id, name, class        required
+#   pattern                Rust `regex` syntax
+#   keywords               literal words (alternative to pattern)
+#   group                  capture group to mask (default 0 = whole match)
+#   validator              "luhn" | "my_number" | "entropy"
+#   min_entropy            used by validator = "entropy" (bits per char)
+#   case_insensitive       default false
+#   default_enabled        default true; false = only active when a profile enables it
+#
+# These patterns were written for this project. Users can override any rule by
+# defining a rule with the same id in their own config file.
+
+# ----------------------------------------------------------------- secret ---
+
+[[rules]]
+id = "private_key_block"
+name = "秘密鍵 (PEM)"
+class = "secret"
+pattern = '-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----(?s:.*?)-----END (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----'
+
+[[rules]]
+id = "private_key_header"
+name = "秘密鍵ヘッダー"
+class = "secret"
+pattern = '-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----'
+
+[[rules]]
+id = "aws_access_key_id"
+name = "AWS アクセスキーID"
+class = "secret"
+pattern = '\b(?:AKIA|ASIA|ABIA|ACCA|AIDA|AROA|ANPA)[0-9A-Z]{16}\b'
+
+[[rules]]
+id = "aws_secret_access_key"
+name = "AWS シークレットアクセスキー"
+class = "secret"
+pattern = '''(?i)aws[\w.\-]{0,24}(?:secret|private)[\w.\-]{0,24}["']?\s*[:=]+\s*["']?([A-Za-z0-9/+=]{40})\b'''
+group = 1
+
+[[rules]]
+id = "github_token"
+name = "GitHub トークン"
+class = "secret"
+pattern = '\b(?:gh[pousr]_[A-Za-z0-9]{36,255}|github_pat_[A-Za-z0-9_]{60,255})\b'
+
+[[rules]]
+id = "gitlab_token"
+name = "GitLab トークン"
+class = "secret"
+pattern = '\bgl(?:pat|dt|rt|cbt|ptt|ft|imt|agent|oas)-[A-Za-z0-9_\-]{20,}\b'
+
+[[rules]]
+id = "slack_token"
+name = "Slack トークン"
+class = "secret"
+pattern = '\bxox[abposre]-[A-Za-z0-9\-]{10,}\b'
+
+[[rules]]
+id = "slack_webhook"
+name = "Slack Webhook URL"
+class = "secret"
+pattern = 'https://hooks\.slack\.com/(?:services|workflows|triggers)/[A-Za-z0-9/_\-]+'
+
+[[rules]]
+id = "anthropic_key"
+name = "Anthropic API キー"
+class = "secret"
+pattern = '\bsk-ant-[A-Za-z0-9_\-]{20,}'
+
+[[rules]]
+id = "openai_key"
+name = "OpenAI 形式の API キー (sk-)"
+class = "secret"
+pattern = '\bsk-(?:proj-|svcacct-|admin-|or-v1-)?[A-Za-z0-9_\-]{20,}'
+
+[[rules]]
+id = "google_api_key"
+name = "Google API キー"
+class = "secret"
+pattern = '\bAIza[0-9A-Za-z_\-]{35}\b'
+
+[[rules]]
+id = "google_oauth_secret"
+name = "Google OAuth クライアントシークレット"
+class = "secret"
+pattern = '\bGOCSPX-[A-Za-z0-9_\-]{20,}\b'
+
+[[rules]]
+id = "stripe_key"
+name = "Stripe キー"
+class = "secret"
+pattern = '\b(?:sk|rk|whsec)_(?:live|test)_[A-Za-z0-9]{16,}\b'
+
+[[rules]]
+id = "sendgrid_key"
+name = "SendGrid API キー"
+class = "secret"
+pattern = '\bSG\.[A-Za-z0-9_\-]{16,32}\.[A-Za-z0-9_\-]{30,64}\b'
+
+[[rules]]
+id = "npm_token"
+name = "npm トークン"
+class = "secret"
+pattern = '\bnpm_[A-Za-z0-9]{36}\b'
+
+[[rules]]
+id = "azure_storage_key"
+name = "Azure ストレージキー / 接続文字列"
+class = "secret"
+pattern = '(?i)(?:AccountKey|SharedAccessKey|SharedAccessSignature)\s*=\s*([A-Za-z0-9+/=%&:\-]{20,})'
+group = 1
+
+[[rules]]
+id = "jwt"
+name = "JWT"
+class = "secret"
+pattern = '\beyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}'
+
+[[rules]]
+id = "bearer_token"
+name = "Bearer トークン"
+class = "secret"
+pattern = '(?i)\b(?:bearer|token)\s+([A-Za-z0-9\-._~+/]{20,}=*)'
+group = 1
+
+[[rules]]
+id = "basic_auth_header"
+name = "Basic 認証ヘッダー"
+class = "secret"
+pattern = '(?i)\bauthorization\s*:\s*basic\s+([A-Za-z0-9+/]{8,}=*)'
+group = 1
+
+[[rules]]
+id = "url_credentials"
+name = "URL 内のパスワード"
+class = "secret"
+pattern = '''\b[a-zA-Z][a-zA-Z0-9+.\-]{1,20}://[^\s:/@"']{1,64}:([^\s@/"']{1,128})@'''
+group = 1
+
+[[rules]]
+id = "password_assignment"
+name = "パスワード・キーの代入"
+class = "secret"
+pattern = '''(?i)(?:pass(?:word|wd|phrase)?|pwd|secret|api[_\-]?key|apikey|access[_\-]?key|access[_\-]?token|auth[_\-]?token|refresh[_\-]?token|client[_\-]?secret|private[_\-]?key|パスワード|暗証番号)["']?\s*(?:[:=]|=>|：)\s*["']?([^\s"',;<>]{4,})'''
+group = 1
+
+[[rules]]
+id = "high_entropy_token"
+name = "ランダムな長い文字列 (推定)"
+class = "secret"
+pattern = '\b[A-Za-z0-9+/_\-]{32,}={0,2}'
+validator = "entropy"
+min_entropy = 4.2
+default_enabled = false
+
+# --------------------------------------------------------------- personal ---
+
+[[rules]]
+id = "email"
+name = "メールアドレス"
+class = "personal"
+pattern = '[A-Za-z0-9._%+\-]{1,64}@[A-Za-z0-9\-]{1,63}(?:\.[A-Za-z0-9\-]{1,63})*\.[A-Za-z]{2,24}'
+
+[[rules]]
+id = "phone_jp"
+name = "電話番号 (日本)"
+class = "personal"
+pattern = '(?:\+81[\s\-]?\(?0?\)?\d{1,4}|\b0\d{1,4})[\s\-－()（）]\d{1,4}[\s\-－()（）]?\d{3,4}\b|\b0[5789]0\d{8}\b'
+
+[[rules]]
+id = "phone_intl"
+name = "電話番号 (国際)"
+class = "personal"
+pattern = '\+(?:[1-79]\d{0,2})[\s\-.]?\(?\d{1,4}\)?(?:[\s\-.]?\d{2,4}){2,4}\b'
+
+[[rules]]
+id = "credit_card"
+name = "クレジットカード番号"
+class = "personal"
+pattern = '\b(?:\d[ \-]?){12,18}\d\b'
+validator = "luhn"
+
+[[rules]]
+id = "my_number"
+name = "マイナンバー (個人番号)"
+class = "personal"
+pattern = '\b\d{4}[ \-]?\d{4}[ \-]?\d{4}\b'
+validator = "my_number"
+
+[[rules]]
+id = "postal_code_jp"
+name = "郵便番号"
+class = "personal"
+pattern = '〒\s?\d{3}[\-－]\d{4}|\b\d{3}-\d{4}\b'
+
+[[rules]]
+id = "address_jp"
+name = "住所 (日本、推定)"
+class = "personal"
+pattern = '(?:北海道|東京都|京都府|大阪府|(?:青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)県)[^\s、。,]{1,12}?[市区町村郡][^\s、。,]{0,30}'
+
+[[rules]]
+id = "name_with_honorific"
+name = "敬称付きの氏名 (推定)"
+class = "personal"
+pattern = '[\p{Han}]{1,4}[\s　]?[\p{Han}\p{Hiragana}\p{Katakana}]{1,5}(?:様|樣|さま|さん|殿|氏|くん|君)'
+
+# ----------------------------------------------------------------- system ---
+
+[[rules]]
+id = "uuid"
+name = "UUID"
+class = "system"
+pattern = '\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'
+
+# ------------------------------------------------------------------ infra ---
+
+[[rules]]
+id = "ipv4"
+name = "IPv4 アドレス"
+class = "infra"
+pattern = '\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:/\d{1,2})?\b'
+
+[[rules]]
+id = "ipv6"
+name = "IPv6 アドレス"
+class = "infra"
+pattern = '\b(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b|\b(?:[0-9a-fA-F]{1,4}:){1,7}:(?:[0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{1,4}\b'
+
+[[rules]]
+id = "mac_address"
+name = "MAC アドレス"
+class = "infra"
+pattern = '\b[0-9A-Fa-f]{2}(?:[:\-][0-9A-Fa-f]{2}){5}\b'
+
+[[rules]]
+id = "internal_hostname"
+name = "社内ホスト名"
+class = "infra"
+pattern = '(?i)\b[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?)*\.(?:internal|local|corp|lan|intra|localdomain)\b'

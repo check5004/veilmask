@@ -1,0 +1,43 @@
+# Built-in masking profiles. A profile chooses which sensitivity classes are
+# masked, can switch individual rules on or off, and picks how masks look.
+#
+#   classes        = sensitivity classes to mask
+#   enable_rules   = rule ids to turn on even if they are off by default
+#   disable_rules  = rule ids to turn off
+#   text_style     = "label" | "fill" | "pseudonym"
+#   image_style    = "solid" | "mosaic"   (secret is always solid)
+
+[[profiles]]
+id = "log_analysis"
+name = "ログ解析 (シークレットのみ)"
+description = "API キーやパスワードなど絶対に見せられない情報だけを隠します。ログを AI に解析させる用途向け。"
+classes = ["secret"]
+text_style = "label"
+image_style = "solid"
+
+[[profiles]]
+id = "ai_upload"
+name = "AI・ネットへのアップロード"
+description = "シークレットと個人情報を隠します。同じ値は同じ仮名に置き換えるので、AI が文脈を追えます。"
+classes = ["secret", "personal"]
+enable_rules = ["high_entropy_token"]
+text_style = "pseudonym"
+image_style = "solid"
+
+[[profiles]]
+id = "screen_share"
+name = "画面共有・録画"
+description = "シークレット・個人情報・システム固有IDを隠します。OCR の読み違いに備えて推定ルールも有効です。"
+classes = ["secret", "personal", "system"]
+enable_rules = ["high_entropy_token"]
+text_style = "fill"
+image_style = "solid"
+
+[[profiles]]
+id = "customer_delivery"
+name = "顧客提出資料 (すべて)"
+description = "インフラ情報まで含めて全種類を隠します。"
+classes = ["secret", "personal", "system", "infra"]
+enable_rules = ["high_entropy_token"]
+text_style = "label"
+image_style = "solid"
