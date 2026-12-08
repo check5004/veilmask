@@ -41,6 +41,14 @@ Vera) and Noto Emoji / emoji-icon-font (OFL-1.1) fonts through
 `epaint_default_fonts`. Japanese text is drawn with fonts already installed on
 the operating system.
 
+## App icon and artwork
+
+The icon, logo and banner artwork in `assets/` are part of veilmask (MIT OR
+Apache-2.0). The raster masters were generated with OpenAI GPT Image 2.6
+(output owned by the project under OpenAI's terms); the logo wordmark uses
+outlines of the Inter typeface (SIL OFL 1.1, © The Inter Project Authors).
+Details: [assets/README.md](assets/README.md).
+
 ## Rust crates
 
 All Rust dependencies are under permissive licenses (MIT, Apache-2.0, BSD-2/3,
@@ -58,6 +66,7 @@ Main ones:
 | arboard | MIT OR Apache-2.0 |
 | rfd | MIT |
 | sysinfo | MIT |
+| winresource (build-time only, Windows icon) | MIT |
 | serde / toml | MIT OR Apache-2.0 |
 
 To list every crate with its license: `cargo metadata --format-version 1`

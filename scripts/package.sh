@@ -24,6 +24,8 @@ case "$OS" in
   linux)
     D="$STAGE/veilmask"; mkdir -p "$D"
     cp "$BIN/veilmask" "$BIN/veilmask-cli" "$D/"
+    cp "$ROOT/assets/icon/png/veilmask-512.png" "$D/veilmask.png"
+    cp "$ROOT/assets/linux/veilmask.desktop" "$D/"
     "$ROOT/scripts/fetch-models.sh" "$D/models"
     "$ROOT/scripts/fetch-ffmpeg.sh" linux "$D"
     docs "$D"
@@ -34,6 +36,7 @@ case "$OS" in
     APP="$STAGE/veilmask.app/Contents"
     mkdir -p "$APP/MacOS" "$APP/Resources"
     cp "$BIN/veilmask" "$BIN/veilmask-cli" "$APP/MacOS/"
+    cp "$ROOT/assets/icon/veilmask.icns" "$APP/Resources/veilmask.icns"
     "$ROOT/scripts/fetch-models.sh" "$APP/Resources/models"
     cat > "$APP/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -45,6 +48,7 @@ case "$OS" in
   <key>CFBundleVersion</key><string>${VERSION#v}</string>
   <key>CFBundleShortVersionString</key><string>${VERSION#v}</string>
   <key>CFBundleExecutable</key><string>veilmask</string>
+  <key>CFBundleIconFile</key><string>veilmask</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
   <key>NSHighResolutionCapable</key><true/>

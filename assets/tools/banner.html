@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Banner template. Render with:
+     node render.cjs "banner.html?bg=../brand/source/banner-background.png&w=1536&h=512" ...
+     (see assets/README.md) -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; }
+  body { font-family: 'Inter Display', 'Inter', sans-serif; color: #fff; }
+  .stage { position: relative; overflow: hidden; background-size: cover; background-position: center; }
+  .text { position: absolute; top: 50%; transform: translateY(-50%); }
+  .brand { display: flex; align-items: center; }
+  .brand img { display: block; }
+  .tag { font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; color: #F2F7FB; }
+  .meta { font-weight: 500; color: #A9C7DA; letter-spacing: 0.01em; }
+  .meta b { color: #FD6951; font-weight: 600; }
+</style></head><body>
+<div class="stage" id="s">
+  <div class="text" id="t">
+    <div class="brand"><img id="logo" src="../brand/logo-dark.svg"></div>
+    <div class="tag" id="tag">Mask secrets and personal data<br>in text, images and video.</div>
+    <div class="meta" id="meta"><b>100% offline</b> &nbsp;·&nbsp; Windows · macOS · Linux &nbsp;·&nbsp; Open source</div>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = +q.get('w'), h = +q.get('h'), k = +(q.get('k') || 1);
+  const s = document.getElementById('s');
+  s.style.width = w + 'px'; s.style.height = h + 'px';
+  s.style.backgroundImage = `url(${q.get('bg')})`;
+  const t = document.getElementById('t'); t.style.left = (q.get('left') || 104) * k + 'px';
+  document.getElementById('logo').style.height = 118 * k + 'px';
+  const tag = document.getElementById('tag');
+  if (q.get('narrow')) tag.innerHTML = 'Mask secrets and<br>personal data in text,<br>images and video.'; tag.style.fontSize = 38 * k + 'px'; tag.style.marginTop = 26 * k + 'px';
+  const meta = document.getElementById('meta');
+  if (q.get('narrow')) { meta.innerHTML = '<b>100% offline</b> &nbsp;·&nbsp; Open source<br>Windows · macOS · Linux'; meta.style.lineHeight = '1.6'; } meta.style.fontSize = 22 * k + 'px'; meta.style.marginTop = 22 * k + 'px';
+</script>
+</body></html>

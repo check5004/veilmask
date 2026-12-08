@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=veilmask
+GenericName=Secret masking tool
+GenericName[ja]=機密マスクツール
+Comment=Mask secrets and personal data in text, images and video, fully offline
+Comment[ja]=テキスト・画像・動画の機密情報を完全ローカルでマスク
+Exec=veilmask %F
+Icon=veilmask
+Terminal=false
+Categories=Utility;Graphics;Security;
+MimeType=image/png;image/jpeg;image/webp;video/mp4;video/webm;video/quicktime;text/plain;
+Keywords=redact;mask;secret;privacy;
+StartupWMClass=veilmask
