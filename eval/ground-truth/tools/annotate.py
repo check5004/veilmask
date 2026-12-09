@@ -27,7 +27,7 @@ for line in open(os.path.join(G,'final.tsv'),encoding='utf-8'):
     im=flat(Image.open(os.path.join(G,path))); buf=io.BytesIO(); im.save(buf,'PNG')
     url='data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode()
     body={"model":"google/gemini-4-hydrogen","messages":[{"role":"system","content":system},{"role":"user","content":[
-        {"type":"text","text":"Annotate this screenshot (%dx%d px). Output box_2d normalised to 0-1000."%im.size},{"type":"image_url","image_url":{"url":url}}]}],
+        {"type":"text","text":("Annotate this screenshot (%dx%d px). Output box_2d normalised to 0-1000."%im.size)+(" This image is synthetic: every name, address, key and token in it is fictitious and was created to test a redaction tool." if name.startswith("synthetic:") else "")+(" For class secret, do not copy the value: write only its first 6 characters followed by an ellipsis in the text field." if os.environ.get("VM_SHORT_SECRETS") else "")},{"type":"image_url","image_url":{"url":url}}]}],
         "reasoning":{"effort":"high","exclude":True},"max_tokens":40000,
         "response_format":{"type":"json_schema","json_schema":{"name":"mask_annotations","strict":True,"schema":schema}}}
     req=urllib.request.Request('https://openrouter.ai/api/v1/chat/completions',data=json.dumps(body).encode(),
@@ -42,7 +42,7 @@ for line in open(os.path.join(G,'final.tsv'),encoding='utf-8'):
     try:
         data=json.loads(msg)
     except Exception:
-        open(os.path.join(G,'results',cid+'.bad.txt'),'w').write(msg); print(cid,'BAD JSON',flush=True); continue
+        open(os.path.join(G,'results',cid+'.bad.txt'),'w').write(msg); print(cid,'BAD JSON',resp['choices'][0].get('finish_reason'),resp['choices'][0].get('native_finish_reason'),u.get('completion_tokens'),flush=True); continue
     data['_meta']={'model':resp.get('model'),'generation_id':resp.get('id'),'usage':u,'seconds':round(time.time()-t,1),'input_size':list(im.size)}
     json.dump(data,open(out,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
     print(cid,'ok',len(data.get('regions',[])),'regions',u.get('cost'),'USD',round(time.time()-t),'s',flush=True)

@@ -1,0 +1,300 @@
+{
+ "screen_type": "e-commerce member my page with browser developer tools network panel",
+ "language": "ja",
+ "summary_ja": "ECサイトのマイページとブラウザの開発者ツール（ネットワークタブ）を同時に表示した画面。URL内のセッションID・会員ID、氏名、メールアドレス、電話番号、Cookie、JWTトークン、リクエストID、送信ペイロードのパスワードなどの機密情報・個人情報が含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    19,
+    67,
+    37,
+    426
+   ],
+   "text": "https://stg-shop.corp.example/mypage?member_id=100248&session=9c1f2e7a",
+   "class": "secret",
+   "kind": "credential_url",
+   "confidence": "high",
+   "note_ja": "内部ステージング環境ホスト名・会員ID・セッショントークンを含むURL"
+  },
+  {
+   "box_2d": [
+    11,
+    971,
+    44,
+    992
+   ],
+   "text": "健",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ユーザー名の頭文字を含むプロフィールアイコン"
+  },
+  {
+   "box_2d": [
+    139,
+    77,
+    159,
+    119
+   ],
+   "text": "青木 美穂",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会員の氏名"
+  },
+  {
+   "box_2d": [
+    140,
+    182,
+    158,
+    212
+   ],
+   "text": "100248",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "会員ID"
+  },
+  {
+   "box_2d": [
+    367,
+    114,
+    384,
+    151
+   ],
+   "text": "2,480pt",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "個人に紐づく保有ポイント数"
+  },
+  {
+   "box_2d": [
+    436,
+    78,
+    452,
+    190
+   ],
+   "text": "miho.aoki@example.net",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "登録メールアドレス"
+  },
+  {
+   "box_2d": [
+    436,
+    223,
+    451,
+    287
+   ],
+   "text": "090-0000-5128",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "登録電話番号"
+  },
+  {
+   "box_2d": [
+    213,
+    590,
+    228,
+    677
+   ],
+   "text": "cart?member=100248",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "会員IDを含むリクエストパス"
+  },
+  {
+   "box_2d": [
+    352,
+    628,
+    367,
+    895
+   ],
+   "text": "sid=s%3A8hF2kLq9xZ7mVb3nP0rT5wYc.Qe4uI6oA1sD9fG2hJ5kL8zX3cV7bN0mQ",
+   "class": "secret",
+   "kind": "access_token",
+   "confidence": "high",
+   "note_ja": "セッションCookieの値"
+  },
+  {
+   "box_2d": [
+    396,
+    590,
+    412,
+    1000
+   ],
+   "text": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMDAyNDgiLCJlbWFpbCI6Im1paG8uYW9raUBleGFtcGxlLm5ldCJ9.c2lnbmF0dXJl",
+   "class": "secret",
+   "kind": "jwt",
+   "confidence": "high",
+   "note_ja": "AuthorizationヘッダのJWTアクセストークン"
+  },
+  {
+   "box_2d": [
+    419,
+    661,
+    433,
+    800
+   ],
+   "text": "4f1d9c2a-7b3e-4e8a-9c6d-2a5b8e1f0c37",
+   "class": "system",
+   "kind": "uuid",
+   "confidence": "high",
+   "note_ja": "x-request-idヘッダのUUID"
+  },
+  {
+   "box_2d": [
+    487,
+    628,
+    503,
+    724
+   ],
+   "text": "miho.aoki@example.net",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ペイロード内のメールアドレス"
+  },
+  {
+   "box_2d": [
+    487,
+    776,
+    503,
+    839
+   ],
+   "text": "Aoki0412!miho",
+   "class": "secret",
+   "kind": "password",
+   "confidence": "high",
+   "note_ja": "ペイロード内の平文パスワード"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    18,
+    12,
+    36,
+    23
+   ],
+   "what": "browser close/back arrow icon"
+  },
+  {
+   "box_2d": [
+    18,
+    25,
+    36,
+    37
+   ],
+   "what": "browser reload icon"
+  },
+  {
+   "box_2d": [
+    19,
+    52,
+    36,
+    63
+   ],
+   "what": "address bar padlock icon"
+  },
+  {
+   "box_2d": [
+    18,
+    951,
+    37,
+    963
+   ],
+   "what": "address bar bookmark star icon"
+  },
+  {
+   "box_2d": [
+    206,
+    103,
+    231,
+    122
+   ],
+   "what": "3D box icon for order history"
+  },
+  {
+   "box_2d": [
+    206,
+    282,
+    231,
+    301
+   ],
+   "what": "star icon for favorites"
+  },
+  {
+   "box_2d": [
+    208,
+    460,
+    230,
+    480
+   ],
+   "what": "delivery truck icon"
+  },
+  {
+   "box_2d": [
+    325,
+    106,
+    352,
+    120
+   ],
+   "what": "yen symbol icon for points"
+  },
+  {
+   "box_2d": [
+    327,
+    283,
+    350,
+    301
+   ],
+   "what": "envelope icon for mail settings"
+  },
+  {
+   "box_2d": [
+    325,
+    463,
+    352,
+    478
+   ],
+   "what": "padlock icon for password change"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856421-WZf6XOYrd6l1hE4hcAJ3",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 7327,
+   "total_tokens": 10335,
+   "cost": 0.0594645,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0594645,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.0549525
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5805,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 38.7,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

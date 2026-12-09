@@ -1,6 +1,6 @@
 # Image sources
 
-All images come from Wikimedia Commons under the free licences listed below. They are redistributed here unchanged except where noted (some are the 960 px wide thumbnails Commons serves). Reuse them under the same licence terms and credit the authors.
+Images marked synthetic were rendered from `synthetic/` (HTML with fictitious Japanese business data, MIT OR Apache-2.0). The others come from Wikimedia Commons under the free licences listed below. They are redistributed here unchanged except where noted (some are the 960 px wide thumbnails Commons serves). Reuse them under the same licence terms and credit the authors.
 
 | ID | File | Author | Licence | Resolution |
 |---|---|---|---|---|
@@ -33,3 +33,18 @@ All images come from Wikimedia Commons under the free licences listed below. The
 | 27 | [Dolphin_19.04_Kvantum_Theme.png](https://commons.wikimedia.org/wiki/File:Dolphin_19.04_Kvantum_Theme.png) | Alexander Davronov | cc-by-sa-4.0 | Wikimedia 960px-wide thumbnail |
 | 28 | [K3b_screenshot-ja.png](https://commons.wikimedia.org/wiki/File:K3b_screenshot-ja.png) | see source page | GPL | Wikimedia 960px-wide thumbnail |
 | 29 | [Floorp_Browser_11.1.2_Screenshot.png](https://commons.wikimedia.org/wiki/File:Floorp_Browser_11.1.2_Screenshot.png) | Kazu selen | cc-by-sa-4.0 | Wikimedia 960px-wide thumbnail |
+| 30 | [j01-ec-order-list](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 31 | [j02-ec-order-detail](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 32 | [j03-member-list](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 33 | [j04-crm-customer](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 34 | [j05-mail-client](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 35 | [j06-chat-workspace](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 36 | [j07-terminal-deploy](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 37 | [j08-editor-env](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 38 | [j09-invoice](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 39 | [j10-browser-devtools](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 40 | [j11-dashboard-icons](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 41 | [j12-hr-employee](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 42 | [j13-contact-form](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 43 | [j14-app-log](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |
+| 44 | [j15-mobile-settings](https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic) | veilmask contributors (generated, all data fictitious) | MIT OR Apache-2.0 | synthetic (rendered HTML) |

@@ -1,0 +1,316 @@
+{
+ "screen_type": "HR employee profile page",
+ "language": "ja",
+ "summary_ja": "社員情報詳細画面であり、氏名、社員番号、生年月日、個人番号（マイナンバー）、住所、電話番号、緊急連絡先、基本給、銀行口座、健康保険証番号、入社日、社用メールアドレスなどの個人情報・機密情報が多数表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    57,
+    163,
+    89,
+    187
+   ],
+   "text": "中",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "氏名の頭文字を示すアバター"
+  },
+  {
+   "box_2d": [
+    51,
+    196,
+    76,
+    261
+   ],
+   "text": "中島 優子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名"
+  },
+  {
+   "box_2d": [
+    75,
+    237,
+    92,
+    307
+   ],
+   "text": "E-20180417",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "システム上の社員番号"
+  },
+  {
+   "box_2d": [
+    75,
+    311,
+    93,
+    385
+   ],
+   "text": "経営企画部 主任",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "所属部署および役職は個人の特定につながる情報"
+  },
+  {
+   "box_2d": [
+    162,
+    260,
+    180,
+    327
+   ],
+   "text": "ナカジマ ユウコ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員氏名のフリガナ"
+  },
+  {
+   "box_2d": [
+    197,
+    260,
+    214,
+    372
+   ],
+   "text": "1990年5月18日(36歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "生年月日および年齢"
+  },
+  {
+   "box_2d": [
+    232,
+    260,
+    249,
+    350
+   ],
+   "text": "1234 5678 9011",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人番号（マイナンバー）"
+  },
+  {
+   "box_2d": [
+    266,
+    260,
+    284,
+    494
+   ],
+   "text": "〒330-0854 埼玉県さいたま市大宮区桜木町1-7-5",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "郵便番号を含む現住所"
+  },
+  {
+   "box_2d": [
+    301,
+    260,
+    317,
+    344
+   ],
+   "text": "048-000-2271",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "固定電話番号"
+  },
+  {
+   "box_2d": [
+    301,
+    357,
+    317,
+    443
+   ],
+   "text": "090-0000-8803",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "携帯電話番号"
+  },
+  {
+   "box_2d": [
+    335,
+    260,
+    352,
+    318
+   ],
+   "text": "中島 浩(夫)",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "緊急連絡先の氏名および続柄"
+  },
+  {
+   "box_2d": [
+    335,
+    318,
+    352,
+    403
+   ],
+   "text": "080-0000-6630",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "緊急連絡先の電話番号"
+  },
+  {
+   "box_2d": [
+    162,
+    712,
+    181,
+    767
+   ],
+   "text": "¥342,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の基本給金額"
+  },
+  {
+   "box_2d": [
+    197,
+    713,
+    215,
+    886
+   ],
+   "text": "さくらば銀行 大宮支店 普通 7654321",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "給与振込先の銀行口座情報"
+  },
+  {
+   "box_2d": [
+    232,
+    713,
+    249,
+    817
+   ],
+   "text": "記号 1201 番号 4587",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "健康保険証の記号・番号"
+  },
+  {
+   "box_2d": [
+    266,
+    713,
+    284,
+    792
+   ],
+   "text": "2018年4月17日",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "従業員の入社日"
+  },
+  {
+   "box_2d": [
+    301,
+    712,
+    319,
+    875
+   ],
+   "text": "y.nakajima@corp.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "社用メールアドレス"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    25,
+    16,
+    42,
+    26
+   ],
+   "what": "home navigation icon"
+  },
+  {
+   "box_2d": [
+    68,
+    16,
+    84,
+    27
+   ],
+   "what": "employee directory navigation icon"
+  },
+  {
+   "box_2d": [
+    110,
+    16,
+    126,
+    26
+   ],
+   "what": "attendance calendar navigation icon"
+  },
+  {
+   "box_2d": [
+    152,
+    17,
+    168,
+    25
+   ],
+   "what": "yen currency navigation icon"
+  },
+  {
+   "box_2d": [
+    194,
+    16,
+    212,
+    25
+   ],
+   "what": "document request navigation icon"
+  },
+  {
+   "box_2d": [
+    237,
+    16,
+    254,
+    27
+   ],
+   "what": "settings gear navigation icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856482-LCCQm8hwZ7nwD7Q2qmxw",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 4321,
+   "total_tokens": 7329,
+   "cost": 0.0369195,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0369195,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.0324075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2410,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 25.5,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

@@ -75,11 +75,18 @@ for cid, name, path, _tag in rows:
     tricky = [{'box': nbox(x['box_2d']), 'what': x.get('what', '')} for x in r.get('tricky_non_sensitive', [])
               if isinstance(x.get('box_2d'), list) and len(x['box_2d']) == 4]
     tx = meta.get(name, '')
-    src_info = {'title': 'File:' + name, 'url': 'https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(name.replace(' ', '_')),
+    if name.startswith('synthetic:'):
+        stem = name.split(':', 1)[1]
+        src_info = {'title': stem, 'url': 'https://github.com/check5004/veilmask/tree/main/eval/ground-truth/synthetic',
+                    'author': 'veilmask contributors (generated, all data fictitious)', 'license': 'MIT OR Apache-2.0',
+                    'resolution_note': 'synthetic (rendered HTML)'}
+    else:
+      src_info = {'title': 'File:' + name, 'url': 'https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(name.replace(' ', '_')),
                 'author': author_of(tx), 'license': license_of(tx),
                 'resolution_note': 'original' if path.startswith('orig/') else 'Wikimedia 960px-wide thumbnail'}
+    synthetic = name.startswith('synthetic:')
     site.append({'id': iid, 'file': 'images/%s.webp' % iid, 'thumb': 'thumbs/%s.webp' % iid, 'w': w, 'h': h, 'title': name,
-                 'source_page': src_info['url'], 'license': src_info['license'], 'author': src_info['author'],
+                 'source_page': src_info['url'], 'synthetic': name.startswith('synthetic:'), 'license': src_info['license'], 'author': src_info['author'],
                  'screen_type': r.get('screen_type', ''), 'language': r.get('language', ''), 'summary_ja': r.get('summary_ja', ''),
                  'regions': regs, 'tricky': tricky})
     rv = REV.get(iid, {}); edits = rv.get('edits', {})
@@ -94,7 +101,7 @@ for cid, name, path, _tag in rows:
         out_regs.append({'id': a['rid'], 'class': a.get('class', 'personal'), 'kind': a.get('kind', 'other'), 'text': a.get('text', ''),
                          'bbox': px(a['box'], w, h), 'box_norm': [round(v, 1) for v in a['box']], 'origin': 'human',
                          'confidence': 'high', 'human_edited': True, 'note_ja': ''})
-    images.append({'id': iid, 'file': 'images/%s.%s' % (iid, ext), 'width': w, 'height': h, 'source': src_info,
+    images.append({'id': iid, 'synthetic': name.startswith('synthetic:'), 'file': 'images/%s.%s' % (iid, ext), 'width': w, 'height': h, 'source': src_info,
                    'screen_type': r.get('screen_type', ''), 'language': r.get('language', ''), 'summary_ja': r.get('summary_ja', ''),
                    'review': {'status': rv.get('status', 'todo'), 'note': rv.get('note', ''), 'updated_at': rv.get('updatedAt')},
                    'regions': out_regs, 'removed_by_reviewer': removed,
@@ -107,11 +114,13 @@ gt = {'format': 'veilmask-ground-truth/1', 'generated': datetime.date.today().is
       'classes': CLASSES, 'images': images}
 json.dump(gt, open(os.path.join(OUT, 'annotations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 with open(os.path.join(OUT, 'SOURCES.md'), 'w', encoding='utf-8') as f:
-    f.write('# Image sources\n\nAll images come from Wikimedia Commons under the free licences listed below. '
+    f.write('# Image sources\n\nImages marked synthetic were rendered from `synthetic/` (HTML with fictitious Japanese business data, MIT OR Apache-2.0). '
+            'The others come from Wikimedia Commons under the free licences listed below. '
             'They are redistributed here unchanged except where noted (some are the 960 px wide thumbnails Commons serves). '
             'Reuse them under the same licence terms and credit the authors.\n\n| ID | File | Author | Licence | Resolution |\n|---|---|---|---|---|\n')
     for iid, s in sources:
         a = s['author'].replace('|', '/')
-        f.write('| %s | [%s](%s) | %s | %s | %s |\n' % (iid, s['title'][5:], s['url'], a, s['license'], s['resolution_note']))
+        t = s['title'][5:] if s['title'].startswith('File:') else s['title']
+        f.write('| %s | [%s](%s) | %s | %s | %s |\n' % (iid, t, s['url'], a, s['license'], s['resolution_note']))
 n = sum(len(i['regions']) for i in images)
 print('built', len(images), 'images,', n, 'regions')

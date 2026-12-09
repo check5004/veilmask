@@ -7,7 +7,8 @@ veilmask の検出精度を、開発者自身のスクリーンショットと�
 
 | パス | 内容 |
 |---|---|
-| `images/` | 画面のスクリーンショット（Wikimedia Commons の自由ライセンス画像）。出典・作者・ライセンスは [SOURCES.md](SOURCES.md) |
+| `images/` | 画面のスクリーンショット。Wikimedia Commons の自由ライセンス画像と、`synthetic/` で作った日本語の業務画面。出典・作者・ライセンスは [SOURCES.md](SOURCES.md) |
+| `synthetic/` | 日本語の業務画面の生成元（架空データの HTML を Playwright で撮影）。`python3 gen_synth.py <dir> && node render_synth.js <dir>` |
 | `annotations.json` | 正解データ本体。画像ごとの「隠すべき領域」と種類、誤検出しやすいアイコン類の位置 |
 | `gemini-raw/` | モデルが返した JSON そのまま（座標は Gemini 形式 `[ymin, xmin, ymax, xmax]`、0〜1000） |
 | `prompt.md` | モデルに渡した指示文（マスクの観点と種類の定義） |
@@ -16,9 +17,10 @@ veilmask の検出精度を、開発者自身のスクリーンショットと�
 
 ## 作り方
 
-1. Wikimedia Commons から、メール、チャット、CRM、パスワード管理、API キー設定、DB 管理、端末、日本語 UI などの画面と、アイコンが多く機密のない画面を選んだ。Commons は自由ライセンスのみを受け入れるため、全て出典表示つきで再配布できる。
-2. `google/gemini-4-hydrogen`（OpenRouter 経由、reasoning high、JSON スキーマ指定）に 1 枚ずつ読ませ、`prompt.md` の観点で隠すべき箇所と種類を出させた。
-3. 人のレビュー（レビュー用ページで、種類の修正・削除・見逃しの追加）を反映する。`review.status` が `todo` の画像は未レビューで、モデルの出力そのまま。
+1. 日本語の業務画面（EC の注文一覧・注文詳細、会員一覧、CRM、メール、社内チャット、端末、`.env`、請求書、DevTools、人事、問い合わせフォーム、アプリログ、アイコンだけのダッシュボードとスマホ設定）を `synthetic/` で作った。氏名・住所・番号・キーは全て架空で、キーは公式の例示値か無効な乱数。電話番号は `0000` を含む存在しない番号にしている。
+2. Wikimedia Commons から、メール、チャット、CRM、パスワード管理、API キー設定、DB 管理、端末、日本語 UI などの画面と、アイコンが多く機密のない画面を選んだ。Commons は自由ライセンスのみを受け入れるため、全て出典表示つきで再配布できる。
+3. `google/gemini-4-hydrogen`（OpenRouter 経由、reasoning high、JSON スキーマ指定）に 1 枚ずつ読ませ、`prompt.md` の観点で隠すべき箇所と種類を出させた。
+4. 人のレビュー（レビュー用ページで、種類の修正・削除・見逃しの追加）を反映する。`review.status` が `todo` の画像は未レビューで、モデルの出力そのまま。
 
 モデルの出力は見逃しや誤りを含みうるので、`review.status` が `ok` か `fixed` の画像を正解として扱うのが安全です。
 
