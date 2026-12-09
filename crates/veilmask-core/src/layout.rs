@@ -144,7 +144,10 @@ fn unreadable(lines: &[OcrLine]) -> Vec<LineHit> {
         .iter()
         .enumerate()
         .filter(|(_, l)| {
-            l.bbox.h >= 8 && l.bbox.w >= 8 && (l.text.trim().is_empty() || l.confidence < 0.5)
+            l.bbox.h >= 8
+                && l.bbox.w >= 8
+                && (l.text.trim().is_empty() || l.confidence < 0.5)
+                && !icon_like(l)
         })
         .map(|(i, _)| {
             LineHit::whole(
@@ -156,6 +159,18 @@ fn unreadable(lines: &[OcrLine]) -> Vec<LineHit> {
             )
         })
         .collect()
+}
+
+/// A box the size of a single glyph that could not be read: almost always an
+/// icon (tab favicons, toolbar and menu symbols, copy buttons). A single
+/// unreadable character also gives little away, so such boxes are not
+/// treated as unreadable text.
+fn icon_like(l: &OcrLine) -> bool {
+    let t = l.text.trim();
+    let n = t.chars().count();
+    let unread = t.is_empty() || l.confidence < 0.5;
+    let (w, h) = (l.bbox.w as f32, l.bbox.h.max(1) as f32);
+    unread && ((n <= 2 && w <= h * 1.6) || (n <= 1 && w <= h * 2.5))
 }
 
 /// Precomputed geometry of the lines.
@@ -759,5 +774,25 @@ mod tests {
         let lines = vec![line("hello", 0, 0, 50), line("world", 0, 40, 50)];
         let d = detect_in_lines(&e.scanner(&p), &lines, MapOptions::default());
         assert_eq!(d.len(), 2);
+    }
+
+    #[test]
+    fn icons_are_not_unreadable_text() {
+        let mut icon = line("国", 0, 0, 20);
+        icon.confidence = 0.1;
+        let mut blank = line("", 200, 0, 18);
+        blank.confidence = 0.0;
+        // Unreadable text several glyphs wide is still masked.
+        let mut smudge = line("xq", 0, 100, 90);
+        smudge.confidence = 0.2;
+        let lines = vec![
+            icon,
+            line("その他", 24, 0, 50),
+            blank,
+            line("Settings", 222, 0, 60),
+            smudge,
+        ];
+        let m = masked("strict", &lines);
+        assert_eq!(m, ["xq"]);
     }
 }

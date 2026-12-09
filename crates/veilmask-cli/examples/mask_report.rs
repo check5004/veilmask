@@ -28,6 +28,16 @@ fn main() {
             .iter()
             .map(|f| format!("{}={:?}", f.rule_id, &l.text[f.start..f.end]))
             .collect();
-        println!("{mark} {:?} {:?} {}", l.text, hit, found.join(" "));
+        println!(
+            "{mark} {:.2} {}x{}@{},{} {:?} {:?} {}",
+            l.confidence,
+            l.bbox.w,
+            l.bbox.h,
+            l.bbox.x,
+            l.bbox.y,
+            l.text,
+            hit,
+            found.join(" ")
+        );
     }
 }
