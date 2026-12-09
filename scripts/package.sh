@@ -15,6 +15,13 @@ case "$OS" in
   windows)
     D="$STAGE/veilmask"; mkdir -p "$D"
     cp "$BIN/veilmask.exe" "$BIN/veilmask-cli.exe" "$D/"
+    # OCR on the GPU (DirectML) needs the DirectML.dll that came with the
+    # ONNX Runtime build; the copy in Windows itself is often too old.
+    CACHE=""
+    if [ -n "${LOCALAPPDATA:-}" ]; then CACHE="$(cygpath -u "$LOCALAPPDATA" 2>/dev/null || echo "$LOCALAPPDATA")/ort.pyke.io"; fi
+    DML="$(find "$ROOT/target" ${CACHE:+"$CACHE"} -name DirectML.dll 2>/dev/null | head -n1 || true)"
+    if [ -z "$DML" ]; then echo "DirectML.dll not found" >&2; exit 1; fi
+    cp "$DML" "$D/"
     "$ROOT/scripts/fetch-models.sh" "$D/models"
     "$ROOT/scripts/fetch-ffmpeg.sh" windows "$D"
     docs "$D"

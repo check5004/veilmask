@@ -67,9 +67,9 @@ impl App {
             analyze_every: 2,
             ..Default::default()
         };
-        // Weak machines: OCR whole frames less often and verify every 2nd frame.
+        // Weak machines: OCR every 4th frame.
         if caps.tier == veilmask_core::spec::Tier::Low {
-            video_options.verify_step = 2;
+            video_options.analyze_every = 4;
         }
         let mut app = App {
             engine,
@@ -1085,6 +1085,10 @@ impl App {
                             {
                                 self.video_options.analyze_every = every;
                                 self.video_options.analyzer.full_ocr_on_change = full;
+                                // The most careful setting also checks the
+                                // encoded file, every frame fully.
+                                self.video_options.verify_output_file = full;
+                                self.video_options.verify_step = if full { 1 } else { 4 };
                             }
                         }
                     })

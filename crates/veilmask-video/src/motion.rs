@@ -176,24 +176,36 @@ fn px_eq(a: &[u8], ai: usize, b: &[u8], bi: usize) -> bool {
 }
 
 /// Refine coarse candidate shifts at full resolution: test the
-/// neighbourhood of each candidate on sampled rows and keep the shifts that
-/// explain most of the sampled pixels.
+/// neighbourhood of each candidate on sampled pixels and keep the shifts that
+/// explain most of them.
+///
+/// Only sampled pixels that changed in place are tested (the static
+/// background says nothing about motion), and the exact candidate is tried
+/// first: when it already explains almost everything, the neighbourhood is
+/// not searched.
 pub fn refine_shifts(prev: &RgbImage, cur: &RgbImage, coarse: &[Shift], radius: i32) -> Vec<Shift> {
+    let samples = changed_samples(prev, cur, 7, 3);
+    if samples.len() < 64 {
+        return Vec::new();
+    }
     let mut out: Vec<Shift> = Vec::new();
     for &(cx, cy) in coarse {
         if (cx, cy) == (0, 0) {
             continue;
         }
-        let mut best: Option<(Shift, f32)> = None;
-        for dy in -radius..=radius {
-            for dx in -radius..=radius {
-                let s = (cx + dx, cy + dy);
-                if s == (0, 0) {
-                    continue;
-                }
-                let score = match_ratio(prev, cur, s, 7);
-                if best.is_none_or(|(_, b)| score > b) {
-                    best = Some((s, score));
+        let exact = match_ratio(prev, cur, &samples, (cx, cy));
+        let mut best: Option<(Shift, f32)> = Some(((cx, cy), exact));
+        if exact < 0.9 {
+            for dy in -radius..=radius {
+                for dx in -radius..=radius {
+                    let s = (cx + dx, cy + dy);
+                    if s == (0, 0) || (dx, dy) == (0, 0) {
+                        continue;
+                    }
+                    let score = match_ratio(prev, cur, &samples, s);
+                    if best.is_none_or(|(_, b)| score > b) {
+                        best = Some((s, score));
+                    }
                 }
             }
         }
@@ -207,41 +219,65 @@ pub fn refine_shifts(prev: &RgbImage, cur: &RgbImage, coarse: &[Shift], radius: 
     out
 }
 
-/// Fraction of sampled overlapping pixels where `cur(x, y) == prev(x-dx, y-dy)`.
-/// Pixels that are identical without shifting (static background) are
-/// ignored so that a small moving area is not drowned by the background.
-fn match_ratio(prev: &RgbImage, cur: &RgbImage, (dx, dy): Shift, row_step: usize) -> f32 {
+/// Sampled pixel positions (every `row_step`-th row, every `col_step`-th
+/// column) whose colour changed in place.
+fn changed_samples(
+    prev: &RgbImage,
+    cur: &RgbImage,
+    row_step: usize,
+    col_step: usize,
+) -> Vec<(i32, i32)> {
+    let (w, h) = (cur.width() as i32, cur.height() as i32);
+    let (p, c) = (prev.as_raw(), cur.as_raw());
+    let mut out = Vec::new();
+    let mut y = 0;
+    while y < h {
+        let mut x = 0;
+        while x < w {
+            let ci = ((y * w + x) * 3) as usize;
+            if !px_eq(c, ci, p, ci) {
+                out.push((x, y));
+            }
+            x += col_step as i32;
+        }
+        y += row_step as i32;
+    }
+    out
+}
+
+/// Fraction of `samples` (pixels that changed in place) where
+/// `cur(x, y) == prev(x-dx, y-dy)`. Samples whose source lies outside the
+/// frame are not counted.
+fn match_ratio(prev: &RgbImage, cur: &RgbImage, samples: &[(i32, i32)], (dx, dy): Shift) -> f32 {
     let (w, h) = (cur.width() as i32, cur.height() as i32);
     let (p, c) = (prev.as_raw(), cur.as_raw());
     let mut hit = 0u32;
     let mut total = 0u32;
-    let mut y = 0;
-    while y < h {
-        let sy = y - dy;
-        if sy >= 0 && sy < h {
-            let mut x = 0;
-            while x < w {
-                let sx = x - dx;
-                if sx >= 0 && sx < w {
-                    let ci = ((y * w + x) * 3) as usize;
-                    let si = ((sy * w + sx) * 3) as usize;
-                    if !px_eq(c, ci, p, ci) {
-                        total += 1;
-                        if px_eq(c, ci, p, si) {
-                            hit += 1;
-                        }
-                    }
-                }
-                x += 3;
-            }
+    for &(x, y) in samples {
+        let (sx, sy) = (x - dx, y - dy);
+        if sx < 0 || sy < 0 || sx >= w || sy >= h {
+            continue;
         }
-        y += row_step as i32;
+        total += 1;
+        let ci = ((y * w + x) * 3) as usize;
+        if px_eq(c, ci, p, ((sy * w + sx) * 3) as usize) {
+            hit += 1;
+        }
     }
     if total < 64 {
         0.0
     } else {
         hit as f32 / total as f32
     }
+}
+
+/// Fraction of sampled pixels that changed in place: a cheap first look
+/// that lets the caller skip motion estimation when almost nothing changed
+/// (a moving mouse pointer, a ticking clock).
+pub fn changed_fraction(prev: &RgbImage, cur: &RgbImage) -> f32 {
+    let n = changed_samples(prev, cur, 4, 4).len();
+    let total = (cur.width() as usize).div_ceil(4) * (cur.height() as usize).div_ceil(4);
+    n as f32 / total.max(1) as f32
 }
 
 /// Result of comparing a frame with the previous one.
@@ -253,7 +289,12 @@ pub struct ChangeMap {
     pub dirty_rows: Vec<(u32, u32)>,
     /// Fraction of all pixels that are unexplained.
     pub dirty_fraction: f32,
+    /// `TILE`x`TILE` tiles with at least `min_px` unexplained pixels.
+    pub dirty_tiles: Vec<Rect>,
 }
+
+/// Tile size of `ChangeMap::dirty_tiles`.
+pub const TILE: u32 = 32;
 
 impl ChangeMap {
     pub fn is_static(&self) -> bool {
@@ -264,31 +305,98 @@ impl ChangeMap {
 /// Compare `cur` with `prev` using the given shifts. A row is dirty when at
 /// least `min_px` of its pixels are unexplained.
 pub fn change_map(prev: &RgbImage, cur: &RgbImage, shifts: &[Shift], min_px: u32) -> ChangeMap {
+    change_map_ignoring(prev, cur, shifts, min_px, &[])
+}
+
+/// [`change_map`], with the pixels of `cur` inside `ignore` counted as
+/// explained.
+pub fn change_map_ignoring(
+    prev: &RgbImage,
+    cur: &RgbImage,
+    shifts: &[Shift],
+    min_px: u32,
+    ignore: &[Rect],
+) -> ChangeMap {
     let (w, h) = (cur.width() as i32, cur.height() as i32);
+    // Per row, the x ranges to ignore.
+    let mut ignored_x: Vec<Vec<(i32, i32)>> = Vec::new();
+    if !ignore.is_empty() {
+        ignored_x = vec![Vec::new(); h as usize];
+        for r in ignore {
+            let Some(c) = r.clip(w as u32, h as u32) else {
+                continue;
+            };
+            for y in c.y..c.bottom() {
+                ignored_x[y as usize].push((c.x, c.right()));
+            }
+        }
+    }
+    let ignored_x = &ignored_x;
     let (p, c) = (prev.as_raw(), cur.as_raw());
+    let tiles_x = (w as u32).div_ceil(TILE) as usize;
+    let tiles_y = (h as u32).div_ceil(TILE) as usize;
+    // Rows are independent: split them over threads.
+    let threads = std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(1)
+        .clamp(1, 16);
+    let chunk = (h as usize).div_ceil(threads).max(1) as i32;
+    let parts: Vec<(Vec<u32>, Vec<u32>)> = std::thread::scope(|scope| {
+        let handles: Vec<_> = (0..threads as i32)
+            .map(|t| {
+                scope.spawn(move || {
+                    let (y0, y1) = (t * chunk, ((t + 1) * chunk).min(h));
+                    let mut row_counts = Vec::with_capacity((y1 - y0).max(0) as usize);
+                    let mut tile_count = vec![0u32; tiles_x * tiles_y];
+                    for y in y0..y1 {
+                        let mut count = 0u32;
+                        let row = y * w;
+                        let skip: &[(i32, i32)] = ignored_x
+                            .get(y as usize)
+                            .map(|v| v.as_slice())
+                            .unwrap_or(&[]);
+                        for x in 0..w {
+                            let ci = ((row + x) * 3) as usize;
+                            if px_eq(c, ci, p, ci) {
+                                continue;
+                            }
+                            if skip.iter().any(|&(a, b)| x >= a && x < b) {
+                                continue;
+                            }
+                            let explained = shifts.iter().any(|&(dx, dy)| {
+                                let (sx, sy) = (x - dx, y - dy);
+                                sx >= 0
+                                    && sy >= 0
+                                    && sx < w
+                                    && sy < h
+                                    && px_eq(c, ci, p, ((sy * w + sx) * 3) as usize)
+                            });
+                            if !explained {
+                                count += 1;
+                                tile_count[(y as u32 / TILE) as usize * tiles_x
+                                    + (x as u32 / TILE) as usize] += 1;
+                            }
+                        }
+                        row_counts.push(count);
+                    }
+                    (row_counts, tile_count)
+                })
+            })
+            .collect();
+        handles.into_iter().map(|h| h.join().unwrap()).collect()
+    });
+    let mut tile_count = vec![0u32; tiles_x * tiles_y];
+    let mut row_counts = Vec::with_capacity(h as usize);
+    for (rows, tiles) in parts {
+        row_counts.extend(rows);
+        for (a, b) in tile_count.iter_mut().zip(tiles) {
+            *a += b;
+        }
+    }
     let mut dirty_rows = Vec::new();
     let mut run_start: Option<u32> = None;
     let mut unexplained_total = 0u64;
-    for y in 0..h {
-        let mut count = 0u32;
-        let row = y * w;
-        for x in 0..w {
-            let ci = ((row + x) * 3) as usize;
-            if px_eq(c, ci, p, ci) {
-                continue;
-            }
-            let explained = shifts.iter().any(|&(dx, dy)| {
-                let (sx, sy) = (x - dx, y - dy);
-                sx >= 0
-                    && sy >= 0
-                    && sx < w
-                    && sy < h
-                    && px_eq(c, ci, p, ((sy * w + sx) * 3) as usize)
-            });
-            if !explained {
-                count += 1;
-            }
-        }
+    for (y, &count) in row_counts.iter().enumerate() {
         unexplained_total += count as u64;
         let dirty = count >= min_px;
         match (dirty, run_start) {
@@ -303,10 +411,93 @@ pub fn change_map(prev: &RgbImage, cur: &RgbImage, shifts: &[Shift], min_px: u32
     if let Some(s) = run_start {
         dirty_rows.push((s, h as u32));
     }
+    let mut dirty_tiles = Vec::new();
+    for ty in 0..tiles_y {
+        for tx in 0..tiles_x {
+            if tile_count[ty * tiles_x + tx] >= min_px {
+                let (x0, y0) = (tx as u32 * TILE, ty as u32 * TILE);
+                dirty_tiles.push(Rect::new(
+                    x0 as i32,
+                    y0 as i32,
+                    TILE.min(w as u32 - x0),
+                    TILE.min(h as u32 - y0),
+                ));
+            }
+        }
+    }
     ChangeMap {
         shifts: shifts.to_vec(),
         dirty_rows,
         dirty_fraction: unexplained_total as f32 / (w as f32 * h as f32).max(1.0),
+        dirty_tiles,
+    }
+}
+
+/// Regions to OCR again: dirty areas grown by `margin_x`/`margin_y`, grown
+/// further to cover every known text line they touch (so a partly changed
+/// line is always read as a whole), and merged where they overlap.
+pub fn regions(
+    dirty: &[Rect],
+    known_lines: &[Rect],
+    margin_x: u32,
+    margin_y: u32,
+    width: u32,
+    height: u32,
+) -> Vec<Rect> {
+    let grow = |r: &Rect| {
+        Rect::from_corners(
+            (r.x - margin_x as i32).max(0) as f32,
+            (r.y - margin_y as i32).max(0) as f32,
+            (r.right() + margin_x as i32).min(width as i32) as f32,
+            (r.bottom() + margin_y as i32).min(height as i32) as f32,
+        )
+    };
+    let mut out: Vec<Rect> = dirty.iter().map(grow).collect();
+    for _ in 0..4 {
+        merge_overlapping(&mut out);
+        let mut changed = false;
+        for r in out.iter_mut() {
+            for l in known_lines {
+                // Lines that touch the region, with a little slack so that
+                // a line just above or below is read whole too.
+                if l.pad(4).intersects(r) {
+                    let u = r.union(&l.pad(4));
+                    let u = u.clip(width, height).unwrap_or(u);
+                    if u != *r {
+                        *r = u;
+                        changed = true;
+                    }
+                }
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    merge_overlapping(&mut out);
+    out
+}
+
+fn merge_overlapping(rs: &mut Vec<Rect>) {
+    loop {
+        let mut merged = false;
+        let mut i = 0;
+        while i < rs.len() {
+            let mut j = i + 1;
+            while j < rs.len() {
+                if rs[i].intersects(&rs[j]) {
+                    let b = rs.swap_remove(j);
+                    rs[i] = rs[i].union(&b);
+                    merged = true;
+                } else {
+                    j += 1;
+                }
+            }
+            i += 1;
+        }
+        if !merged {
+            break;
+        }
     }
 }
 
@@ -415,6 +606,16 @@ mod tests {
 
     #[test]
     fn bands_merge() {
+        let r = regions(
+            &[Rect::new(100, 100, 32, 32), Rect::new(140, 100, 32, 32)],
+            &[Rect::new(20, 110, 400, 20)],
+            8,
+            8,
+            1000,
+            500,
+        );
+        assert_eq!(r.len(), 1, "{r:?}");
+        assert!(r[0].x <= 16 && r[0].right() >= 424, "{r:?}");
         let b = bands(&[(10, 12), (20, 22), (100, 101)], 5, 50, 120);
         assert_eq!(b, vec![Rect::new(0, 5, 50, 22), Rect::new(0, 95, 50, 11)]);
     }

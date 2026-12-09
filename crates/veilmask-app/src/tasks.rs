@@ -87,6 +87,13 @@ pub fn start_video(
     let (p2, c2, tx) = (progress.clone(), cancel.clone(), tasks.tx.clone());
     let check_only = options.check_only;
     std::thread::spawn(move || {
+        // A second engine lets verification run alongside analysis. If it
+        // cannot be loaded, both share the first one.
+        let verify_ocr = if ocr.is_some() && (options.verify || options.check_only) {
+            PaddleOcr::load_default(&OcrOptions::default()).ok()
+        } else {
+            None
+        };
         let job = VideoJob {
             input,
             output: output.clone(),
@@ -94,6 +101,7 @@ pub fn start_video(
             profile: &profile,
             scanner,
             locator: ocr.as_deref().map(|o| o as &dyn TextLocator),
+            verify_locator: verify_ocr.as_ref().map(|o| o as &dyn TextLocator),
             manual,
             options,
         };

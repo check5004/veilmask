@@ -18,8 +18,14 @@ pub struct AnalyzerOptions {
     pub full_ocr_on_change: bool,
     /// Full-frame OCR at least every N frames (0 = never).
     pub refresh_every: u32,
-    /// Rows added above and below dirty rows before OCR.
+    /// Rows added above and below changed areas before OCR.
     pub band_margin: u32,
+    /// Columns added left and right of changed areas before OCR. Changed
+    /// areas also grow to cover every known text line they touch.
+    pub side_margin: u32,
+    /// OCR full-width bands of changed rows instead of changed areas only
+    /// (the old, slower behaviour).
+    pub full_width_bands: bool,
     /// If dirty bands cover more than this fraction, OCR the whole frame.
     pub full_ocr_threshold: f32,
     pub map: MapOptions,
@@ -29,8 +35,10 @@ impl Default for AnalyzerOptions {
     fn default() -> Self {
         AnalyzerOptions {
             full_ocr_on_change: false,
-            refresh_every: 60,
+            refresh_every: 120,
             band_margin: 40,
+            side_margin: 96,
+            full_width_bands: false,
             full_ocr_threshold: 0.5,
             map: MapOptions::default(),
         }
@@ -67,10 +75,14 @@ pub struct Analyzer<'a> {
     opt: AnalyzerOptions,
     prev: Option<(RgbImage, Gray)>,
     prev_dets: Vec<Detection>,
+    /// Boxes of the text lines seen so far, moved with the content.
+    known_lines: Vec<Rect>,
     since_full: u32,
 }
 
 const MOTION_WIDTH: usize = 384;
+/// Below this fraction of changed pixels, motion estimation is skipped.
+const SMALL_CHANGE: f32 = 0.02;
 
 impl<'a> Analyzer<'a> {
     pub fn new(
@@ -84,6 +96,7 @@ impl<'a> Analyzer<'a> {
             opt,
             prev: None,
             prev_dets: Vec::new(),
+            known_lines: Vec::new(),
             since_full: 0,
         }
     }
@@ -106,10 +119,16 @@ impl<'a> Analyzer<'a> {
             return r;
         };
 
-        // Candidate motions, refined at full resolution.
-        let coarse = motion::candidate_shifts(&prev_gray, &gray, 3);
-        let radius = prev_gray.scale.ceil() as i32 + 1;
-        let shifts = motion::refine_shifts(&prev, frame, &coarse, radius);
+        // Candidate motions, refined at full resolution. When almost nothing
+        // changed (pointer, clock, a blinking cursor) there is no motion to
+        // look for.
+        let shifts = if motion::changed_fraction(&prev, frame) < SMALL_CHANGE {
+            Vec::new()
+        } else {
+            let coarse = motion::candidate_shifts(&prev_gray, &gray, 3);
+            let radius = prev_gray.scale.ceil() as i32 + 1;
+            motion::refine_shifts(&prev, frame, &coarse, radius)
+        };
         let cm: ChangeMap = motion::change_map(&prev, frame, &shifts, 3);
         let dominant = shifts.first().copied().unwrap_or((0, 0));
 
@@ -120,6 +139,7 @@ impl<'a> Analyzer<'a> {
         let mut carried = Vec::new();
         let mut unconfirmed = Vec::new();
         let mut forced_rows: Vec<(u32, u32)> = Vec::new();
+        let mut forced_rects: Vec<Rect> = Vec::new();
         for d in &self.prev_dets {
             let candidates = std::iter::once((0, 0)).chain(shifts.iter().copied());
             let moved = candidates
@@ -140,6 +160,7 @@ impl<'a> Analyzer<'a> {
                         let r = d.rect.translate(s.0, s.1);
                         if let Some(c) = r.clip(w, h) {
                             forced_rows.push((c.y as u32, c.bottom() as u32));
+                            forced_rects.push(c);
                             unconfirmed.push(Detection {
                                 rect: r,
                                 ..d.clone()
@@ -152,10 +173,20 @@ impl<'a> Analyzer<'a> {
 
         self.since_full += 1;
         let refresh = self.opt.refresh_every > 0 && self.since_full >= self.opt.refresh_every;
-        let mut dirty_rows = cm.dirty_rows.clone();
-        dirty_rows.extend(forced_rows);
-        dirty_rows.sort_unstable();
-        let result = if dirty_rows.is_empty() && !refresh {
+        // Text lines move with the content: a line box follows the dominant
+        // shift where its pixels did, and stays put otherwise (a fixed
+        // header above a scrolling page).
+        if dominant != (0, 0) {
+            for r in self.known_lines.iter_mut() {
+                let moved = r.translate(dominant.0, dominant.1);
+                if motion::region_matches(&prev, frame, moved, dominant, 0.05) {
+                    *r = moved;
+                }
+            }
+        }
+        self.known_lines.retain(|r| r.clip(w, h).is_some());
+        let nothing_changed = cm.dirty_tiles.is_empty() && forced_rects.is_empty();
+        let result = if nothing_changed && !refresh {
             self.prev_dets = carried.clone();
             FrameResult {
                 detections: carried,
@@ -165,12 +196,28 @@ impl<'a> Analyzer<'a> {
                 ocr_area: 0,
             }
         } else {
-            let bands = motion::bands(&dirty_rows, self.opt.band_margin, w, h);
-            let band_area: u64 = bands.iter().map(|b| b.area()).sum();
+            let regions = if self.opt.full_width_bands {
+                let mut dirty_rows = cm.dirty_rows.clone();
+                dirty_rows.extend(forced_rows);
+                dirty_rows.sort_unstable();
+                motion::bands(&dirty_rows, self.opt.band_margin, w, h)
+            } else {
+                let mut dirty = cm.dirty_tiles.clone();
+                dirty.extend(forced_rects);
+                motion::regions(
+                    &dirty,
+                    &self.known_lines,
+                    self.opt.side_margin,
+                    self.opt.band_margin,
+                    w,
+                    h,
+                )
+            };
+            let area: u64 = regions.iter().map(|b| b.area()).sum();
             let full = refresh
                 || self.opt.full_ocr_on_change
-                || band_area as f32 > full_rect.area() as f32 * self.opt.full_ocr_threshold;
-            let regions = if full { vec![full_rect] } else { bands };
+                || area as f32 > full_rect.area() as f32 * self.opt.full_ocr_threshold;
+            let regions = if full { vec![full_rect] } else { regions };
             let kind = if full {
                 FrameKind::Full
             } else {
@@ -200,49 +247,28 @@ impl<'a> Analyzer<'a> {
         if kind == FrameKind::Full {
             self.since_full = 0;
         }
-        let mut lines: Vec<OcrLine> = Vec::new();
-        let mut area = 0;
-        for r in regions {
-            let Some(r) = r.clip(frame.width(), frame.height()) else {
-                continue;
-            };
-            area += r.area();
-            let crop = if r.w == frame.width() && r.h == frame.height() {
-                None
-            } else {
-                Some(image::imageops::crop_imm(frame, r.x as u32, r.y as u32, r.w, r.h).to_image())
-            };
-            match self.locator.locate(crop.as_ref().unwrap_or(frame)) {
-                Ok(found) => {
-                    for mut l in found {
-                        l.bbox = l.bbox.translate(r.x, r.y);
-                        if let Some(cb) = l.char_boxes.as_mut() {
-                            for b in cb.iter_mut() {
-                                *b = b.translate(r.x, r.y);
-                            }
-                        }
-                        lines.push(l);
-                    }
-                }
-                Err(e) => {
-                    log::warn!("OCR failed, masking the whole frame: {e}");
-                    let dets = vec![Detection {
-                        rect: Rect::new(0, 0, frame.width(), frame.height()),
-                        class: Class::Secret,
-                        rule_id: "ocr_failure".into(),
-                        rule_name: "OCR 失敗 (フレーム全体をマスク)".into(),
-                    }];
-                    self.prev_dets = Vec::new();
-                    return FrameResult {
-                        detections: dets,
-                        kind: FrameKind::FailClosed,
-                        shift,
-                        shifts,
-                        ocr_area: area,
-                    };
-                }
+        let (lines, area) = match read_regions(self.locator, frame, regions) {
+            Ok(v) => v,
+            Err((e, area)) => {
+                log::warn!("OCR failed, masking the whole frame: {e}");
+                self.prev_dets = Vec::new();
+                return FrameResult {
+                    detections: vec![whole_frame(frame)],
+                    kind: FrameKind::FailClosed,
+                    shift,
+                    shifts,
+                    ocr_area: area,
+                };
             }
-        }
+        };
+        // Lines inside the regions just read are replaced by what was found.
+        self.known_lines.retain(|l| {
+            !regions.iter().any(|r| {
+                l.x >= r.x && l.y >= r.y && l.right() <= r.right() && l.bottom() <= r.bottom()
+            })
+        });
+        self.known_lines.extend(lines.iter().map(|l| l.bbox));
+        dedup_rects(&mut self.known_lines);
         let mut dets = carried;
         let found = ocr::detect_in_lines(&self.scanner, &lines, self.opt.map);
         if log::log_enabled!(log::Level::Trace) {
@@ -263,6 +289,109 @@ impl<'a> Analyzer<'a> {
             ocr_area: area,
         }
     }
+}
+
+impl Analyzer<'_> {
+    /// OCR `regions` of `frame` and scan them, without touching the state
+    /// kept between frames. OCR failure reports the whole frame.
+    pub fn spot_check(&self, frame: &RgbImage, regions: &[Rect]) -> Vec<Detection> {
+        match read_regions(self.locator, frame, regions) {
+            Ok((lines, _)) => {
+                let mut d = ocr::detect_in_lines(&self.scanner, &lines, self.opt.map);
+                dedup(&mut d);
+                d
+            }
+            Err((e, _)) => {
+                log::warn!("OCR failed: {e}");
+                vec![whole_frame(frame)]
+            }
+        }
+    }
+
+    pub fn options(&self) -> &AnalyzerOptions {
+        &self.opt
+    }
+}
+
+/// Tiles of `cur` whose pixels are not found in `reference`, at the same
+/// place or moved by one of the motions between the two. Pixels of `cur`
+/// inside `masked` (painted over) do not count.
+pub fn unexplained_tiles(reference: &RgbImage, cur: &RgbImage, masked: &[Rect]) -> Vec<Rect> {
+    if reference.dimensions() != cur.dimensions() {
+        let (w, h) = cur.dimensions();
+        return vec![Rect::new(0, 0, w, h)];
+    }
+    let shifts = if motion::changed_fraction(reference, cur) < SMALL_CHANGE {
+        Vec::new()
+    } else {
+        let (a, b) = (
+            Gray::from_rgb(reference, MOTION_WIDTH),
+            Gray::from_rgb(cur, MOTION_WIDTH),
+        );
+        let coarse = motion::candidate_shifts(&a, &b, 3);
+        motion::refine_shifts(reference, cur, &coarse, a.scale.ceil() as i32 + 1)
+    };
+    motion::change_map_ignoring(reference, cur, &shifts, 1, masked).dirty_tiles
+}
+
+fn whole_frame(frame: &RgbImage) -> Detection {
+    Detection {
+        rect: Rect::new(0, 0, frame.width(), frame.height()),
+        class: Class::Secret,
+        rule_id: "ocr_failure".into(),
+        rule_name: "OCR 失敗 (フレーム全体をマスク)".into(),
+    }
+}
+
+type OcrFailure = (veilmask_core::ocr::OcrError, u64);
+
+/// OCR each region and return the lines in frame coordinates, and the area read.
+fn read_regions(
+    locator: &dyn TextLocator,
+    frame: &RgbImage,
+    regions: &[Rect],
+) -> Result<(Vec<OcrLine>, u64), OcrFailure> {
+    let mut lines: Vec<OcrLine> = Vec::new();
+    let mut area = 0;
+    for r in regions {
+        let Some(r) = r.clip(frame.width(), frame.height()) else {
+            continue;
+        };
+        area += r.area();
+        let crop = if r.w == frame.width() && r.h == frame.height() {
+            None
+        } else {
+            Some(image::imageops::crop_imm(frame, r.x as u32, r.y as u32, r.w, r.h).to_image())
+        };
+        let found = locator
+            .locate(crop.as_ref().unwrap_or(frame))
+            .map_err(|e| (e, area))?;
+        for mut l in found {
+            l.bbox = l.bbox.translate(r.x, r.y);
+            if let Some(cb) = l.char_boxes.as_mut() {
+                for b in cb.iter_mut() {
+                    *b = b.translate(r.x, r.y);
+                }
+            }
+            lines.push(l);
+        }
+    }
+    Ok((lines, area))
+}
+
+/// Drop exact duplicates and boxes contained in another box.
+fn dedup_rects(rs: &mut Vec<Rect>) {
+    rs.sort_by_key(|r| std::cmp::Reverse(r.area()));
+    let mut out: Vec<Rect> = Vec::with_capacity(rs.len());
+    for r in rs.drain(..) {
+        let inside = out.iter().any(|o| {
+            r.x >= o.x && r.y >= o.y && r.right() <= o.right() && r.bottom() <= o.bottom()
+        });
+        if !inside {
+            out.push(r);
+        }
+    }
+    *rs = out;
 }
 
 /// Collapse near-duplicate detections: a detection contained in another of

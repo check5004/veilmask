@@ -34,6 +34,13 @@ The macOS archive does not include FFmpeg (install it with `brew install ffmpeg`
 Linked statically through the `ort` crate. Copyright Microsoft Corporation.
 https://github.com/microsoft/onnxruntime
 
+## DirectML — Microsoft DirectML license (Windows archive)
+
+`DirectML.dll` is the unmodified DirectML redistributable that ships with the
+ONNX Runtime build, used to run OCR on the GPU. Copyright Microsoft
+Corporation, distributed under the Microsoft DirectML license terms:
+https://www.nuget.org/packages/Microsoft.AI.DirectML (License Info).
+
 ## Fonts in the GUI — OFL-1.1 / Ubuntu Font Licence
 
 egui embeds the Ubuntu-Light (Ubuntu Font Licence 1.0), Hack (MIT / Bitstream

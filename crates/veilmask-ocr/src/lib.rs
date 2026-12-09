@@ -54,6 +54,9 @@ pub struct OcrOptions {
     pub max_side: u32,
     /// ONNX Runtime intra-op threads (None = library default).
     pub threads: Option<usize>,
+    /// Use the GPU (DirectML on Windows, Core ML on macOS) when available.
+    /// Falls back to the CPU if the GPU session cannot be created.
+    pub gpu: bool,
 }
 
 impl Default for OcrOptions {
@@ -61,6 +64,7 @@ impl Default for OcrOptions {
         OcrOptions {
             max_side: 2560,
             threads: None,
+            gpu: std::env::var_os("VEILMASK_NO_GPU").is_none(),
         }
     }
 }
@@ -68,6 +72,30 @@ impl Default for OcrOptions {
 pub struct PaddleOcr {
     inner: OAROCR,
     dir: PathBuf,
+    backend: &'static str,
+}
+
+/// The GPU execution provider compiled into this build, if any.
+fn gpu_provider() -> Option<(oar_ocr::core::config::OrtExecutionProvider, &'static str)> {
+    #[cfg(windows)]
+    {
+        return Some((
+            oar_ocr::core::config::OrtExecutionProvider::DirectML { device_id: Some(0) },
+            "GPU (DirectML)",
+        ));
+    }
+    #[cfg(target_os = "macos")]
+    {
+        return Some((
+            oar_ocr::core::config::OrtExecutionProvider::CoreML {
+                ane_only: None,
+                subgraphs: Some(true),
+            },
+            "GPU (Core ML)",
+        ));
+    }
+    #[allow(unreachable_code)]
+    None
 }
 
 impl PaddleOcr {
@@ -89,19 +117,48 @@ impl PaddleOcr {
         let rec = TextRecognitionConfig {
             score_threshold: 0.0,
         };
-        let mut b = OAROCRBuilder::new(dir.join(DET_MODEL), dir.join(REC_MODEL), dir.join(DICT))
-            .text_detection_config(det)
-            .text_recognition_config(rec)
-            .return_word_box(true);
-        if let Some(t) = opt.threads {
-            b = b.ort_session(
-                oar_ocr::core::config::OrtSessionConfig::default().with_intra_threads(t),
-            );
+        let build = |providers: Option<Vec<oar_ocr::core::config::OrtExecutionProvider>>| {
+            let mut b =
+                OAROCRBuilder::new(dir.join(DET_MODEL), dir.join(REC_MODEL), dir.join(DICT))
+                    .text_detection_config(det.clone())
+                    .text_recognition_config(rec.clone())
+                    .return_word_box(true);
+            let mut cfg = oar_ocr::core::config::OrtSessionConfig::default();
+            let mut custom = false;
+            if let Some(t) = opt.threads {
+                cfg = cfg.with_intra_threads(t);
+                custom = true;
+            }
+            if let Some(p) = providers {
+                cfg = cfg.with_execution_providers(p);
+                custom = true;
+            }
+            if custom {
+                b = b.ort_session(cfg);
+            }
+            b.build().map_err(|e| OcrError::Engine(e.to_string()))
+        };
+        if opt.gpu
+            && let Some((ep, name)) = gpu_provider()
+        {
+            match build(Some(vec![
+                ep,
+                oar_ocr::core::config::OrtExecutionProvider::CPU,
+            ])) {
+                Ok(inner) => {
+                    return Ok(PaddleOcr {
+                        inner,
+                        dir: dir.to_owned(),
+                        backend: name,
+                    });
+                }
+                Err(e) => log::warn!("GPU OCR unavailable, using the CPU: {e}"),
+            }
         }
-        let inner = b.build().map_err(|e| OcrError::Engine(e.to_string()))?;
         Ok(PaddleOcr {
-            inner,
+            inner: build(None)?,
             dir: dir.to_owned(),
+            backend: "CPU",
         })
     }
 
@@ -154,6 +211,10 @@ impl TextLocator for PaddleOcr {
     }
 
     fn name(&self) -> String {
-        format!("PaddleOCR PP-OCRv5 mobile ({})", self.dir.display())
+        format!(
+            "PaddleOCR PP-OCRv5 mobile, {} ({})",
+            self.backend,
+            self.dir.display()
+        )
     }
 }

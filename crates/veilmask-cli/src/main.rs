@@ -70,6 +70,14 @@ enum Cmd {
         /// in between, and the verification pass still checks every frame).
         #[arg(long, default_value_t = 1)]
         analyze_every: u32,
+        /// Verification: OCR every N-th frame fully. The frames in between are
+        /// checked too, by OCR of only what neither neighbour shows.
+        #[arg(long, default_value_t = 4)]
+        verify_every: u32,
+        /// Verify the decoded output file after rendering instead of the masked
+        /// frames during analysis (slower).
+        #[arg(long)]
+        verify_file: bool,
         /// Remove the audio track.
         #[arg(long)]
         drop_audio: bool,
@@ -237,6 +245,8 @@ fn main() -> Result<()> {
             no_verify,
             check_only,
             analyze_every,
+            verify_every,
+            verify_file,
             drop_audio,
             pad_frames,
             rects,
@@ -253,10 +263,18 @@ fn main() -> Result<()> {
                 auto_detect: !no_ocr,
                 verify: !no_verify && !no_ocr,
                 analyze_every,
+                verify_step: verify_every,
+                verify_output_file: verify_file,
                 check_only,
                 ..Default::default()
             };
             options.analyzer.full_ocr_on_change = strict;
+            // A second engine lets verification run alongside analysis.
+            let verify_ocr = if options.verify && !check_only {
+                Some(load_ocr()?)
+            } else {
+                None
+            };
             let job = VideoJob {
                 input,
                 output: out.clone(),
@@ -264,6 +282,7 @@ fn main() -> Result<()> {
                 profile: &profile,
                 scanner: engine.scanner(&profile),
                 locator: ocr.as_ref().map(|o| o as &dyn TextLocator),
+                verify_locator: verify_ocr.as_ref().map(|o| o as &dyn TextLocator),
                 manual: rects
                     .iter()
                     .map(|r| parse_manual(r))

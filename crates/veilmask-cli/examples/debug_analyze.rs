@@ -22,7 +22,9 @@ fn main() {
     let mut a = Analyzer::new(&ocr, e.scanner(&p), AnalyzerOptions::default());
     let mut i = 0;
     while let Some(f) = r.next_frame().unwrap() {
+        let t = std::time::Instant::now();
         let res = a.analyze(&f);
+        let ms = t.elapsed().as_millis();
         if i >= from && i <= to {
             let ids: Vec<String> = res
                 .detections
@@ -30,8 +32,11 @@ fn main() {
                 .map(|d| format!("{}@{}", d.rule_id, d.rect.y))
                 .collect();
             println!(
-                "{i:4} {:?} shift={:?} area={} {:?}",
-                res.kind, res.shift, res.ocr_area, ids
+                "{i:4} {ms:5}ms {:?} shift={:?} area={} n={}",
+                res.kind,
+                res.shift,
+                res.ocr_area,
+                ids.len()
             );
         }
         i += 1;

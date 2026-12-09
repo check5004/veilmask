@@ -15,3 +15,11 @@ dirs = "7"
 # Apache-2.0. `auto-download` is NOT enabled: veilmask never downloads models
 # at run time; models ship with the release or are placed by the user.
 oar-ocr = { version = "0.11.2", default-features = false, features = ["download-binaries", "simd"] }
+
+# GPU inference where the prebuilt ONNX Runtime supports it. Both fall back to
+# the CPU when the GPU cannot be used.
+[target.'cfg(windows)'.dependencies]
+oar-ocr = { version = "0.11.2", default-features = false, features = ["download-binaries", "simd", "directml"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+oar-ocr = { version = "0.11.2", default-features = false, features = ["download-binaries", "simd", "coreml"] }
