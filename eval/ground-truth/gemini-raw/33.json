@@ -1,0 +1,409 @@
+{
+ "screen_type": "CRM customer detail page",
+ "language": "ja",
+ "summary_ja": "法人顧客の詳細画面であり、取引先企業名、取引先コード、所在地、電話番号、担当者氏名・メールアドレス・携帯番号、年間取引額、自社担当者名、および商談・対応履歴などの個人情報や顧客固有情報が多数表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    57,
+    64,
+    83,
+    267
+   ],
+   "text": "株式会社ミナトロジスティクス",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    90,
+    120,
+    106,
+    166
+   ],
+   "text": "C-013374",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム固有の取引先コードであるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    90,
+    197,
+    106,
+    246
+   ],
+   "text": "運輸・倉庫",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客企業の業種であり特定の補助情報となるためマスクが望ましい"
+  },
+  {
+   "box_2d": [
+    90,
+    286,
+    106,
+    294
+   ],
+   "text": "A",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客の社内評価ランクであるためマスクが望ましい"
+  },
+  {
+   "box_2d": [
+    192,
+    163,
+    209,
+    215
+   ],
+   "text": "〒108-0075",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号は所在地を特定する情報であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    192,
+    218,
+    209,
+    463
+   ],
+   "text": "東京都港区港南2-16-4 品川グランドセントラルタワー8F",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "具体的な所在地・住所であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    233,
+    163,
+    249,
+    224
+   ],
+   "text": "03-0000-8210",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "代表電話番号であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    273,
+    163,
+    290,
+    197
+   ],
+   "text": "西村 孝",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    273,
+    200,
+    290,
+    298
+   ],
+   "text": "（情報システム部 部長）",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "担当者の部署・役職情報であり個人特定につながるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    315,
+    163,
+    333,
+    342
+   ],
+   "text": "t.nishimura@minato-logi.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "担当者のメールアドレスであるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    356,
+    163,
+    372,
+    230
+   ],
+   "text": "080-0000-1923",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "担当者の携帯電話番号であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    397,
+    163,
+    414,
+    218
+   ],
+   "text": "¥18,400,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "顧客との年間取引額という機密性の高い業務数値であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    437,
+    163,
+    454,
+    201
+   ],
+   "text": "営業二課",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "自社の担当部署名であり組織構造の推測につながるためマスクが望ましい"
+  },
+  {
+   "box_2d": [
+    437,
+    205,
+    454,
+    238
+   ],
+   "text": "藤田 亮",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "自社担当者の個人名であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    189,
+    559,
+    206,
+    613
+   ],
+   "text": "2026/12/05",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "対応履歴の日付であり行動・取引時期を示すためマスクが必要"
+  },
+  {
+   "box_2d": [
+    213,
+    559,
+    230,
+    804
+   ],
+   "text": "見積書 Q-2026-1187 を提出。来期予算で検討とのこと。",
+   "class": "system",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "見積番号(Q-2026-1187)および商談内容の自由記述が含まれるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    258,
+    559,
+    275,
+    613
+   ],
+   "text": "2026/11/20",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "対応履歴の日付であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    281,
+    559,
+    298,
+    754
+   ],
+   "text": "情報システム部 西村様より導入時期の相談。",
+   "class": "personal",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "担当者名（西村様）および商談経緯が含まれるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    327,
+    559,
+    343,
+    613
+   ],
+   "text": "2026/11/02",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "対応履歴の日付であるためマスクが必要"
+  },
+  {
+   "box_2d": [
+    350,
+    559,
+    367,
+    722
+   ],
+   "text": "資料送付（製品カタログ、導入事例）",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客への対応内容を示す自由記述であるためマスクが必要"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    22,
+    15,
+    44,
+    30
+   ],
+   "what": "sidebar home icon"
+  },
+  {
+   "box_2d": [
+    72,
+    14,
+    92,
+    30
+   ],
+   "what": "sidebar users icon"
+  },
+  {
+   "box_2d": [
+    120,
+    15,
+    140,
+    30
+   ],
+   "what": "sidebar calendar icon"
+  },
+  {
+   "box_2d": [
+    170,
+    15,
+    188,
+    30
+   ],
+   "what": "sidebar mail icon"
+  },
+  {
+   "box_2d": [
+    218,
+    15,
+    238,
+    30
+   ],
+   "what": "sidebar bar chart icon"
+  },
+  {
+   "box_2d": [
+    266,
+    15,
+    289,
+    30
+   ],
+   "what": "sidebar settings sun-like icon"
+  },
+  {
+   "box_2d": [
+    186,
+    540,
+    204,
+    552
+   ],
+   "what": "calendar icon next to first activity date"
+  },
+  {
+   "box_2d": [
+    255,
+    540,
+    273,
+    552
+   ],
+   "what": "calendar icon next to second activity date"
+  },
+  {
+   "box_2d": [
+    324,
+    540,
+    342,
+    552
+   ],
+   "what": "calendar icon next to third activity date"
+  },
+  {
+   "box_2d": [
+    407,
+    549,
+    421,
+    559
+   ],
+   "what": "plus icon in add history button"
+  },
+  {
+   "box_2d": [
+    407,
+    632,
+    421,
+    644
+   ],
+   "what": "envelope icon in compose email button"
+  },
+  {
+   "box_2d": [
+    407,
+    715,
+    421,
+    726
+   ],
+   "what": "phone icon in call button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856220-t6461ceMsksg5eID2Pkd",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 6228,
+   "total_tokens": 9236,
+   "cost": 0.051222,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.051222,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.04671
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3682,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 31.9,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

@@ -1,0 +1,365 @@
+{
+ "screen_type": "Japanese invoice document",
+ "language": "ja",
+ "summary_ja": "請求書のスクリーンショットで、請求先・請求元の企業名、担当者名、住所、電話番号、メールアドレス、社印、振込先口座情報、請求番号、インボイス登録番号、明細および金額などの機微情報が含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    111,
+    80,
+    125,
+    242
+   ],
+   "text": "株式会社アオバ商事",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先（請求先）の企業名"
+  },
+  {
+   "box_2d": [
+    138,
+    136,
+    148,
+    199
+   ],
+   "text": "佐藤 健一",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "請求先担当者の氏名"
+  },
+  {
+   "box_2d": [
+    111,
+    805,
+    121,
+    919
+   ],
+   "text": "INV-2026-1209-07",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書番号"
+  },
+  {
+   "box_2d": [
+    127,
+    824,
+    137,
+    918
+   ],
+   "text": "2026年12月9日",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "請求書の発行日"
+  },
+  {
+   "box_2d": [
+    144,
+    814,
+    154,
+    919
+   ],
+   "text": "T1234567890123",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "適格請求書発行事業者の登録番号"
+  },
+  {
+   "box_2d": [
+    210,
+    205,
+    225,
+    309
+   ],
+   "text": "¥305,800-",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "合計請求金額"
+  },
+  {
+   "box_2d": [
+    240,
+    162,
+    250,
+    264
+   ],
+   "text": "2026年12月28日",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "お支払期限"
+  },
+  {
+   "box_2d": [
+    182,
+    770,
+    193,
+    919
+   ],
+   "text": "株式会社カスミデザイン",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "請求元の企業名"
+  },
+  {
+   "box_2d": [
+    178,
+    865,
+    225,
+    930
+   ],
+   "text": "カスミデザイン之印",
+   "class": "personal",
+   "kind": "signature",
+   "confidence": "high",
+   "note_ja": "請求元企業の角印（印影）"
+  },
+  {
+   "box_2d": [
+    199,
+    864,
+    209,
+    919
+   ],
+   "text": "150-0002",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "請求元企業の郵便番号"
+  },
+  {
+   "box_2d": [
+    215,
+    676,
+    226,
+    919
+   ],
+   "text": "東京都渋谷区渋谷3-12-18 渋谷南ビル5F",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "請求元企業の所在地"
+  },
+  {
+   "box_2d": [
+    232,
+    834,
+    242,
+    919
+   ],
+   "text": "03-0000-4419",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "請求元企業の電話番号"
+  },
+  {
+   "box_2d": [
+    248,
+    847,
+    259,
+    919
+   ],
+   "text": "長谷川 智子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "請求元担当者の氏名"
+  },
+  {
+   "box_2d": [
+    318,
+    89,
+    329,
+    238
+   ],
+   "text": "Webサイト保守 (12月分)",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "請求明細の品目内容"
+  },
+  {
+   "box_2d": [
+    318,
+    859,
+    329,
+    912
+   ],
+   "text": "¥120,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "明細の金額"
+  },
+  {
+   "box_2d": [
+    344,
+    89,
+    354,
+    261
+   ],
+   "text": "UIデザイン修正 会員登録画面",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "請求明細の品目内容"
+  },
+  {
+   "box_2d": [
+    344,
+    859,
+    354,
+    912
+   ],
+   "text": "¥128,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "明細の金額"
+  },
+  {
+   "box_2d": [
+    369,
+    89,
+    380,
+    230
+   ],
+   "text": "サーバー監視オプション",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "請求明細の品目内容"
+  },
+  {
+   "box_2d": [
+    369,
+    866,
+    380,
+    912
+   ],
+   "text": "¥30,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "明細の金額"
+  },
+  {
+   "box_2d": [
+    395,
+    859,
+    405,
+    912
+   ],
+   "text": "¥278,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "小計金額"
+  },
+  {
+   "box_2d": [
+    419,
+    866,
+    430,
+    912
+   ],
+   "text": "¥27,800",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "消費税額"
+  },
+  {
+   "box_2d": [
+    445,
+    852,
+    455,
+    912
+   ],
+   "text": "¥305,800",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "合計金額"
+  },
+  {
+   "box_2d": [
+    521,
+    99,
+    532,
+    457
+   ],
+   "text": "みずなみ銀行 渋谷支店 (店番 123) 普通預金 1234567",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先の銀行名・支店名・店番・口座番号"
+  },
+  {
+   "box_2d": [
+    538,
+    167,
+    548,
+    289
+   ],
+   "text": "カ) カスミデザイン",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先口座の名義"
+  },
+  {
+   "box_2d": [
+    597,
+    297,
+    608,
+    503
+   ],
+   "text": "t.hasegawa@kasumi-design.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "問い合わせ先のメールアドレス"
+  }
+ ],
+ "tricky_non_sensitive": [],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856391-u4dIdPXsa9HpnaQiYmay",
+  "usage": {
+   "prompt_tokens": 3009,
+   "completion_tokens": 5518,
+   "total_tokens": 8527,
+   "cost": 0.0458985,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0458985,
+    "upstream_inference_prompt_cost": 0.0045135,
+    "upstream_inference_completions_cost": 0.041385
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3653,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 30.2,
+  "input_size": [
+   1240,
+   1754
+  ]
+ }
+}

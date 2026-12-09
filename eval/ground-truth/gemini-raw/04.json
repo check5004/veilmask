@@ -1,0 +1,692 @@
+{
+ "screen_type": "webmail client inbox",
+ "language": "en",
+ "summary_ja": "Mailpileの受信トレイ画面で、送信者名、顔写真アバター、メールの件名、日付、ユーザー作成タグや件数などが含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    167,
+    153,
+    195,
+    181
+   ],
+   "text": "142",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーの受信トレイのメール件数"
+  },
+  {
+   "box_2d": [
+    424,
+    44,
+    453,
+    146
+   ],
+   "text": "Crypto-List",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが作成したタグまたはメーリングリスト名"
+  },
+  {
+   "box_2d": [
+    424,
+    153,
+    451,
+    181
+   ],
+   "text": "241",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザー固有タグのメール件数"
+  },
+  {
+   "box_2d": [
+    484,
+    44,
+    511,
+    121
+   ],
+   "text": "FOSDEM",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが作成したタグ名"
+  },
+  {
+   "box_2d": [
+    484,
+    161,
+    511,
+    181
+   ],
+   "text": "31",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザー固有タグのメール件数"
+  },
+  {
+   "box_2d": [
+    212,
+    229,
+    246,
+    251
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "送信者の顔写真アバター"
+  },
+  {
+   "box_2d": [
+    220,
+    287,
+    240,
+    381
+   ],
+   "text": "Brennan Novak",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    220,
+    446,
+    240,
+    510
+   ],
+   "text": "YO DAWG",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    220,
+    912,
+    240,
+    953
+   ],
+   "text": "Jan 30",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    273,
+    229,
+    307,
+    251
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "送信者の顔写真アバター"
+  },
+  {
+   "box_2d": [
+    281,
+    287,
+    302,
+    387
+   ],
+   "text": "Smári McCarthy",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    281,
+    446,
+    302,
+    554
+   ],
+   "text": "Icelandic Banana",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    281,
+    912,
+    302,
+    953
+   ],
+   "text": "Jan 30",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    335,
+    229,
+    369,
+    251
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "送信者の顔写真アバター"
+  },
+  {
+   "box_2d": [
+    343,
+    287,
+    363,
+    387
+   ],
+   "text": "Smári McCarthy",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    343,
+    446,
+    363,
+    526
+   ],
+   "text": "Demo ipsum",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    343,
+    912,
+    363,
+    953
+   ],
+   "text": "Jan 30",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    404,
+    287,
+    424,
+    371
+   ],
+   "text": "EFFector List",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "購読している組織・メーリングリスト名"
+  },
+  {
+   "box_2d": [
+    404,
+    446,
+    424,
+    906
+   ],
+   "text": "EFF's Scorecard: How do Obama's NSA reforms stack up? | EFFector 27.",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    404,
+    912,
+    424,
+    953
+   ],
+   "text": "Jan 22",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    466,
+    287,
+    486,
+    387
+   ],
+   "text": "Bruce Schneier",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    466,
+    446,
+    486,
+    658
+   ],
+   "text": "CRYPTO-GRAM, January 15, 2014",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    466,
+    912,
+    486,
+    953
+   ],
+   "text": "Jan 15",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    528,
+    287,
+    548,
+    367
+   ],
+   "text": "EFFector List",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "購読している組織・メーリングリスト名"
+  },
+  {
+   "box_2d": [
+    528,
+    446,
+    548,
+    823
+   ],
+   "text": "Every branch of the US government is calling for NSA reform",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    528,
+    911,
+    548,
+    953
+   ],
+   "text": "Dec 23",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    589,
+    287,
+    609,
+    381
+   ],
+   "text": "Bruce Schneier",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    589,
+    446,
+    609,
+    669
+   ],
+   "text": "CRYPTO-GRAM, December 15, 2013",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    589,
+    911,
+    609,
+    953
+   ],
+   "text": "Dec 15",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    650,
+    287,
+    670,
+    367
+   ],
+   "text": "EFFector List",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "購読している組織・メーリングリスト名"
+  },
+  {
+   "box_2d": [
+    650,
+    446,
+    670,
+    681
+   ],
+   "text": "The spy in your pocket | EFFector 26.24",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    650,
+    911,
+    670,
+    953
+   ],
+   "text": "Dec 09",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    712,
+    287,
+    732,
+    381
+   ],
+   "text": "Bruce Schneier",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    712,
+    446,
+    732,
+    668
+   ],
+   "text": "CRYPTO-GRAM, November 15, 2013",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    712,
+    911,
+    732,
+    953
+   ],
+   "text": "Nov 15",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    773,
+    287,
+    793,
+    389
+   ],
+   "text": "Arnold Reinhold",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    769,
+    395,
+    795,
+    420
+   ],
+   "text": "149",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "スレッド内のメッセージ件数"
+  },
+  {
+   "box_2d": [
+    773,
+    446,
+    793,
+    691
+   ],
+   "text": "[Cryptography] randomness +- entropy",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    773,
+    911,
+    793,
+    953
+   ],
+   "text": "Nov 11",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    834,
+    287,
+    854,
+    367
+   ],
+   "text": "EFFector List",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "購読している組織・メーリングリスト名"
+  },
+  {
+   "box_2d": [
+    834,
+    446,
+    854,
+    777
+   ],
+   "text": "We don't need a fake fix to NSA spying | EFFector 26.22",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    834,
+    911,
+    854,
+    953
+   ],
+   "text": "Nov 08",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    896,
+    287,
+    916,
+    381
+   ],
+   "text": "Bruce Schneier",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名"
+  },
+  {
+   "box_2d": [
+    896,
+    446,
+    916,
+    654
+   ],
+   "text": "CRYPTO-GRAM, October 15, 2013",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    896,
+    913,
+    916,
+    953
+   ],
+   "text": "Oct 15",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    957,
+    287,
+    977,
+    367
+   ],
+   "text": "EFFector List",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "購読している組織・メーリングリスト名"
+  },
+  {
+   "box_2d": [
+    957,
+    446,
+    977,
+    775
+   ],
+   "text": "How the NSA is making us all less safe | EFFector 26.21",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    957,
+    913,
+    977,
+    953
+   ],
+   "text": "Oct 08",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    13,
+    16,
+    66,
+    181
+   ],
+   "what": "Mailpile product logo and wordmark"
+  },
+  {
+   "box_2d": [
+    15,
+    507,
+    67,
+    548
+   ],
+   "what": "magnifying glass search button icon"
+  },
+  {
+   "box_2d": [
+    19,
+    691,
+    66,
+    977
+   ],
+   "what": "top-right navigation toolbar icons (compose, contacts, tags, favorites, settings gear)"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829536-lJxpA1ly9ps1fkU48H8m",
+  "usage": {
+   "prompt_tokens": 2995,
+   "completion_tokens": 6384,
+   "total_tokens": 9379,
+   "cost": 0.0523725,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0523725,
+    "upstream_inference_prompt_cost": 0.0044925,
+    "upstream_inference_completions_cost": 0.04788
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2947,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 35.0,
+  "input_size": [
+   960,
+   651
+  ]
+ }
+}

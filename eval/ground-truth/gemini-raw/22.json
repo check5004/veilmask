@@ -1,0 +1,153 @@
+{
+ "screen_type": "Nextcloud Contacts new contact creation form",
+ "language": "en",
+ "summary_ja": "Nextcloudの連絡先アプリにおける新規連絡先作成画面です。入力欄はすべて空ですが、右上にログイン中ユーザーのイニシャルアイコンが表示されています。",
+ "regions": [
+  {
+   "box_2d": [
+    16,
+    959,
+    62,
+    982
+   ],
+   "text": "G",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーのユーザー名に紐づくイニシャルアバター"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    18,
+    12,
+    56,
+    51
+   ],
+   "what": "Nextcloud logo icon in top-left header"
+  },
+  {
+   "box_2d": [
+    20,
+    72,
+    57,
+    348
+   ],
+   "what": "Top navigation bar app icons"
+  },
+  {
+   "box_2d": [
+    23,
+    859,
+    53,
+    945
+   ],
+   "what": "Top-right search, notification, and contacts icons"
+  },
+  {
+   "box_2d": [
+    98,
+    213,
+    157,
+    241
+   ],
+   "what": "Generic placeholder initial 'N' for 'New contact'"
+  },
+  {
+   "box_2d": [
+    117,
+    396,
+    139,
+    405
+   ],
+   "what": "Trash delete icon next to New contact"
+  },
+  {
+   "box_2d": [
+    93,
+    454,
+    211,
+    509
+   ],
+   "what": "Empty contact photo placeholder circle with image icon"
+  },
+  {
+   "box_2d": [
+    112,
+    927,
+    191,
+    981
+   ],
+   "what": "Contact action icon and three-dot menu in header"
+  },
+  {
+   "box_2d": [
+    339,
+    680,
+    360,
+    688
+   ],
+   "what": "Trash icon next to Phone input field"
+  },
+  {
+   "box_2d": [
+    339,
+    963,
+    360,
+    972
+   ],
+   "what": "Trash icon next to Email input field"
+  },
+  {
+   "box_2d": [
+    517,
+    680,
+    539,
+    688
+   ],
+   "what": "Trash icon next to Address section"
+  },
+  {
+   "box_2d": [
+    955,
+    8,
+    980,
+    21
+   ],
+   "what": "Settings gear icon at bottom left"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830074-DHnzJrJYcGlFUn0CIqZI",
+  "usage": {
+   "prompt_tokens": 2993,
+   "completion_tokens": 1517,
+   "total_tokens": 4510,
+   "cost": 0.015867,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.015867,
+    "upstream_inference_prompt_cost": 0.0044895,
+    "upstream_inference_completions_cost": 0.0113775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 803,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 18.5,
+  "input_size": [
+   960,
+   445
+  ]
+ }
+}

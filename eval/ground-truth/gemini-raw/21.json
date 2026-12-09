@@ -1,0 +1,235 @@
+{
+ "screen_type": "password manager add entry dialog",
+ "language": "en",
+ "summary_ja": "パスワード管理ソフト（KeePass）のエントリ追加画面。登録するアカウントのタイトル、メールアドレス（ユーザー名）、URL、メモ欄の自由記述テキスト、有効期限の日時が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    248,
+    201,
+    274,
+    511
+   ],
+   "text": "My eMail account at MyProvider",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが入力した登録アカウントのタイトルで、利用サービスが推測できるため"
+  },
+  {
+   "box_2d": [
+    301,
+    201,
+    325,
+    392
+   ],
+   "text": "me@myprovider.net",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ユーザー名として使用されている個人のメールアドレス"
+  },
+  {
+   "box_2d": [
+    497,
+    201,
+    522,
+    469
+   ],
+   "text": "http://www.myprovider.net/",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが利用しているサービスを特定できる登録URL"
+  },
+  {
+   "box_2d": [
+    548,
+    202,
+    573,
+    556
+   ],
+   "text": "Here you can write some comments...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メモ欄に入力されたユーザー作成の自由記述テキスト"
+  },
+  {
+   "box_2d": [
+    574,
+    202,
+    598,
+    556
+   ],
+   "text": "Here you can write some comments...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メモ欄に入力されたユーザー作成の自由記述テキスト"
+  },
+  {
+   "box_2d": [
+    599,
+    202,
+    623,
+    556
+   ],
+   "text": "Here you can write some comments...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メモ欄に入力されたユーザー作成の自由記述テキスト"
+  },
+  {
+   "box_2d": [
+    624,
+    202,
+    648,
+    556
+   ],
+   "text": "Here you can write some comments...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メモ欄に入力されたユーザー作成の自由記述テキスト"
+  },
+  {
+   "box_2d": [
+    828,
+    201,
+    852,
+    405
+   ],
+   "text": "26.10.2018 12:00:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "エントリの有効期限として設定された日時"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    11,
+    13,
+    39,
+    43
+   ],
+   "what": "window title bar padlock icon"
+  },
+  {
+   "box_2d": [
+    3,
+    902,
+    34,
+    987
+   ],
+   "what": "window close button with X glyph"
+  },
+  {
+   "box_2d": [
+    66,
+    37,
+    152,
+    128
+   ],
+   "what": "header banner key and pencil icon"
+  },
+  {
+   "box_2d": [
+    240,
+    878,
+    279,
+    937
+   ],
+   "what": "envelope icon button"
+  },
+  {
+   "box_2d": [
+    345,
+    878,
+    385,
+    937
+   ],
+   "what": "password reveal toggle button with three dots"
+  },
+  {
+   "box_2d": [
+    397,
+    878,
+    436,
+    937
+   ],
+   "what": "password generator key icon button"
+  },
+  {
+   "box_2d": [
+    448,
+    198,
+    478,
+    761
+   ],
+   "what": "password strength progress bar"
+  },
+  {
+   "box_2d": [
+    828,
+    807,
+    854,
+    849
+   ],
+   "what": "calendar picker icon inside date input"
+  },
+  {
+   "box_2d": [
+    820,
+    878,
+    860,
+    937
+   ],
+   "what": "clock icon button next to expiry field"
+  },
+  {
+   "box_2d": [
+    926,
+    39,
+    960,
+    81
+   ],
+   "what": "paintbrush and wrench icon on Tools button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830049-ACe8oE5VcTEwdWirgMVj",
+  "usage": {
+   "prompt_tokens": 3003,
+   "completion_tokens": 2716,
+   "total_tokens": 5719,
+   "cost": 0.0248745,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0248745,
+    "upstream_inference_prompt_cost": 0.0045045,
+    "upstream_inference_completions_cost": 0.02037
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1671,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 24.4,
+  "input_size": [
+   503,
+   522
+  ]
+ }
+}

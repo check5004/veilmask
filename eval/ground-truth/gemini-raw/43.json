@@ -1,0 +1,568 @@
+{
+ "screen_type": "application log viewer",
+ "language": "ja",
+ "summary_ja": "WebショップAPIの本番環境ログビューア画面。セッションIDやAPIキー付きのURLなどのシークレット、顧客の氏名・住所・電話番号・メールアドレス・クレジットカード下4桁などの個人情報、会員ID・注文番号・UUIDなどのシステム識別子、IPアドレス・SMTPサーバー・DB接続文字列などのインフラ情報が多数含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    13,
+    114,
+    34,
+    212
+   ],
+   "text": "shop-api / production",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "内部サービス名と環境名の組み合わせ"
+  },
+  {
+   "box_2d": [
+    80,
+    10,
+    95,
+    143
+   ],
+   "text": "2026-12-09T10:21:04.118+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    80,
+    560,
+    95,
+    588
+   ],
+   "text": "100261",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "会員ID"
+  },
+  {
+   "box_2d": [
+    80,
+    620,
+    95,
+    702
+   ],
+   "text": "okada.s@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ユーザーのメールアドレス"
+  },
+  {
+   "box_2d": [
+    80,
+    720,
+    95,
+    779
+   ],
+   "text": "198.51.100.23",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "クライアントIPアドレス"
+  },
+  {
+   "box_2d": [
+    108,
+    10,
+    123,
+    143
+   ],
+   "text": "2026-12-09T10:21:04.120+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    108,
+    529,
+    123,
+    638
+   ],
+   "text": "a8Fq2LmZ9xVc7Rb4Nt1Kw6Ey",
+   "class": "secret",
+   "kind": "access_token",
+   "confidence": "high",
+   "note_ja": "発行されたセッションID（トークン）"
+  },
+  {
+   "box_2d": [
+    135,
+    10,
+    150,
+    143
+   ],
+   "text": "2026-12-09T10:21:09.442+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    135,
+    515,
+    150,
+    601
+   ],
+   "text": "ORD-20261209-000142",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "注文ID"
+  },
+  {
+   "box_2d": [
+    135,
+    638,
+    150,
+    665
+   ],
+   "text": "100261",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "会員ID"
+  },
+  {
+   "box_2d": [
+    135,
+    702,
+    150,
+    729
+   ],
+   "text": "24,800",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    135,
+    756,
+    150,
+    843
+   ],
+   "text": "****-****-****-1881",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "マスク済みクレジットカード番号（下4桁）"
+  },
+  {
+   "box_2d": [
+    163,
+    10,
+    178,
+    143
+   ],
+   "text": "2026-12-09T10:21:09.501+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    163,
+    488,
+    178,
+    570
+   ],
+   "text": "okada.s@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "送信先メールアドレス"
+  },
+  {
+   "box_2d": [
+    163,
+    597,
+    178,
+    693
+   ],
+   "text": "smtp.corp.example:587",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部SMTPサーバーのホスト名とポート"
+  },
+  {
+   "box_2d": [
+    163,
+    720,
+    178,
+    829
+   ],
+   "text": "noreply@shop.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "送信元メールアドレス"
+  },
+  {
+   "box_2d": [
+    190,
+    10,
+    205,
+    143
+   ],
+   "text": "2026-12-09T10:21:10.003+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    190,
+    483,
+    205,
+    856
+   ],
+   "text": "https://api.carrier.example/v2/shipments?api_key=ck_live_5f9a2d8e1c7b4a3f6e0d9c2b",
+   "class": "secret",
+   "kind": "credential_url",
+   "confidence": "high",
+   "note_ja": "APIキーを含む外部API呼び出しURL"
+  },
+  {
+   "box_2d": [
+    218,
+    10,
+    233,
+    143
+   ],
+   "text": "2026-12-09T10:21:10.004+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    218,
+    447,
+    233,
+    497
+   ],
+   "text": "岡田 誠一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    218,
+    538,
+    233,
+    574
+   ],
+   "text": "602-0881",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "顧客の郵便番号"
+  },
+  {
+   "box_2d": [
+    218,
+    633,
+    233,
+    788
+   ],
+   "text": "京都府京都市上京区烏丸通下立売上る",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の住所"
+  },
+  {
+   "box_2d": [
+    218,
+    829,
+    233,
+    884
+   ],
+   "text": "075-000-1180",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号"
+  },
+  {
+   "box_2d": [
+    245,
+    10,
+    260,
+    143
+   ],
+   "text": "2026-12-09T10:21:12.777+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    245,
+    501,
+    260,
+    560
+   ],
+   "text": "sasaki.misaki",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "管理者ユーザー名"
+  },
+  {
+   "box_2d": [
+    245,
+    774,
+    260,
+    820
+   ],
+   "text": "10.20.8.41",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "内部ネットワークのIPアドレス"
+  },
+  {
+   "box_2d": [
+    273,
+    10,
+    288,
+    143
+   ],
+   "text": "2026-12-09T10:21:15.230+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    273,
+    429,
+    288,
+    720
+   ],
+   "text": "jdbc:postgresql://prd-db-primary.internal.corp.example:5432/shop",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部データベースホスト名・ポート・DB名を含むJDBC接続URL"
+  },
+  {
+   "box_2d": [
+    273,
+    747,
+    288,
+    793
+   ],
+   "text": "shop_admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "DB接続ユーザー名"
+  },
+  {
+   "box_2d": [
+    300,
+    10,
+    315,
+    143
+   ],
+   "text": "2026-12-09T10:21:18.902+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    300,
+    542,
+    315,
+    647
+   ],
+   "text": "t.ishii1975@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ログイン試行したメールアドレス"
+  },
+  {
+   "box_2d": [
+    300,
+    665,
+    315,
+    715
+   ],
+   "text": "192.0.2.188",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "クライアントIPアドレス"
+  },
+  {
+   "box_2d": [
+    328,
+    10,
+    343,
+    143
+   ],
+   "text": "2026-12-09T10:21:20.015+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ログ記録日時"
+  },
+  {
+   "box_2d": [
+    328,
+    515,
+    343,
+    542
+   ],
+   "text": "100277",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "トークンsubjectの会員ID"
+  },
+  {
+   "box_2d": [
+    328,
+    565,
+    343,
+    729
+   ],
+   "text": "6d2b8f4e-1a9c-4e7d-b3f5-0c8a2e6d9b1f",
+   "class": "system",
+   "kind": "uuid",
+   "confidence": "high",
+   "note_ja": "JWTの識別子（jti）"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    16,
+    10,
+    38,
+    25
+   ],
+   "what": "document icon"
+  },
+  {
+   "box_2d": [
+    16,
+    31,
+    38,
+    92
+   ],
+   "what": "fixed UI title text"
+  },
+  {
+   "box_2d": [
+    17,
+    107,
+    36,
+    120
+   ],
+   "what": "filter funnel icon"
+  },
+  {
+   "box_2d": [
+    17,
+    241,
+    36,
+    254
+   ],
+   "what": "calendar icon"
+  },
+  {
+   "box_2d": [
+    18,
+    258,
+    36,
+    297
+   ],
+   "what": "fixed time filter preset label"
+  },
+  {
+   "box_2d": [
+    17,
+    932,
+    36,
+    945
+   ],
+   "what": "refresh button icon"
+  },
+  {
+   "box_2d": [
+    17,
+    954,
+    36,
+    967
+   ],
+   "what": "download button icon"
+  },
+  {
+   "box_2d": [
+    17,
+    976,
+    36,
+    989
+   ],
+   "what": "theme toggle sun icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856536-GnqB5zCbdCAiQKXBhKBc",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 10292,
+   "total_tokens": 13300,
+   "cost": 0.081702,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.081702,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.07719
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7804,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 46.8,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

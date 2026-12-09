@@ -1,0 +1,175 @@
+{
+ "screen_type": "email client empty inbox and welcome screen",
+ "language": "en",
+ "summary_ja": "Thunderbirdの空の受信トレイとウェルカム画面が表示されています。アカウント名やメールアドレス、メッセージ内容などの機密情報は画面上に含まれていません。",
+ "regions": [],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    82,
+    785,
+    173,
+    839
+   ],
+   "what": "Thunderbird product logo on welcome pane"
+  },
+  {
+   "box_2d": [
+    7,
+    241,
+    31,
+    741
+   ],
+   "what": "Search bar with placeholder text, keyboard shortcut badges, and magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    10,
+    950,
+    27,
+    994
+   ],
+   "what": "Hamburger menu and window control icons"
+  },
+  {
+   "box_2d": [
+    6,
+    3,
+    30,
+    19
+   ],
+   "what": "Mail space icon in left navigation bar"
+  },
+  {
+   "box_2d": [
+    51,
+    6,
+    70,
+    17
+   ],
+   "what": "Address book icon in left navigation bar"
+  },
+  {
+   "box_2d": [
+    94,
+    6,
+    112,
+    17
+   ],
+   "what": "Calendar icon in left navigation bar"
+  },
+  {
+   "box_2d": [
+    135,
+    6,
+    155,
+    17
+   ],
+   "what": "Tasks icon in left navigation bar"
+  },
+  {
+   "box_2d": [
+    178,
+    6,
+    197,
+    17
+   ],
+   "what": "Chat icon in left navigation bar"
+  },
+  {
+   "box_2d": [
+    931,
+    6,
+    949,
+    17
+   ],
+   "what": "Settings gear icon in bottom-left toolbar"
+  },
+  {
+   "box_2d": [
+    983,
+    2,
+    997,
+    14
+   ],
+   "what": "Online status indicator icon at bottom-left corner"
+  },
+  {
+   "box_2d": [
+    56,
+    32,
+    71,
+    41
+   ],
+   "what": "Get messages cloud icon"
+  },
+  {
+   "box_2d": [
+    135,
+    379,
+    158,
+    395
+   ],
+   "what": "Empty state envelope icon"
+  },
+  {
+   "box_2d": [
+    51,
+    544,
+    67,
+    619
+   ],
+   "what": "Quick Filter and message list display options icons"
+  },
+  {
+   "box_2d": [
+    367,
+    691,
+    412,
+    933
+   ],
+   "what": "Participate, Donate, and Get Help buttons with icons"
+  },
+  {
+   "box_2d": [
+    58,
+    932,
+    97,
+    992
+   ],
+   "what": "Top-right Donate button with heart icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829455-f3e4n05Cn3hcgrRyytbJ",
+  "usage": {
+   "prompt_tokens": 3017,
+   "completion_tokens": 1632,
+   "total_tokens": 4649,
+   "cost": 0.0167655,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0167655,
+    "upstream_inference_prompt_cost": 0.0045255,
+    "upstream_inference_completions_cost": 0.01224
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1014,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 10.2,
+  "input_size": [
+   1920,
+   1080
+  ]
+ }
+}

@@ -1,0 +1,625 @@
+{
+ "screen_type": "Linux file manager (Dolphin)",
+ "language": "en",
+ "summary_ja": "Linuxのファイルマネージャ（Dolphin）で/usr/includeディレクトリを表示した画面です。ユーザー作成フォルダ名、接続デバイスのシリアル番号、パーティション構成、ファイルの更新日時などが表示されています。",
+ "regions": [
+  {
+   "box_2d": [
+    221,
+    37,
+    237,
+    68
+   ],
+   "text": "Mixed",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ユーザーが登録・作成したフォルダ名"
+  },
+  {
+   "box_2d": [
+    250,
+    37,
+    267,
+    50
+   ],
+   "text": "pr",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ユーザーが登録・作成したフォルダ名"
+  },
+  {
+   "box_2d": [
+    278,
+    37,
+    294,
+    68
+   ],
+   "text": "Mixed",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ユーザーが登録・作成したフォルダ名"
+  },
+  {
+   "box_2d": [
+    306,
+    37,
+    323,
+    121
+   ],
+   "text": "Trash for selling",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ユーザーが作成した固有のフォルダ名"
+  },
+  {
+   "box_2d": [
+    451,
+    37,
+    469,
+    161
+   ],
+   "text": "Windows 10 v1909 Bootl",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "端末のOSバージョンおよびブートパーティション構成を示す情報"
+  },
+  {
+   "box_2d": [
+    481,
+    37,
+    498,
+    126
+   ],
+   "text": "Grub2 Bootloader",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "端末のブートローダー構成を示す情報"
+  },
+  {
+   "box_2d": [
+    510,
+    37,
+    527,
+    134
+   ],
+   "text": "Windows 10 v1909",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "端末のOSおよびバージョンを示す情報"
+  },
+  {
+   "box_2d": [
+    568,
+    37,
+    585,
+    127
+   ],
+   "text": "Program & Games",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが設定したドライブ・パーティション名"
+  },
+  {
+   "box_2d": [
+    597,
+    37,
+    614,
+    111
+   ],
+   "text": "Kubuntu 19.10",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "端末のOSおよびバージョンを示す情報"
+  },
+  {
+   "box_2d": [
+    626,
+    37,
+    643,
+    161
+   ],
+   "text": "SDM636-QRD _SN:E2237",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "接続された端末の型番およびシリアル番号"
+  },
+  {
+   "box_2d": [
+    138,
+    630,
+    155,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    167,
+    630,
+    184,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    196,
+    630,
+    213,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    225,
+    630,
+    242,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    254,
+    630,
+    271,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    283,
+    630,
+    300,
+    708
+   ],
+   "text": "3/3/20 8:46 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    312,
+    630,
+    329,
+    715
+   ],
+   "text": "3/2/20 12:36 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    341,
+    631,
+    358,
+    720
+   ],
+   "text": "10/17/19 3:22 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    370,
+    630,
+    387,
+    708
+   ],
+   "text": "3/3/20 8:46 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    399,
+    630,
+    416,
+    715
+   ],
+   "text": "3/2/20 12:36 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    428,
+    630,
+    445,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    457,
+    630,
+    474,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    486,
+    631,
+    503,
+    720
+   ],
+   "text": "10/17/19 3:28 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    515,
+    630,
+    532,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    544,
+    630,
+    561,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    573,
+    630,
+    590,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    602,
+    630,
+    619,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    631,
+    630,
+    648,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    660,
+    630,
+    677,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    689,
+    630,
+    706,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    718,
+    630,
+    735,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    747,
+    630,
+    764,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    776,
+    630,
+    793,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    805,
+    630,
+    822,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    834,
+    630,
+    851,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    863,
+    630,
+    880,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    892,
+    630,
+    909,
+    713
+   ],
+   "text": "2/28/20 7:29 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  },
+  {
+   "box_2d": [
+    921,
+    630,
+    938,
+    713
+   ],
+   "text": "2/28/20 9:47 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ディレクトリの更新日時"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    32,
+    16,
+    51,
+    55
+   ],
+   "what": "Window menu and pin icons in title bar"
+  },
+  {
+   "box_2d": [
+    32,
+    932,
+    51,
+    980
+   ],
+   "what": "Window minimize, maximize, and close buttons"
+  },
+  {
+   "box_2d": [
+    72,
+    961,
+    204,
+    980
+   ],
+   "what": "Navigation toolbar icons (back, forward, up, refresh)"
+  },
+  {
+   "box_2d": [
+    229,
+    961,
+    314,
+    980
+   ],
+   "what": "View mode switcher icons (icons, compact, details)"
+  },
+  {
+   "box_2d": [
+    350,
+    961,
+    485,
+    980
+   ],
+   "what": "Toolbar icons (preview, split, search, menu)"
+  },
+  {
+   "box_2d": [
+    101,
+    21,
+    323,
+    35
+   ],
+   "what": "Places sidebar folder and location icons"
+  },
+  {
+   "box_2d": [
+    378,
+    21,
+    398,
+    35
+   ],
+   "what": "Network globe icon"
+  },
+  {
+   "box_2d": [
+    451,
+    21,
+    645,
+    35
+   ],
+   "what": "Storage and mobile device icons in Devices list"
+  },
+  {
+   "box_2d": [
+    137,
+    173,
+    155,
+    205
+   ],
+   "what": "Expand arrow and folder icon in file list"
+  },
+  {
+   "box_2d": [
+    945,
+    637,
+    968,
+    654
+   ],
+   "what": "Zoom slider handle in status bar"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830168-iVMxFiJ4CsxISVLIJUQx",
+  "usage": {
+   "prompt_tokens": 2981,
+   "completion_tokens": 6856,
+   "total_tokens": 9837,
+   "cost": 0.0558915,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0558915,
+    "upstream_inference_prompt_cost": 0.0044715,
+    "upstream_inference_completions_cost": 0.05142
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2814,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 33.6,
+  "input_size": [
+   960,
+   618
+  ]
+ }
+}
