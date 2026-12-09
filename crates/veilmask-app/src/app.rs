@@ -62,7 +62,11 @@ impl App {
         let tasks = Tasks::new();
         tasks.load_ocr(cc.egui_ctx.clone());
         let caps = Capabilities::detect();
-        let mut video_options = VideoOptions::default();
+        let mut video_options = VideoOptions {
+            // OCR every 2nd frame; the verification pass checks every frame.
+            analyze_every: 2,
+            ..Default::default()
+        };
         // Weak machines: OCR whole frames less often and verify every 2nd frame.
         if caps.tier == veilmask_core::spec::Tier::Low {
             video_options.verify_step = 2;
@@ -172,6 +176,7 @@ impl App {
                             texture: None,
                             manual: Vec::new(),
                             report: None,
+                            checked: None,
                             output: None,
                             error: None,
                         };
@@ -410,6 +415,7 @@ impl App {
                 TaskResult::VideoDone {
                     item_id,
                     output,
+                    check_only,
                     result,
                 } => {
                     self.video_run = None;
@@ -417,9 +423,22 @@ impl App {
                         && let Content::Video(v) = &mut item.content
                     {
                         match result {
+                            Ok(rep) if check_only => {
+                                self.status = if rep.leaks_found.is_empty() {
+                                    format!("{}: 検証OK", item.name)
+                                } else {
+                                    format!(
+                                        "{}: {} フレームで隠すべき文字が見えています",
+                                        item.name,
+                                        rep.leaks_found.len()
+                                    )
+                                };
+                                v.checked = Some(*rep);
+                                v.error = None;
+                            }
                             Ok(rep) => {
                                 self.status = format!("動画を書き出しました: {}", output.display());
-                                v.report = Some(rep);
+                                v.report = Some(*rep);
                                 v.output = Some(output);
                                 v.error = None;
                             }
@@ -1052,14 +1071,33 @@ impl App {
 
         // Options.
         let mut start = false;
+        let mut check = false;
         ui.horizontal_wrapped(|ui| {
             ui.add_enabled_ui(!running_here, |ui| {
                 ui.checkbox(&mut self.video_options.auto_detect, "OCR で自動検出");
-                ui.checkbox(
-                    &mut self.video_options.analyzer.full_ocr_on_change,
-                    "厳密モード (変化したら毎回全体を OCR)",
-                );
-                ui.checkbox(&mut self.video_options.verify, "書き出し後に再検証");
+                egui::ComboBox::from_id_salt("video_speed")
+                    .selected_text(speed_label(&self.video_options))
+                    .show_ui(ui, |ui| {
+                        for (every, full, label) in SPEEDS {
+                            if ui
+                                .selectable_label(speed_label(&self.video_options) == label, label)
+                                .clicked()
+                            {
+                                self.video_options.analyze_every = every;
+                                self.video_options.analyzer.full_ocr_on_change = full;
+                            }
+                        }
+                    })
+                    .response
+                    .on_hover_text(
+                        "数フレームおきに解析すると速くなります。間のフレームは前後のマスクを\n\
+                         引き継いで広めに隠し、書き出し後の再検証で全フレームを確認します。",
+                    );
+                ui.checkbox(&mut self.video_options.verify, "書き出し後に再検証")
+                    .on_hover_text(
+                        "切ると速く書き出せます。あとで書き出した動画を追加して\n\
+                         「検証だけ実行」すれば、剥がれがないか確認できます。",
+                    );
                 ui.checkbox(&mut self.video_options.keep_audio, "音声を残す");
                 ui.add(
                     egui::DragValue::new(&mut self.video_options.temporal_pad)
@@ -1076,6 +1114,16 @@ impl App {
                 .on_hover_text("Ctrl+S")
                 .clicked()
                 || (sc_save && !any_running && ffmpeg.is_some());
+            check = ui
+                .add_enabled(
+                    !any_running && ffmpeg.is_some(),
+                    egui::Button::new("🔍 検証だけ実行"),
+                )
+                .on_hover_text(
+                    "この動画 (書き出し済みのものなど) を書き換えずに調べて、\n\
+                     隠すべき文字が見えているフレームを一覧にします。",
+                )
+                .clicked();
         });
 
         // Progress.
@@ -1103,6 +1151,33 @@ impl App {
                     run.cancel.store(true, Ordering::Relaxed);
                 }
             });
+        }
+        if let Some(rep) = &v.checked {
+            if rep.leaks_found.is_empty() {
+                ui.colored_label(
+                    Color32::from_rgb(42, 157, 143),
+                    format!(
+                        "検証OK: {} フレームに隠すべき文字は見つかりませんでした",
+                        rep.frames
+                    ),
+                );
+            } else {
+                ui.colored_label(
+                    Color32::RED,
+                    format!(
+                        "要確認: {} フレームで隠すべき文字が見えています。クリックでそのフレームへ移動:",
+                        rep.leaks_found.len()
+                    ),
+                );
+                ui.horizontal_wrapped(|ui| {
+                    for &f in rep.leaks_found.iter().take(200) {
+                        let t = f as f64 / rep.fps.max(1.0);
+                        if ui.small_button(format!("{t:.2}s")).clicked() {
+                            v.frame = f;
+                        }
+                    }
+                });
+            }
         }
         if let Some(rep) = &v.report {
             let fixed = rep.leak_frames_fixed.len();
@@ -1234,6 +1309,32 @@ impl App {
             }
         }
 
+        if check && let Some(ff) = ffmpeg.clone() {
+            if self.ocr().is_none() {
+                self.status = "OCR モデルが読み込まれていないため検証できません".into();
+                return;
+            }
+            let Content::Video(v) = &self.items[idx].content else {
+                return;
+            };
+            let mut options = self.video_options.clone();
+            options.check_only = true;
+            let run = tasks::start_video(
+                &self.tasks,
+                ctx.clone(),
+                item_id,
+                v.path.clone(),
+                v.path.clone(),
+                ff,
+                self.profile.clone(),
+                self.engine.scanner(&self.profile),
+                self.ocr(),
+                Vec::new(),
+                options,
+            );
+            self.video_run = Some(run);
+            return;
+        }
         if start
             && let Some(ff) = ffmpeg
             && let Some(out) = rfd::FileDialog::new()
@@ -1265,6 +1366,22 @@ impl App {
             self.video_run = Some(run);
         }
     }
+}
+
+/// Analysis speed presets: (analyze every N frames, full OCR on change, label).
+const SPEEDS: [(u32, bool, &str); 4] = [
+    (1, true, "解析: 最も確実 (変化のたびに全体を読む)"),
+    (1, false, "解析: 確実 (全フレーム)"),
+    (2, false, "解析: 標準 (2フレームおき)"),
+    (4, false, "解析: 速い (4フレームおき)"),
+];
+
+fn speed_label(o: &VideoOptions) -> &'static str {
+    SPEEDS
+        .iter()
+        .find(|(e, f, _)| *e == o.analyze_every.max(1) && *f == o.analyzer.full_ocr_on_change)
+        .map(|(_, _, l)| *l)
+        .unwrap_or("解析: カスタム")
 }
 
 impl eframe::App for App {

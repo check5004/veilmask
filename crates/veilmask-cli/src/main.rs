@@ -62,6 +62,14 @@ enum Cmd {
         /// Skip the verification pass.
         #[arg(long)]
         no_verify: bool,
+        /// Only check INPUT (an already masked video) and list the frames on
+        /// which maskable text is still visible. Writes nothing.
+        #[arg(long)]
+        check_only: bool,
+        /// OCR every N-th frame only (faster; masks are carried and extended
+        /// in between, and the verification pass still checks every frame).
+        #[arg(long, default_value_t = 1)]
+        analyze_every: u32,
         /// Remove the audio track.
         #[arg(long)]
         drop_audio: bool,
@@ -227,6 +235,8 @@ fn main() -> Result<()> {
             output,
             strict,
             no_verify,
+            check_only,
+            analyze_every,
             drop_audio,
             pad_frames,
             rects,
@@ -242,6 +252,8 @@ fn main() -> Result<()> {
                 keep_audio: !drop_audio,
                 auto_detect: !no_ocr,
                 verify: !no_verify && !no_ocr,
+                analyze_every,
+                check_only,
                 ..Default::default()
             };
             options.analyzer.full_ocr_on_change = strict;
@@ -269,6 +281,25 @@ fn main() -> Result<()> {
             eprintln!();
             if json {
                 println!("{}", serde_json::to_string_pretty(&report)?);
+            } else if check_only {
+                if report.leaks_found.is_empty() {
+                    eprintln!(
+                        "検証OK: {} フレームに隠すべき文字は見つかりませんでした",
+                        report.frames
+                    );
+                } else {
+                    let secs: Vec<String> = report
+                        .leaks_found
+                        .iter()
+                        .map(|f| format!("{:.2}s", *f as f64 / report.fps.max(1.0)))
+                        .collect();
+                    eprintln!(
+                        "要確認: {} フレームで隠すべき文字が見えています: {}",
+                        report.leaks_found.len(),
+                        secs.join(", ")
+                    );
+                    std::process::exit(2);
+                }
             } else {
                 eprintln!(
                     "完了: {} フレーム (全体OCR {}, 部分OCR {}, 再利用 {}) / 検証 {} 回 / 修正 {} フレーム / 全面マスク {} フレーム → {}",

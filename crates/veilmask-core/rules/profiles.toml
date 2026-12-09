@@ -47,6 +47,6 @@ id = "strict"
 name = "とにかく全部隠す (最大)"
 description = "全種類に加えて、日時・金額・番号・読めない文字や、項目名の隣の値・住所のまとまり・表の列まで隠します。見せてよいものまで隠れることがあります。名前やメッセージだらけの画面は「すべての文字を隠す」も使ってください。"
 classes = ["secret", "personal", "system", "infra", "context"]
-enable_rules = ["high_entropy_token"]
+enable_rules = ["high_entropy_token", "mixed_id", "number_only_line"]
 text_style = "label"
 image_style = "solid"

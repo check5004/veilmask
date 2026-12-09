@@ -244,7 +244,15 @@ impl<'a> Analyzer<'a> {
             }
         }
         let mut dets = carried;
-        dets.extend(ocr::detect_in_lines(&self.scanner, &lines, self.opt.map));
+        let found = ocr::detect_in_lines(&self.scanner, &lines, self.opt.map);
+        if log::log_enabled!(log::Level::Trace) {
+            for d in &found {
+                for l in lines.iter().filter(|l| l.bbox.intersects(&d.rect)) {
+                    log::trace!("{} {:?} <- {:?}", d.rule_id, d.rect, l.text);
+                }
+            }
+        }
+        dets.extend(found);
         dedup(&mut dets);
         self.prev_dets = dets.clone();
         FrameResult {

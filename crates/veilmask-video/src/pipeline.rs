@@ -39,7 +39,23 @@ pub struct VideoOptions {
     pub verify: bool,
     /// Verify every N-th frame (1 = every frame).
     pub verify_step: u32,
+    /// OCR every N-th frame (1 = every frame). Frames in between keep the
+    /// masks of the last analysed frame, moved with the content, and masks
+    /// are extended at least N-1 frames both ways, so text that appears
+    /// between two analysed frames is still covered. The verification pass
+    /// then checks every frame of the output.
+    pub analyze_every: u32,
     pub max_fix_rounds: u32,
+    /// Do not write anything: only check `input` (typically an already
+    /// masked video) for text the profile would mask, and report the frames.
+    pub check_only: bool,
+}
+
+impl VideoOptions {
+    /// Frames masks are extended before and after each detection.
+    pub fn effective_pad(&self) -> u32 {
+        self.temporal_pad.max(self.analyze_every.max(1) - 1)
+    }
 }
 
 impl Default for VideoOptions {
@@ -51,7 +67,9 @@ impl Default for VideoOptions {
             auto_detect: true,
             verify: true,
             verify_step: 1,
+            analyze_every: 1,
             max_fix_rounds: 2,
+            check_only: false,
         }
     }
 }
@@ -80,6 +98,8 @@ pub struct VideoReport {
     pub full_ocr_frames: u64,
     pub partial_ocr_frames: u64,
     pub reused_frames: u64,
+    /// Frames not OCR'd because of `analyze_every`.
+    pub skipped_frames: u64,
     pub detections_by_class: BTreeMap<Class, u64>,
     pub fail_closed_frames: Vec<u64>,
     pub lost_track_frames: Vec<u64>,
@@ -87,6 +107,12 @@ pub struct VideoReport {
     pub leak_frames_fixed: Vec<u64>,
     pub full_frame_masked: Vec<u64>,
     pub verified: bool,
+    /// Wall-clock seconds spent in each stage.
+    pub seconds_analyze: f64,
+    pub seconds_render: f64,
+    pub seconds_verify: f64,
+    /// Check-only runs: frames on which maskable text is still visible.
+    pub leaks_found: Vec<u64>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -126,6 +152,25 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
         return Err(VideoError::NoOcr("OCR engine not loaded".into()));
     }
     let info = ffmpeg::probe(&job.ffmpeg, &job.input)?;
+    if job.options.check_only {
+        if job.locator.is_none() {
+            return Err(VideoError::NoOcr("OCR engine not loaded".into()));
+        }
+        let t = std::time::Instant::now();
+        let total = info.estimated_frames();
+        let leaks = verify(job, &info, &job.input, 0, total, progress)?;
+        return Ok(VideoReport {
+            width: info.width,
+            height: info.height,
+            fps: info.fps,
+            frames: total,
+            verify_rounds: 1,
+            verified: leaks.is_empty(),
+            leaks_found: leaks.keys().copied().collect(),
+            seconds_verify: t.elapsed().as_secs_f64(),
+            ..Default::default()
+        });
+    }
     let encoder = ffmpeg::pick_encoder(&job.ffmpeg, &job.output)?;
     let mut report = VideoReport {
         width: info.width,
@@ -135,7 +180,9 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
         ..Default::default()
     };
 
+    let t0 = std::time::Instant::now();
     let mut masks = analyze(job, &info, &mut report, progress)?;
+    report.seconds_analyze = t0.elapsed().as_secs_f64();
     report.frames = masks.len() as u64;
     let total = masks.len() as u64;
     let tmp = temp_output(&job.output);
@@ -144,6 +191,7 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
 
     let mut round = 0;
     loop {
+        let t = std::time::Instant::now();
         render(
             job,
             &info,
@@ -156,12 +204,15 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
             total,
             progress,
         )?;
+        report.seconds_render += t.elapsed().as_secs_f64();
         let can_verify = job.options.verify && job.locator.is_some();
         if !can_verify {
             break;
         }
         report.verify_rounds = round + 1;
+        let t = std::time::Instant::now();
         let leaks = verify(job, &info, &tmp, round, total, progress)?;
+        report.seconds_verify += t.elapsed().as_secs_f64();
         if leaks.is_empty() {
             report.verified = true;
             break;
@@ -187,7 +238,7 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
             report.verified = true;
             break;
         }
-        let pad = job.options.temporal_pad as u64;
+        let pad = job.options.effective_pad() as u64;
         for (&j, rects) in &leaks {
             report.leak_frames_fixed.push(j);
             for m in j.saturating_sub(pad)..=(j + pad).min(total.saturating_sub(1)) {
@@ -234,28 +285,69 @@ fn analyze(
     let mut prev: Option<(RgbImage, Gray)> = None;
     // Active manual masks: index into job.manual -> current rect.
     let mut tracks: BTreeMap<usize, Rect> = BTreeMap::new();
+    let step = job.options.analyze_every.max(1) as u64;
+    // Masks of the last analysed frame, for the frames skipped after it.
+    let mut last_auto: Vec<(Rect, Class)> = Vec::new();
     let mut i: u64 = 0;
-    while let Some(frame) = reader.next_frame()? {
+    let mut next = reader.next_frame()?;
+    while let Some(frame) = next.take() {
+        next = reader.next_frame()?;
+        let is_last = next.is_none();
         let mut fm = FrameMasks::default();
         let shifts: Vec<Shift>;
+        // With frame skipping, motion is measured between consecutive frames
+        // so that masks follow scrolling in the skipped frames too.
+        let cheap_shifts = |prev: &Option<(RgbImage, Gray)>, frame: &RgbImage| match prev {
+            Some((pf, pg)) => {
+                let g = Gray::from_rgb(frame, 384);
+                let coarse = motion::candidate_shifts(pg, &g, 3);
+                motion::refine_shifts(pf, frame, &coarse, pg.scale.ceil() as i32 + 1)
+            }
+            None => Vec::new(),
+        };
         if let Some(a) = analyzer.as_mut() {
-            let r = a.analyze(&frame);
-            match r.kind {
-                FrameKind::Full => report.full_ocr_frames += 1,
-                FrameKind::Partial => report.partial_ocr_frames += 1,
-                FrameKind::Reused => report.reused_frames += 1,
-                FrameKind::FailClosed => report.fail_closed_frames.push(i),
+            let run_ocr = step == 1 || i.is_multiple_of(step) || is_last;
+            let local = if step > 1 {
+                Some(cheap_shifts(&prev, &frame))
+            } else {
+                None
+            };
+            if run_ocr {
+                let r = a.analyze(&frame);
+                match r.kind {
+                    FrameKind::Full => report.full_ocr_frames += 1,
+                    FrameKind::Partial => report.partial_ocr_frames += 1,
+                    FrameKind::Reused => report.reused_frames += 1,
+                    FrameKind::FailClosed => report.fail_closed_frames.push(i),
+                }
+                last_auto.clear();
+                for d in &r.detections {
+                    *report.detections_by_class.entry(d.class).or_insert(0) += 1;
+                    fm.items.push((d.rect, d.class));
+                    last_auto.push((d.rect, d.class));
+                }
+                match local {
+                    Some(l) => {
+                        fm.shift = l.first().copied().unwrap_or((0, 0));
+                        shifts = l;
+                    }
+                    None => {
+                        fm.shift = r.shift;
+                        shifts = r.shifts;
+                    }
+                }
+            } else {
+                let l = local.unwrap_or_default();
+                fm.shift = l.first().copied().unwrap_or((0, 0));
+                for (r, _) in last_auto.iter_mut() {
+                    *r = r.translate(fm.shift.0, fm.shift.1);
+                }
+                fm.items.extend(last_auto.iter().copied());
+                report.skipped_frames += 1;
+                shifts = l;
             }
-            for d in &r.detections {
-                *report.detections_by_class.entry(d.class).or_insert(0) += 1;
-                fm.items.push((d.rect, d.class));
-            }
-            fm.shift = r.shift;
-            shifts = r.shifts;
-        } else if let Some((pf, pg)) = &prev {
-            let g = Gray::from_rgb(&frame, 384);
-            let coarse = motion::candidate_shifts(pg, &g, 3);
-            shifts = motion::refine_shifts(pf, &frame, &coarse, pg.scale.ceil() as i32 + 1);
+        } else if prev.is_some() {
+            shifts = cheap_shifts(&prev, &frame);
             fm.shift = shifts.first().copied().unwrap_or((0, 0));
         } else {
             shifts = Vec::new();
@@ -285,7 +377,7 @@ fn analyze(
             fm.items.push((*rect, m.class));
         }
 
-        let gray = if analyzer.is_none() {
+        let gray = if analyzer.is_none() || step > 1 {
             Gray::from_rgb(&frame, 384)
         } else {
             Gray {
@@ -363,7 +455,7 @@ fn render(
             keep_audio: job.options.keep_audio,
         },
     )?;
-    let pad = job.options.temporal_pad as usize;
+    let pad = job.options.effective_pad() as usize;
     let mut j = 0usize;
     while let Some(mut frame) = reader.next_frame()? {
         let full = Rect::new(0, 0, frame.width(), frame.height());
@@ -423,35 +515,28 @@ fn verify(
     let mut reader = FrameReader::open(&job.ffmpeg, tmp, &info)?;
     let mut leaks = BTreeMap::new();
     let step = job.options.verify_step.max(1) as u64;
+    // The output is checked like the input was analysed: only what changed
+    // since the previous checked frame is read again, so a still or
+    // scrolling screen costs little. Layout heuristics and catch-all rules
+    // are off: in the output, values next to labels are masked, and OCR
+    // noise at mask edges looks like IDs to catch-all rules.
+    let mut opt = job.options.analyzer.clone();
+    opt.map.layout = false;
+    let mut checker = Analyzer::new(loc, job.scanner.without_fallback(), opt);
     let mut j = 0u64;
-    let mut last: Option<RgbImage> = None;
     while let Some(frame) = reader.next_frame()? {
-        let same_as_last = last.as_ref().is_some_and(|l| l.as_raw() == frame.as_raw());
-        if j.is_multiple_of(step) && !same_as_last {
-            match loc.locate(&frame) {
-                Ok(lines) => {
-                    let dets = veilmask_core::ocr::detect_in_lines(
-                        &job.scanner,
-                        &lines,
-                        job.options.analyzer.map,
-                    );
-                    if !dets.is_empty() {
-                        leaks.insert(
-                            j,
-                            dets.into_iter()
-                                .map(|d| (d.rect, d.class))
-                                .collect::<Vec<_>>(),
-                        );
-                    }
-                }
-                Err(e) => {
-                    log::warn!("verification OCR failed on frame {j}: {e}");
-                    let full = Rect::new(0, 0, frame.width(), frame.height());
-                    leaks.insert(j, vec![(full, Class::Secret)]);
-                }
+        if j.is_multiple_of(step) {
+            let r = checker.analyze(&frame);
+            if !r.detections.is_empty() {
+                leaks.insert(
+                    j,
+                    r.detections
+                        .into_iter()
+                        .map(|d| (d.rect, d.class))
+                        .collect::<Vec<_>>(),
+                );
             }
         }
-        last = Some(frame);
         j += 1;
         if !progress(Progress {
             stage: Stage::Verify(round),

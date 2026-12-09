@@ -49,7 +49,14 @@ const NAME_RULES: &[&str] = &[
 const HONORIFICS: &[&str] = &["さま", "さん", "くん", "様", "樣", "殿", "氏", "君"];
 
 /// Extra findings derived from the layout, given the rule findings `hits`.
-pub fn layout_hits(scanner: &Scanner, lines: &[OcrLine], hits: &[LineHit]) -> Vec<LineHit> {
+///
+/// With `full` false only the "mask all text" option applies.
+pub fn layout_hits(
+    scanner: &Scanner,
+    lines: &[OcrLine],
+    hits: &[LineHit],
+    full: bool,
+) -> Vec<LineHit> {
     let mut out = Vec::new();
     if scanner.masks_all_text() {
         for (i, l) in lines.iter().enumerate() {
@@ -63,6 +70,9 @@ pub fn layout_hits(scanner: &Scanner, lines: &[OcrLine], hits: &[LineHit]) -> Ve
                 ));
             }
         }
+        return out;
+    }
+    if !full {
         return out;
     }
     let geo = Geo::new(lines);

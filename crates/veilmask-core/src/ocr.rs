@@ -55,6 +55,10 @@ pub struct MapOptions {
     /// Also scan pairs of adjacent lines joined together, to catch secrets
     /// that wrap onto the next line.
     pub join_adjacent_lines: bool,
+    /// Run the layout heuristics (form labels, address blocks, columns, …).
+    /// Off when checking an already masked output, where labels whose values
+    /// are hidden would otherwise point at other text.
+    pub layout: bool,
 }
 
 impl Default for MapOptions {
@@ -63,6 +67,7 @@ impl Default for MapOptions {
             pad_ratio: 0.25,
             min_pad: 3,
             join_adjacent_lines: true,
+            layout: true,
         }
     }
 }
@@ -85,7 +90,7 @@ pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) ->
             });
         }
     }
-    let extra = layout::layout_hits(scanner, lines, &hits);
+    let extra = layout::layout_hits(scanner, lines, &hits, opt.layout);
     let mut out: Vec<Detection> = hits
         .into_iter()
         .chain(extra)
@@ -128,7 +133,9 @@ fn detect_wrapped(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<
         let joined = format!("{}{}", a.text, b.text);
         let cut = a.text.len();
         for f in scanner.scan(&joined) {
-            if f.start < cut && f.end > cut {
+            // Catch-all rules would match words glued across the join
+            // ("70ms" + "log" = "70mslog"): only specific rules count here.
+            if f.start < cut && f.end > cut && !f.fallback {
                 let ra = span_rect(a, f.start, cut);
                 let rb = span_rect(b, 0, f.end - cut);
                 for (r, h) in [(ra, a.bbox.h), (rb, b.bbox.h)] {

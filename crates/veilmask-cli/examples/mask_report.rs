@@ -14,7 +14,8 @@ fn main() {
     let lines = ocr.locate(&img).unwrap();
     let engine = Engine::builtin();
     let p = engine.profile(&profile).expect("profile");
-    let dets = detect_in_lines(&engine.scanner(p), &lines, MapOptions::default());
+    let scanner = engine.scanner(p);
+    let dets = detect_in_lines(&scanner, &lines, MapOptions::default());
     for l in &lines {
         let hit: Vec<&str> = dets
             .iter()
@@ -22,6 +23,11 @@ fn main() {
             .map(|d| d.rule_id.as_ref())
             .collect();
         let mark = if hit.is_empty() { "  " } else { "##" };
-        println!("{mark} {:?} {:?}", l.text, hit);
+        let found: Vec<String> = scanner
+            .scan(&l.text)
+            .iter()
+            .map(|f| format!("{}={:?}", f.rule_id, &l.text[f.start..f.end]))
+            .collect();
+        println!("{mark} {:?} {:?} {}", l.text, hit, found.join(" "));
     }
 }

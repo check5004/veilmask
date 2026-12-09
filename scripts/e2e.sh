@@ -24,6 +24,23 @@ assert not r["fail_closed_frames"], "OCR failed on some frames"
 print("report OK: frames=%d leaks_fixed=%d" % (r["frames"], len(r["leak_frames_fixed"])))
 PY
 
+# Fast mode: OCR every 2nd frame; the verification pass must still pass, and
+# an independent check-only run over the output must find nothing.
+"$CLI" -p customer_delivery video "$W/in.mp4" -o "$W/out_fast.mp4" --analyze-every 2 --json > "$W/report_fast.json"
+python3 -I - "$W/report_fast.json" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+assert r["verified"], "fast mode: verification did not pass"
+assert not r["full_frame_masked"], "fast mode: frames had to be fully masked"
+print("fast mode OK: analyse %.1fs verify %.1fs" % (r["seconds_analyze"], r["seconds_verify"]))
+PY
+"$CLI" -p customer_delivery video "$W/out_fast.mp4" --check-only
+# The unmasked input must fail the check.
+if "$CLI" -p customer_delivery video "$W/in.mp4" --check-only; then
+  echo "check-only did not notice the visible secrets" >&2
+  exit 1
+fi
+
 if ffmpeg -hide_banner -i "$W/out.mp4" 2>&1 | grep -qiE "location|secret title"; then
   echo "metadata was not removed" >&2
   exit 1

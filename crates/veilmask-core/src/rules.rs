@@ -322,6 +322,8 @@ mod tests {
         assert_eq!(hits("number_only_line", "  4821 "), ["4821"]);
         assert!(hits("number_only_line", "残り 4821 件").is_empty());
         assert_eq!(hits("mixed_id", "user taro2024 and abc"), ["taro2024"]);
+        assert_eq!(hits("token_only_line", "  ••••Xy7Qz "), ["Xy7Qz"]);
+        assert!(hits("token_only_line", "status 200ms").is_empty());
         assert_eq!(
             hits("key_fragment", "Prod key (a1f) / 本番（9cd）"),
             ["a1f", "9cd"]

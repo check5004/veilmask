@@ -18,7 +18,8 @@ pub enum TaskResult {
     VideoDone {
         item_id: u64,
         output: PathBuf,
-        result: Result<VideoReport, String>,
+        check_only: bool,
+        result: Result<Box<VideoReport>, String>,
     },
 }
 
@@ -84,6 +85,7 @@ pub fn start_video(
     let progress = Arc::new(Mutex::new(None));
     let cancel = Arc::new(AtomicBool::new(false));
     let (p2, c2, tx) = (progress.clone(), cancel.clone(), tasks.tx.clone());
+    let check_only = options.check_only;
     std::thread::spawn(move || {
         let job = VideoJob {
             input,
@@ -104,10 +106,12 @@ pub fn start_video(
             }
             !c2.load(Ordering::Relaxed)
         })
+        .map(Box::new)
         .map_err(|e| e.to_string());
         let _ = tx.send(TaskResult::VideoDone {
             item_id,
             output,
+            check_only,
             result,
         });
         ctx.request_repaint();

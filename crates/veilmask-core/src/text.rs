@@ -46,6 +46,17 @@ impl Scanner {
         self.classes.contains(&class)
     }
 
+    /// The same scanner without catch-all rules. Used to check masked
+    /// output: catch-all rules fire on the noise OCR reads at the edges of
+    /// masks, and would make the check report leaks that are not there.
+    pub fn without_fallback(&self) -> Scanner {
+        Scanner {
+            rules: self.rules.iter().filter(|r| !r.fallback).cloned().collect(),
+            classes: self.classes.clone(),
+            all_text: self.all_text,
+        }
+    }
+
     /// Whether every OCR line is to be masked.
     pub fn masks_all_text(&self) -> bool {
         self.all_text
