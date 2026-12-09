@@ -1,0 +1,175 @@
+{
+ "screen_type": "CD/DVD burning software welcome screen (K3b) with root directory browser",
+ "language": "ja",
+ "summary_ja": "Linux用CD/DVD書き込みソフトK3bの初期画面で、ルートディレクトリ（/）の標準フォルダ構成と新規プロジェクト作成ボタンが表示されており、個人情報や機密情報は含まれていません。",
+ "regions": [],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    4,
+    3,
+    27,
+    25
+   ],
+   "what": "K3b application icon in window title bar"
+  },
+  {
+   "box_2d": [
+    4,
+    949,
+    27,
+    996
+   ],
+   "what": "Window control buttons (minimize, maximize, close)"
+  },
+  {
+   "box_2d": [
+    78,
+    8,
+    118,
+    190
+   ],
+   "what": "Toolbar action icons (new, open, save, disc tools)"
+  },
+  {
+   "box_2d": [
+    78,
+    944,
+    118,
+    995
+   ],
+   "what": "Toolbar history dropdown and action buttons"
+  },
+  {
+   "box_2d": [
+    143,
+    21,
+    165,
+    37
+   ],
+   "what": "Optical drive icon"
+  },
+  {
+   "box_2d": [
+    176,
+    17,
+    232,
+    37
+   ],
+   "what": "Folder icons in directory tree"
+  },
+  {
+   "box_2d": [
+    141,
+    158,
+    281,
+    434
+   ],
+   "what": "Folder and file icons in directory listing grid"
+  },
+  {
+   "box_2d": [
+    321,
+    161,
+    353,
+    297
+   ],
+   "what": "File browser navigation icons (up, back, home, refresh, go)"
+  },
+  {
+   "box_2d": [
+    504,
+    196,
+    567,
+    241
+   ],
+   "what": "Audio CD project icon containing tiny decorative 'SOUND' text"
+  },
+  {
+   "box_2d": [
+    504,
+    483,
+    567,
+    528
+   ],
+   "what": "Data CD project icon containing tiny decorative 'DATA' text"
+  },
+  {
+   "box_2d": [
+    504,
+    765,
+    569,
+    811
+   ],
+   "what": "DVD disc icon containing 'DVD' logo"
+  },
+  {
+   "box_2d": [
+    618,
+    196,
+    683,
+    243
+   ],
+   "what": "Copy CD overlapping discs icon"
+  },
+  {
+   "box_2d": [
+    619,
+    485,
+    682,
+    530
+   ],
+   "what": "Burn CD image blue gear icon"
+  },
+  {
+   "box_2d": [
+    407,
+    13,
+    667,
+    246
+   ],
+   "what": "Decorative 3D cube background watermark containing stylized 'K3B' text"
+  },
+  {
+   "box_2d": [
+    971,
+    675,
+    993,
+    691
+   ],
+   "what": "Folder icon next to Temp disk usage in status bar"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830202-95utAEF4MpfaFFIT3ZYD",
+  "usage": {
+   "prompt_tokens": 2995,
+   "completion_tokens": 2362,
+   "total_tokens": 5357,
+   "cost": 0.0222075,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0222075,
+    "upstream_inference_prompt_cost": 0.0044925,
+    "upstream_inference_completions_cost": 0.017715
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1791,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 21.5,
+  "input_size": [
+   960,
+   669
+  ]
+ }
+}

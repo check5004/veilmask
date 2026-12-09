@@ -1,0 +1,547 @@
+{
+ "screen_type": "cloud storage file manager (Nextcloud)",
+ "language": "en",
+ "summary_ja": "Wikimedia CHのNextcloudファイル一覧画面。組織名、サポート用メールアドレス、ユーザーの顔写真アイコン、内部フォルダ名、最終更新日時などが表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    9,
+    971,
+    41,
+    989
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "右上に表示されたユーザーの顔写真アイコン"
+  },
+  {
+   "box_2d": [
+    128,
+    369,
+    154,
+    476
+   ],
+   "text": "Wikimedia CH",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "ウェルカムメッセージ内の組織名"
+  },
+  {
+   "box_2d": [
+    170,
+    378,
+    186,
+    464
+   ],
+   "text": "support@wikimedia.ch",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "問い合わせ先のメールアドレス"
+  },
+  {
+   "box_2d": [
+    924,
+    25,
+    938,
+    111
+   ],
+   "text": "63,4 MB of 9,1 TB used",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "アカウントのストレージ使用量"
+  },
+  {
+   "box_2d": [
+    311,
+    213,
+    328,
+    357
+   ],
+   "text": "# Nextcloud ADMIN Help and How-To's",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "組織内のフォルダ名"
+  },
+  {
+   "box_2d": [
+    311,
+    930,
+    327,
+    978
+   ],
+   "text": "3 weeks ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    362,
+    213,
+    379,
+    329
+   ],
+   "text": "# Nextcloud Help and How-To's",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "組織内のフォルダ名"
+  },
+  {
+   "box_2d": [
+    363,
+    930,
+    379,
+    984
+   ],
+   "text": "4 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    413,
+    213,
+    429,
+    246
+   ],
+   "text": "#Public",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "組織内のフォルダ名"
+  },
+  {
+   "box_2d": [
+    414,
+    930,
+    429,
+    984
+   ],
+   "text": "5 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    464,
+    213,
+    479,
+    276
+   ],
+   "text": "Active Members",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "組織内のフォルダ名"
+  },
+  {
+   "box_2d": [
+    465,
+    930,
+    480,
+    984
+   ],
+   "text": "2 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    514,
+    213,
+    530,
+    260
+   ],
+   "text": "Documents",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "medium",
+   "note_ja": "フォルダ名"
+  },
+  {
+   "box_2d": [
+    515,
+    930,
+    531,
+    984
+   ],
+   "text": "8 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    565,
+    213,
+    582,
+    297
+   ],
+   "text": "Education Programme",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "プロジェクトに関するフォルダ名"
+  },
+  {
+   "box_2d": [
+    566,
+    930,
+    582,
+    984
+   ],
+   "text": "5 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    616,
+    213,
+    633,
+    286
+   ],
+   "text": "GLAM Programme",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "プロジェクトに関するフォルダ名"
+  },
+  {
+   "box_2d": [
+    617,
+    930,
+    633,
+    984
+   ],
+   "text": "5 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    667,
+    213,
+    684,
+    281
+   ],
+   "text": "Hackathons (beta)",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "プロジェクトに関するフォルダ名"
+  },
+  {
+   "box_2d": [
+    668,
+    930,
+    684,
+    984
+   ],
+   "text": "2 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    718,
+    213,
+    735,
+    300
+   ],
+   "text": "Innovation Programme",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "プロジェクトに関するフォルダ名"
+  },
+  {
+   "box_2d": [
+    719,
+    930,
+    735,
+    969
+   ],
+   "text": "yesterday",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新日"
+  },
+  {
+   "box_2d": [
+    769,
+    213,
+    784,
+    238
+   ],
+   "text": "Notes",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "medium",
+   "note_ja": "フォルダ名"
+  },
+  {
+   "box_2d": [
+    770,
+    930,
+    785,
+    984
+   ],
+   "text": "8 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    820,
+    213,
+    837,
+    459
+   ],
+   "text": "Nothing Really Secret Here BUT DO NOT OPEN THIS DIRECTORY :O",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ユーザーが作成した固有のフォルダ名"
+  },
+  {
+   "box_2d": [
+    821,
+    930,
+    835,
+    986
+   ],
+   "text": "a few second...",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "直近の更新時間"
+  },
+  {
+   "box_2d": [
+    871,
+    213,
+    886,
+    242
+   ],
+   "text": "Photos",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "medium",
+   "note_ja": "フォルダ名"
+  },
+  {
+   "box_2d": [
+    871,
+    930,
+    887,
+    984
+   ],
+   "text": "8 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    922,
+    213,
+    938,
+    254
+   ],
+   "text": "Templates",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "medium",
+   "note_ja": "フォルダ名"
+  },
+  {
+   "box_2d": [
+    923,
+    930,
+    938,
+    989
+   ],
+   "text": "10 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  },
+  {
+   "box_2d": [
+    973,
+    213,
+    989,
+    320
+   ],
+   "text": "Wikimedia CH group folder",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "組織名を含むグループフォルダ名"
+  },
+  {
+   "box_2d": [
+    973,
+    930,
+    989,
+    984
+   ],
+   "text": "8 months ago",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "フォルダの最終更新時期"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    10,
+    8,
+    39,
+    44
+   ],
+   "what": "top-left Wikimedia CH brand logo"
+  },
+  {
+   "box_2d": [
+    10,
+    56,
+    39,
+    385
+   ],
+   "what": "top navigation bar app icons"
+  },
+  {
+   "box_2d": [
+    128,
+    482,
+    155,
+    502
+   ],
+   "what": "cloud emoji next to welcome text"
+  },
+  {
+   "box_2d": [
+    10,
+    895,
+    39,
+    959
+   ],
+   "what": "top-right search, notification, and contacts icons"
+  },
+  {
+   "box_2d": [
+    57,
+    976,
+    80,
+    989
+   ],
+   "what": "grid view toggle icon"
+  },
+  {
+   "box_2d": [
+    306,
+    189,
+    330,
+    206
+   ],
+   "what": "blue group folder icon"
+  },
+  {
+   "box_2d": [
+    307,
+    829,
+    328,
+    863
+   ],
+   "what": "share and three-dot action icons"
+  },
+  {
+   "box_2d": [
+    104,
+    12,
+    122,
+    23
+   ],
+   "what": "sidebar folder icon"
+  },
+  {
+   "box_2d": [
+    168,
+    466,
+    187,
+    476
+   ],
+   "what": "envelope icon next to support email"
+  },
+  {
+   "box_2d": [
+    216,
+    195,
+    235,
+    349
+   ],
+   "what": "filter toolbar icons and labels (Type, Modified, People)"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830110-CHCMO5i3IrOvlrq2lew9",
+  "usage": {
+   "prompt_tokens": 3015,
+   "completion_tokens": 4669,
+   "total_tokens": 7684,
+   "cost": 0.03954,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03954,
+    "upstream_inference_prompt_cost": 0.0045225,
+    "upstream_inference_completions_cost": 0.0350175
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2149,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 29.4,
+  "input_size": [
+   960,
+   540
+  ]
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "screen_type": "terminal ssh-keygen output",
+ "language": "en",
+ "summary_ja": "SSH鍵生成コマンド(ssh-keygen)の実行結果を表示した端末画面です。ユーザー名、ホスト名、メールアドレス、秘密鍵・公開鍵のファイルパス、鍵のフィンガープリントおよびランダムアートが含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    2,
+    0,
+    26,
+    137
+   ],
+   "text": "gerrituser",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "端末プロンプトに表示されているユーザー名"
+  },
+  {
+   "box_2d": [
+    2,
+    150,
+    26,
+    246
+   ],
+   "text": "machine",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末プロンプトに表示されているホスト名"
+  },
+  {
+   "box_2d": [
+    2,
+    601,
+    26,
+    902
+   ],
+   "text": "gerrituser@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "SSH鍵のコメントに指定されたメールアドレス"
+  },
+  {
+   "box_2d": [
+    90,
+    506,
+    114,
+    888
+   ],
+   "text": "/home/gerrituser/.ssh/id_rsa",
+   "class": "infra",
+   "kind": "file_path",
+   "confidence": "high",
+   "note_ja": "ユーザー名を含む秘密鍵の保存先パス"
+  },
+  {
+   "box_2d": [
+    134,
+    260,
+    158,
+    547
+   ],
+   "text": "/home/gerrituser/.ssh",
+   "class": "infra",
+   "kind": "file_path",
+   "confidence": "high",
+   "note_ja": "ユーザー名を含むSSHディレクトリパス"
+  },
+  {
+   "box_2d": [
+    266,
+    519,
+    290,
+    902
+   ],
+   "text": "/home/gerrituser/.ssh/id_rsa",
+   "class": "infra",
+   "kind": "file_path",
+   "confidence": "high",
+   "note_ja": "ユーザー名を含む秘密鍵のファイルパス"
+  },
+  {
+   "box_2d": [
+    310,
+    465,
+    334,
+    902
+   ],
+   "text": "/home/gerrituser/.ssh/id_rsa.pub",
+   "class": "infra",
+   "kind": "file_path",
+   "confidence": "high",
+   "note_ja": "ユーザー名を含む公開鍵のファイルパス"
+  },
+  {
+   "box_2d": [
+    398,
+    0,
+    422,
+    684
+   ],
+   "text": "SHA256:VvZfmPQTlGr5t7lni34sWME4H/AqibTcEvlU0UHfan8",
+   "class": "secret",
+   "kind": "ssh_fingerprint",
+   "confidence": "high",
+   "note_ja": "SSH公開鍵のSHA256フィンガープリント"
+  },
+  {
+   "box_2d": [
+    398,
+    697,
+    422,
+    998
+   ],
+   "text": "gerrituser@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "鍵フィンガープリントに紐づくメールアドレス"
+  },
+  {
+   "box_2d": [
+    486,
+    0,
+    950,
+    260
+   ],
+   "text": "+---[RSA 3072]----+ |           .+o...| |           o .o..| |        . + = +o.| |       + + + X =.| |      o S . * O.o| |       * = . = +o| |        . . o o E| |           . ..=+| |            .oo++| +----[SHA256]-----+",
+   "class": "secret",
+   "kind": "ssh_fingerprint",
+   "confidence": "high",
+   "note_ja": "SSH鍵のランダムアート画像"
+  },
+  {
+   "box_2d": [
+    970,
+    0,
+    994,
+    137
+   ],
+   "text": "gerrituser",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "端末プロンプトに表示されているユーザー名"
+  },
+  {
+   "box_2d": [
+    970,
+    150,
+    994,
+    246
+   ],
+   "text": "machine",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末プロンプトに表示されているホスト名"
+  }
+ ],
+ "tricky_non_sensitive": [],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830282-yPOrAtFlA6thU6cmHHEw",
+  "usage": {
+   "prompt_tokens": 3001,
+   "completion_tokens": 6212,
+   "total_tokens": 9213,
+   "cost": 0.0510915,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0510915,
+    "upstream_inference_prompt_cost": 0.0045015,
+    "upstream_inference_completions_cost": 0.04659
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5173,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 34.6,
+  "input_size": [
+   1000,
+   881
+  ]
+ }
+}

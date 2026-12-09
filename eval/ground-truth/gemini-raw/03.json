@@ -1,0 +1,1484 @@
+{
+ "screen_type": "webmail client inbox and email viewer",
+ "language": "fr",
+ "summary_ja": "フランス語UIのウェブメール画面で、受信トレイのメール一覧（件名・送信者名・メールアドレス・日時）および選択中メールの本文・送信元情報が表示されている。一部にぼかし処理があるが、個人情報や組織名、メッセージ内容が読み取れるためマスク対象となる。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    96,
+    28,
+    179
+   ],
+   "text": "collectif@veloenille.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "low",
+   "note_ja": "アカウントのメールアドレス（ぼかしあり）"
+  },
+  {
+   "box_2d": [
+    53,
+    212,
+    65,
+    231
+   ],
+   "text": "1122",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "受信トレイの未読・総件数"
+  },
+  {
+   "box_2d": [
+    137,
+    219,
+    149,
+    231
+   ],
+   "text": "15",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "迷惑メールフォルダの件数"
+  },
+  {
+   "box_2d": [
+    41,
+    249,
+    53,
+    355
+   ],
+   "text": "Re: [FDV] Devis scène.",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "low",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    62,
+    249,
+    73,
+    344
+   ],
+   "text": "La Marseillaise - Abonnement",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "送信元の組織・メディア名"
+  },
+  {
+   "box_2d": [
+    62,
+    479,
+    73,
+    510
+   ],
+   "text": "Sam 07:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    84,
+    249,
+    96,
+    396
+   ],
+   "text": "Lisez l'édition du jour de La Marseillaise",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    104,
+    249,
+    115,
+    291
+   ],
+   "text": "lucas rolland",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "low",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    104,
+    479,
+    115,
+    510
+   ],
+   "text": "Sam 02:46",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    127,
+    249,
+    138,
+    393
+   ],
+   "text": "Re: [FDV] Animations externes fête du vélo",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    147,
+    249,
+    157,
+    323
+   ],
+   "text": "Rhedouls@laposte.net",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "low",
+   "note_ja": "送信者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    147,
+    479,
+    157,
+    510
+   ],
+   "text": "Ven 19:29",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    169,
+    249,
+    180,
+    315
+   ],
+   "text": "Affiches vélo école",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    189,
+    249,
+    200,
+    286
+   ],
+   "text": "Free Mobile",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "送信元の企業名"
+  },
+  {
+   "box_2d": [
+    189,
+    479,
+    200,
+    510
+   ],
+   "text": "Ven 19:12",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    211,
+    249,
+    222,
+    512
+   ],
+   "text": "Oh non... Votre forfait risque d'être compromis ! Veuillez confirmer vos coordo...",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    232,
+    249,
+    242,
+    294
+   ],
+   "text": "aapr-germain",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "low",
+   "note_ja": "送信者のユーザー名"
+  },
+  {
+   "box_2d": [
+    232,
+    479,
+    242,
+    510
+   ],
+   "text": "Ven 18:42",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    254,
+    249,
+    265,
+    511
+   ],
+   "text": "Re: MARSACTU : Une nouvelle enquête publique confronte la centrale bioma...",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    274,
+    249,
+    284,
+    295
+   ],
+   "text": "Cyril Pimentel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    274,
+    479,
+    284,
+    510
+   ],
+   "text": "Ven 18:39",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    296,
+    249,
+    307,
+    368
+   ],
+   "text": "[cnv-velo-ecole] Vidéo Vélo-école",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    316,
+    249,
+    327,
+    300
+   ],
+   "text": "ZeCom Diffusion",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "送信元の組織名"
+  },
+  {
+   "box_2d": [
+    316,
+    479,
+    327,
+    510
+   ],
+   "text": "Ven 18:11",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    339,
+    249,
+    350,
+    356
+   ],
+   "text": "Mai en pleine floraison culturelle.",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    359,
+    249,
+    370,
+    404
+   ],
+   "text": "Mairie des 4e & 5e arrondissements de Marseille",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "送信元の自治体・組織名"
+  },
+  {
+   "box_2d": [
+    359,
+    479,
+    370,
+    510
+   ],
+   "text": "Ven 17:53",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    381,
+    249,
+    392,
+    349
+   ],
+   "text": "Actu des 4e & 5e - 9 mai 2025",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    401,
+    249,
+    412,
+    295
+   ],
+   "text": "Cyril Pimentel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    401,
+    479,
+    412,
+    510
+   ],
+   "text": "Ven 17:29",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    424,
+    249,
+    435,
+    363
+   ],
+   "text": "Re: Architecture site Fête du vélo",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    444,
+    249,
+    455,
+    275
+   ],
+   "text": "Razman",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "low",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    444,
+    479,
+    455,
+    510
+   ],
+   "text": "Ven 17:20",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    466,
+    249,
+    477,
+    421
+   ],
+   "text": "Regroupez vos prêts en une seule mensualité réduite",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    486,
+    249,
+    497,
+    307
+   ],
+   "text": "Thomas Chaussade",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    486,
+    479,
+    497,
+    510
+   ],
+   "text": "Ven 16:35",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    508,
+    249,
+    519,
+    393
+   ],
+   "text": "Re: [FDV] Animations externes fête du vélo",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    528,
+    249,
+    539,
+    295
+   ],
+   "text": "Cyril Pimentel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    528,
+    479,
+    539,
+    510
+   ],
+   "text": "Ven 16:28",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    551,
+    249,
+    562,
+    393
+   ],
+   "text": "Re: [FDV] Animations externes fête du vélo",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    571,
+    249,
+    582,
+    404
+   ],
+   "text": "Mairie des 4e & 5e arrondissements de Marseille",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "送信元の自治体・組織名"
+  },
+  {
+   "box_2d": [
+    571,
+    479,
+    582,
+    510
+   ],
+   "text": "Ven 16:03",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    593,
+    257,
+    604,
+    435
+   ],
+   "text": "L'actualité du 4&5 jusqu'au vendredi 16 mai 2025",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    613,
+    249,
+    624,
+    273
+   ],
+   "text": "SYMPA",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "メーリングリスト送信元名"
+  },
+  {
+   "box_2d": [
+    613,
+    479,
+    624,
+    510
+   ],
+   "text": "Ven 16:05",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    636,
+    249,
+    647,
+    504
+   ],
+   "text": "Information - signoff liste newsletter de david-denis@hotmail.fr DENIS David",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "medium",
+   "note_ja": "件名内にメールアドレスと個人名が含まれる"
+  },
+  {
+   "box_2d": [
+    656,
+    249,
+    667,
+    307
+   ],
+   "text": "Thomas Chaussade",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    656,
+    479,
+    667,
+    510
+   ],
+   "text": "Ven 15:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    678,
+    249,
+    689,
+    326
+   ],
+   "text": "Re: [FDV] Devis scène.",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    698,
+    249,
+    709,
+    302
+   ],
+   "text": "Gauthier Hugues",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "low",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    698,
+    479,
+    709,
+    510
+   ],
+   "text": "Ven 15:22",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    720,
+    249,
+    731,
+    314
+   ],
+   "text": "Re: Don pièces vélo",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    740,
+    249,
+    751,
+    307
+   ],
+   "text": "Thomas Chaussade",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    740,
+    479,
+    751,
+    510
+   ],
+   "text": "Ven 13:21",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    762,
+    249,
+    773,
+    353
+   ],
+   "text": "Re: [Atelier Vélo] Efface liste",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    782,
+    249,
+    793,
+    297
+   ],
+   "text": "Bruno TERSEUR",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "low",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    782,
+    479,
+    793,
+    510
+   ],
+   "text": "Ven 12:38",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    805,
+    249,
+    816,
+    327
+   ],
+   "text": "Fwd: Ordre de virement",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    825,
+    249,
+    836,
+    304
+   ],
+   "text": "gustavo ballester",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "low",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    825,
+    479,
+    836,
+    510
+   ],
+   "text": "Ven 12:32",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    847,
+    249,
+    858,
+    338
+   ],
+   "text": "[Atelier Vélo] Efface liste",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    867,
+    249,
+    878,
+    376
+   ],
+   "text": "CAISSE FEDERALE DE CREDIT MUTUEL",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "送信元の金融機関名"
+  },
+  {
+   "box_2d": [
+    867,
+    479,
+    878,
+    510
+   ],
+   "text": "Ven 11:35",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    890,
+    249,
+    901,
+    310
+   ],
+   "text": "Ordre de virement",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    910,
+    249,
+    921,
+    320
+   ],
+   "text": "lupalmer@marseille.fr",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "low",
+   "note_ja": "送信者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    910,
+    479,
+    921,
+    510
+   ],
+   "text": "Ven 11:26",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "メールの受信日時"
+  },
+  {
+   "box_2d": [
+    932,
+    249,
+    943,
+    510
+   ],
+   "text": "F202500106 - * Fête européenne du vélo 2025 - AP : Informations sur votre d...",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "medium",
+   "note_ja": "管理番号または請求書番号を含むメール件名"
+  },
+  {
+   "box_2d": [
+    981,
+    175,
+    990,
+    190
+   ],
+   "text": "72%",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "メールボックスの使用率"
+  },
+  {
+   "box_2d": [
+    980,
+    395,
+    991,
+    412
+   ],
+   "text": "1225",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "メール総件数"
+  },
+  {
+   "box_2d": [
+    59,
+    535,
+    76,
+    700
+   ],
+   "text": "Mai en pleine floraison culturelle.",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "開封中メールの件名"
+  },
+  {
+   "box_2d": [
+    87,
+    583,
+    98,
+    639
+   ],
+   "text": "ZeCom Diffusion",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "開封中メールの送信元組織名"
+  },
+  {
+   "box_2d": [
+    87,
+    650,
+    98,
+    704
+   ],
+   "text": "2025-05-09 18:11",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "開封中メールの受信日時"
+  },
+  {
+   "box_2d": [
+    168,
+    678,
+    179,
+    718
+   ],
+   "text": "09/05/2025",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール本文内の日付"
+  },
+  {
+   "box_2d": [
+    402,
+    676,
+    415,
+    793
+   ],
+   "text": "Mai en pleine floraison culturelle.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    426,
+    676,
+    437,
+    962
+   ],
+   "text": "En mai, les Bouches-du-Rhône vibrent au rythme des mots, des sons et des images.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    440,
+    676,
+    451,
+    955
+   ],
+   "text": "Des quais d'Arles au Dôme de Marseille, en passant par la Citadelle et le cœur des",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    453,
+    676,
+    464,
+    962
+   ],
+   "text": "festivals, la culture s'épanouit comme les bougainvilliers de nos façades. ZeCom cultive",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト（組織名含む）"
+  },
+  {
+   "box_2d": [
+    467,
+    676,
+    478,
+    945
+   ],
+   "text": "cette effervescence avec ses supports print : dépôts ciblés, affichage urbain et",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    480,
+    676,
+    491,
+    959
+   ],
+   "text": "présentoirs sur-mesure. Théâtre, musique, dessin ou littérature — de Patrick Fiori à Oh",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    494,
+    676,
+    505,
+    957
+   ],
+   "text": "les beaux jours ! — nous faisons fleurir vos événements sur tout l'arc méditerranéen.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    566,
+    831,
+    577,
+    940
+   ],
+   "text": "Derniers Jours du Festival du",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    580,
+    831,
+    591,
+    955
+   ],
+   "text": "Dessin à Arles : Ne Manquez Pas",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    594,
+    831,
+    604,
+    948
+   ],
+   "text": "les Événements Incontournables",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    607,
+    831,
+    618,
+    892
+   ],
+   "text": "Jusqu'au 11 Mai",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    626,
+    831,
+    636,
+    962
+   ],
+   "text": "Le Festival du Dessin à Arles touche à sa",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    639,
+    831,
+    650,
+    945
+   ],
+   "text": "fin, avec des événements à ne pas",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    653,
+    831,
+    663,
+    942
+   ],
+   "text": "manquer jusqu'au 11 mai 2025. Ce",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    666,
+    831,
+    677,
+    961
+   ],
+   "text": "rendez-vous artistique incontournable se",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    680,
+    831,
+    690,
+    961
+   ],
+   "text": "déroule dans des lieux emblématiques de",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    693,
+    831,
+    704,
+    957
+   ],
+   "text": "la ville, alliant expositions et rencontres",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    707,
+    831,
+    718,
+    961
+   ],
+   "text": "autour du dessin contemporain. Le 7 mai,",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    721,
+    831,
+    731,
+    902
+   ],
+   "text": "plongez dans l'histoi...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    853,
+    676,
+    865,
+    799
+   ],
+   "text": "Dépôt de programme culturel à",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    867,
+    676,
+    878,
+    790
+   ],
+   "text": "Marseille : ZeCom soutient le",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    881,
+    676,
+    892,
+    788
+   ],
+   "text": "Festival National de Théâtre",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    895,
+    676,
+    905,
+    710
+   ],
+   "text": "Amateur",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出し"
+  },
+  {
+   "box_2d": [
+    913,
+    676,
+    924,
+    789
+   ],
+   "text": "Du 4 avril au 31 mai 2025, la scène",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    927,
+    676,
+    938,
+    801
+   ],
+   "text": "théâtrale marseillaise s'illumine avec la",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    940,
+    676,
+    951,
+    789
+   ],
+   "text": "26e édition du Festival National de",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    954,
+    676,
+    965,
+    805
+   ],
+   "text": "Théâtre Amateur. Porté par la FNCTA, ce",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    967,
+    676,
+    978,
+    806
+   ],
+   "text": "rendez-vous devenu incontournable rend",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    981,
+    676,
+    992,
+    804
+   ],
+   "text": "hommage à la créativité et à la passion",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "medium",
+   "note_ja": "メール本文テキスト"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    4,
+    4,
+    41,
+    29
+   ],
+   "what": "Orange webmail brand logo in top-left corner"
+  },
+  {
+   "box_2d": [
+    50,
+    9,
+    267,
+    31
+   ],
+   "what": "Left sidebar navigation icons and labels (Rédiger, Courriel, Contacts, Help, Paramètres)"
+  },
+  {
+   "box_2d": [
+    868,
+    3,
+    995,
+    37
+   ],
+   "what": "Bottom-left sidebar icons and labels (Mode sombre, À propos de, Déconnexion)"
+  },
+  {
+   "box_2d": [
+    6,
+    318,
+    38,
+    444
+   ],
+   "what": "Middle pane top toolbar icons (Sélectionner, Fils, Options, Actualiser)"
+  },
+  {
+   "box_2d": [
+    6,
+    676,
+    39,
+    963
+   ],
+   "what": "Right pane top email action toolbar icons (Répondre, Transférer, Supprimer, etc.)"
+  },
+  {
+   "box_2d": [
+    51,
+    52,
+    264,
+    64
+   ],
+   "what": "Generic folder icons in the left mailbox folder list"
+  },
+  {
+   "box_2d": [
+    84,
+    535,
+    121,
+    560
+   ],
+   "what": "Generic faceless person silhouette avatar icon"
+  },
+  {
+   "box_2d": [
+    107,
+    573,
+    118,
+    698
+   ],
+   "what": "Email view option buttons (Détails, En-têtes, Texte en clair)"
+  },
+  {
+   "box_2d": [
+    245,
+    767,
+    323,
+    868
+   ],
+   "what": "ZeCom promotional logo overlaid on city banner image"
+  },
+  {
+   "box_2d": [
+    602,
+    694,
+    789,
+    795
+   ],
+   "what": "Public event poster image (Festival du Dessin Arles) inside newsletter"
+  },
+  {
+   "box_2d": [
+    746,
+    831,
+    773,
+    890
+   ],
+   "what": "Generic newsletter call-to-action button (En savoir plus)"
+  },
+  {
+   "box_2d": [
+    979,
+    245,
+    993,
+    282
+   ],
+   "what": "Pagination left arrow icons"
+  },
+  {
+   "box_2d": [
+    979,
+    483,
+    993,
+    518
+   ],
+   "what": "Pagination right arrow icons"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829466-HDxNH8vjInrz8EIvpDt1",
+  "usage": {
+   "prompt_tokens": 2995,
+   "completion_tokens": 16467,
+   "total_tokens": 19462,
+   "cost": 0.127995,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.127995,
+    "upstream_inference_prompt_cost": 0.0044925,
+    "upstream_inference_completions_cost": 0.1235025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 10234,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 70.5,
+  "input_size": [
+   960,
+   642
+  ]
+ }
+}

@@ -1,0 +1,249 @@
+{
+ "screen_type": "Nextcloud personal info settings page",
+ "language": "en",
+ "summary_ja": "Nextcloudの個人情報設定画面で、ユーザーの氏名、メールアドレス、イニシャル入りアバター、所属グループ（admin）、使用ストレージ容量、および日時が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    959,
+    63,
+    981
+   ],
+   "text": "G",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ユーザー名の頭文字を示すアバターアイコン"
+  },
+  {
+   "box_2d": [
+    198,
+    265,
+    412,
+    360
+   ],
+   "text": "G",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ユーザー名の頭文字を示すプロフィールアバター"
+  },
+  {
+   "box_2d": [
+    204,
+    423,
+    229,
+    459
+   ],
+   "text": "Gaby M",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ユーザーのフルネーム"
+  },
+  {
+   "box_2d": [
+    204,
+    613,
+    229,
+    679
+   ],
+   "text": "test@company",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ユーザーのメールアドレス"
+  },
+  {
+   "box_2d": [
+    482,
+    817,
+    502,
+    914
+   ],
+   "text": "12/03/2019 5:12:58 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "ロケール設定に表示されている日時"
+  },
+  {
+   "box_2d": [
+    848,
+    249,
+    868,
+    277
+   ],
+   "text": "admin",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが所属するシステム上の権限グループ名"
+  },
+  {
+   "box_2d": [
+    897,
+    306,
+    916,
+    342
+   ],
+   "text": "14.1 MB",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーに紐づくストレージ使用量"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    16,
+    13,
+    58,
+    49
+   ],
+   "what": "Nextcloud brand logo in top navigation bar"
+  },
+  {
+   "box_2d": [
+    22,
+    74,
+    51,
+    346
+   ],
+   "what": "Top navigation bar app icons"
+  },
+  {
+   "box_2d": [
+    25,
+    895,
+    49,
+    943
+   ],
+   "what": "Notification bell and contacts icons in top right"
+  },
+  {
+   "box_2d": [
+    155,
+    8,
+    944,
+    21
+   ],
+   "what": "Left sidebar navigation menu icons"
+  },
+  {
+   "box_2d": [
+    141,
+    305,
+    165,
+    326
+   ],
+   "what": "Visibility scope dropdown icon next to Profile picture label"
+  },
+  {
+   "box_2d": [
+    437,
+    281,
+    502,
+    348
+   ],
+   "what": "Upload and file picker icon buttons under profile picture"
+  },
+  {
+   "box_2d": [
+    201,
+    578,
+    224,
+    590
+   ],
+   "what": "Input field icon inside Full name box"
+  },
+  {
+   "box_2d": [
+    201,
+    768,
+    224,
+    780
+   ],
+   "what": "Input field icon inside Email box"
+  },
+  {
+   "box_2d": [
+    414,
+    768,
+    439,
+    780
+   ],
+   "what": "Input field icon inside Address box"
+  },
+  {
+   "box_2d": [
+    631,
+    768,
+    655,
+    780
+   ],
+   "what": "Input field icon inside Twitter box"
+  },
+  {
+   "box_2d": [
+    480,
+    798,
+    507,
+    811
+   ],
+   "what": "Globe icon next to locale date and time"
+  },
+  {
+   "box_2d": [
+    778,
+    228,
+    804,
+    239
+   ],
+   "what": "Person icon next to group membership details"
+  },
+  {
+   "box_2d": [
+    892,
+    228,
+    919,
+    239
+   ],
+   "what": "Pie chart icon next to storage usage details"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830092-1D6PAjiY0zoEqqK840s5",
+  "usage": {
+   "prompt_tokens": 2993,
+   "completion_tokens": 2594,
+   "total_tokens": 5587,
+   "cost": 0.0239445,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0239445,
+    "upstream_inference_prompt_cost": 0.0044895,
+    "upstream_inference_completions_cost": 0.019455
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1557,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 17.2,
+  "input_size": [
+   960,
+   445
+  ]
+ }
+}

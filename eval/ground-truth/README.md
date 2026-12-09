@@ -1,0 +1,63 @@
+# 検出評価用の正解データ (ground truth)
+
+veilmask の検出精度を、開発者自身のスクリーンショットとは独立した画像で測るためのデータです。
+1 枚の画面に合わせて調整すると過学習になるため、種類の違う画面を集め、隠すべき箇所と種類を付けています。
+
+## 中身
+
+| パス | 内容 |
+|---|---|
+| `images/` | 画面のスクリーンショット（Wikimedia Commons の自由ライセンス画像）。出典・作者・ライセンスは [SOURCES.md](SOURCES.md) |
+| `annotations.json` | 正解データ本体。画像ごとの「隠すべき領域」と種類、誤検出しやすいアイコン類の位置 |
+| `gemini-raw/` | モデルが返した JSON そのまま（座標は Gemini 形式 `[ymin, xmin, ymax, xmax]`、0〜1000） |
+| `prompt.md` | モデルに渡した指示文（マスクの観点と種類の定義） |
+| `tools/annotate.py` | 画像を 1 枚ずつ OpenRouter の `google/gemini-4-hydrogen` に送って注釈を得るスクリプト |
+| `tools/build.py` | 注釈とレビュー結果をまとめて `annotations.json` と `SOURCES.md` を作るスクリプト |
+
+## 作り方
+
+1. Wikimedia Commons から、メール、チャット、CRM、パスワード管理、API キー設定、DB 管理、端末、日本語 UI などの画面と、アイコンが多く機密のない画面を選んだ。Commons は自由ライセンスのみを受け入れるため、全て出典表示つきで再配布できる。
+2. `google/gemini-4-hydrogen`（OpenRouter 経由、reasoning high、JSON スキーマ指定）に 1 枚ずつ読ませ、`prompt.md` の観点で隠すべき箇所と種類を出させた。
+3. 人のレビュー（レビュー用ページで、種類の修正・削除・見逃しの追加）を反映する。`review.status` が `todo` の画像は未レビューで、モデルの出力そのまま。
+
+モデルの出力は見逃しや誤りを含みうるので、`review.status` が `ok` か `fixed` の画像を正解として扱うのが安全です。
+
+## annotations.json の形
+
+```json
+{
+  "format": "veilmask-ground-truth/1",
+  "classes": ["secret", "personal", "system", "infra", "context"],
+  "images": [{
+    "id": "01", "file": "images/01.png", "width": 1216, "height": 758,
+    "source": {"title": "File:...", "url": "https://commons.wikimedia.org/...", "author": "...", "license": "..."},
+    "review": {"status": "todo | ok | fixed | hold", "note": ""},
+    "regions": [{
+      "id": "g3", "class": "personal", "kind": "email", "text": "bob@example.com",
+      "bbox": [x, y, width, height], "box_norm": [x0, y0, x1, y1],
+      "origin": "gemini | human", "human_edited": false, "confidence": "high"
+    }],
+    "removed_by_reviewer": [],
+    "non_sensitive": [{"bbox": [x, y, width, height], "what": "toolbar icons"}]
+  }]
+}
+```
+
+- `bbox` は画像ファイルのピクセル座標、`box_norm` は 0〜1000 に正規化した座標。
+- `class` は veilmask の `Class`（`crates/veilmask-core/src/class.rs`）と同じ 5 種類。`kind` は細目（`email`、`api_key`、`person_name` など、一覧は `prompt.md`）。
+- `non_sensitive` は「隠してはいけないのに OCR が文字と誤読しやすい」アイコンやロゴの位置。誤検出の評価に使う。
+- 同じ値が画面に複数回出る場合は、出現ごとに 1 領域。
+
+## 評価での使い方（目安）
+
+- 見逃し: 正解領域のうち、veilmask のマスクが面積の 50% 以上を覆っていないもの。`secret` と `personal` の見逃しは特に重い。
+- 誤検出: veilmask のマスクのうち、どの正解領域とも重ならないもの。`non_sensitive` に重なるものはアイコン誤読として別に数える。
+- プロファイルごとに対象の `class` を絞って比べる（例: ログ用プロファイルは `secret` のみ）。
+
+## 再生成
+
+```sh
+export OPENROUTER_API_KEY=...        # 課金されます（1 枚あたり約 $0.02〜0.05）
+python3 tools/annotate.py <作業ディレクトリ>          # final.tsv の画像を順に注釈
+python3 tools/build.py <作業ディレクトリ> . [reviews.json]
+```

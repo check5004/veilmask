@@ -1,0 +1,305 @@
+{
+ "screen_type": "phpMyAdmin database administration home screen",
+ "language": "ja",
+ "summary_ja": "phpMyAdminのトップ画面で、接続中のホスト名、データベース一覧、MySQLおよびWebサーバのバージョン情報や接続ユーザー名が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    26,
+    244,
+    48,
+    302
+   ],
+   "text": "localhost",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "接続先のホスト名が表示されている"
+  },
+  {
+   "box_2d": [
+    170,
+    28,
+    191,
+    75
+   ],
+   "text": "geeklog",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "サーバ上に存在するデータベース名で内部構成を示す"
+  },
+  {
+   "box_2d": [
+    311,
+    28,
+    329,
+    62
+   ],
+   "text": "sakila",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "サーバ上に存在するデータベース名で内部構成を示す"
+  },
+  {
+   "box_2d": [
+    347,
+    28,
+    364,
+    69
+   ],
+   "text": "sakila2",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "サーバ上に存在するデータベース名で内部構成を示す"
+  },
+  {
+   "box_2d": [
+    383,
+    28,
+    400,
+    50
+   ],
+   "text": "test",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "サーバ上に存在するデータベース名で内部構成を示す"
+  },
+  {
+   "box_2d": [
+    206,
+    782,
+    226,
+    942
+   ],
+   "text": "Localhost via UNIX socket",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "データベースサーバのホストおよび接続方式を示す"
+  },
+  {
+   "box_2d": [
+    232,
+    839,
+    251,
+    943
+   ],
+   "text": "5.1.54-1ubuntu4",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "MySQLサーバのバージョンおよびOSディストリビューション情報"
+  },
+  {
+   "box_2d": [
+    284,
+    779,
+    304,
+    867
+   ],
+   "text": "root@localhost",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "データベースへの接続ユーザー名とホスト名"
+  },
+  {
+   "box_2d": [
+    454,
+    735,
+    475,
+    883
+   ],
+   "text": "Apache/2.2.17 (Ubuntu)",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "Webサーバの種類・バージョン・OS情報"
+  },
+  {
+   "box_2d": [
+    481,
+    899,
+    498,
+    939
+   ],
+   "text": "5.1.54",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "MySQLクライアントのバージョン情報"
+  },
+  {
+   "box_2d": [
+    507,
+    800,
+    527,
+    839
+   ],
+   "text": "mysqli",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "low",
+   "note_ja": "使用中のPHP拡張モジュール情報"
+  },
+  {
+   "box_2d": [
+    661,
+    819,
+    678,
+    849
+   ],
+   "text": "3.4.2",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "稼働しているphpMyAdminのバージョン情報"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    28,
+    15,
+    70,
+    182
+   ],
+   "what": "phpMyAdmin brand logo"
+  },
+  {
+   "box_2d": [
+    118,
+    34,
+    143,
+    159
+   ],
+   "what": "sidebar navigation toolbar icons"
+  },
+  {
+   "box_2d": [
+    169,
+    4,
+    402,
+    20
+   ],
+   "what": "database list cylinder icons"
+  },
+  {
+   "box_2d": [
+    26,
+    222,
+    49,
+    240
+   ],
+   "what": "server monitor icon next to localhost"
+  },
+  {
+   "box_2d": [
+    79,
+    224,
+    105,
+    816
+   ],
+   "what": "navigation tab icons"
+  },
+  {
+   "box_2d": [
+    208,
+    228,
+    228,
+    243
+   ],
+   "what": "collation setting icon"
+  },
+  {
+   "box_2d": [
+    213,
+    396,
+    232,
+    410
+   ],
+   "what": "question mark help icon"
+  },
+  {
+   "box_2d": [
+    369,
+    226,
+    395,
+    245
+   ],
+   "what": "language speaking person icon"
+  },
+  {
+   "box_2d": [
+    417,
+    226,
+    444,
+    245
+   ],
+   "what": "theme color palette icon"
+  },
+  {
+   "box_2d": [
+    516,
+    227,
+    543,
+    245
+   ],
+   "what": "wrench settings icon"
+  },
+  {
+   "box_2d": [
+    510,
+    842,
+    529,
+    855
+   ],
+   "what": "question mark help icon next to PHP extension"
+  },
+  {
+   "box_2d": [
+    365,
+    579,
+    411,
+    597
+   ],
+   "what": "select dropdown arrow button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829803-GnZW3TO5Swc1IsJLOL3R",
+  "usage": {
+   "prompt_tokens": 2995,
+   "completion_tokens": 3449,
+   "total_tokens": 6444,
+   "cost": 0.03036,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03036,
+    "upstream_inference_prompt_cost": 0.0044925,
+    "upstream_inference_completions_cost": 0.0258675
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2123,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 25.8,
+  "input_size": [
+   960,
+   648
+  ]
+ }
+}

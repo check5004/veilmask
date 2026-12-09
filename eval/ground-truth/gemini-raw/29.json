@@ -1,0 +1,245 @@
+{
+ "screen_type": "web browser showing Wikipedia with workspace menu open",
+ "language": "ja",
+ "summary_ja": "FloorpブラウザでWikipediaを開いている画面。ワークスペース名、ブックマークバーの一部、開いている別タブのタイトルなど、ユーザーの作業環境や閲覧状況を示す情報が含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    131,
+    43,
+    152,
+    72
+   ],
+   "text": "work",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが作成したブラウザのワークスペース名であり、作業コンテキストを推測する手がかりになる。"
+  },
+  {
+   "box_2d": [
+    193,
+    43,
+    214,
+    79
+   ],
+   "text": "house",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが作成したブラウザのワークスペース名であり、利用環境を推測する手がかりになる。"
+  },
+  {
+   "box_2d": [
+    58,
+    182,
+    74,
+    217
+   ],
+   "text": "e Sup...",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーのブックマークバーに表示されている項目の一部。"
+  },
+  {
+   "box_2d": [
+    58,
+    240,
+    75,
+    303
+   ],
+   "text": "Floorp | ABlog",
+   "class": "context",
+   "kind": "other",
+   "confidence": "low",
+   "note_ja": "ユーザーのブックマークバーに登録されているサイト名。"
+  },
+  {
+   "box_2d": [
+    299,
+    23,
+    315,
+    67
+   ],
+   "text": "Wikipedia",
+   "class": "context",
+   "kind": "other",
+   "confidence": "low",
+   "note_ja": "ブラウザの左サイドバーに表示されている開いているタブのタイトル。"
+  },
+  {
+   "box_2d": [
+    347,
+    23,
+    363,
+    131
+   ],
+   "text": "Ablaze Floorp - Wikipedia",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "別のタブで閲覧しているページのタイトルであり、ユーザーの閲覧履歴・作業内容を示す。"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    340,
+    494,
+    540,
+    628
+   ],
+   "what": "Wikipedia puzzle globe logo containing stylized multilingual glyphs"
+  },
+  {
+   "box_2d": [
+    14,
+    10,
+    35,
+    25
+   ],
+   "what": "Workspace button icon in top-left corner"
+  },
+  {
+   "box_2d": [
+    130,
+    129,
+    154,
+    144
+   ],
+   "what": "Workspace color badge icon next to 'work'"
+  },
+  {
+   "box_2d": [
+    192,
+    129,
+    216,
+    144
+   ],
+   "what": "Workspace color badge icon next to 'house'"
+  },
+  {
+   "box_2d": [
+    14,
+    229,
+    34,
+    261
+   ],
+   "what": "Browser address bar shield and padlock security icons"
+  },
+  {
+   "box_2d": [
+    12,
+    617,
+    36,
+    734
+   ],
+   "what": "Address bar action icons (reader mode, translate, link, extensions, bookmark)"
+  },
+  {
+   "box_2d": [
+    14,
+    799,
+    35,
+    890
+   ],
+   "what": "Browser profile, extensions, overflow, and hamburger menu icons"
+  },
+  {
+   "box_2d": [
+    96,
+    976,
+    378,
+    993
+   ],
+   "what": "Right vertical sidebar tool icons"
+  },
+  {
+   "box_2d": [
+    824,
+    976,
+    941,
+    993
+   ],
+   "what": "Right vertical sidebar bottom icons (addons, keys, settings)"
+  },
+  {
+   "box_2d": [
+    771,
+    437,
+    795,
+    453
+   ],
+   "what": "Language selector glyph icon inside button"
+  },
+  {
+   "box_2d": [
+    915,
+    795,
+    961,
+    825
+   ],
+   "what": "Wiktionary tile logo with letter W"
+  },
+  {
+   "box_2d": [
+    915,
+    232,
+    961,
+    259
+   ],
+   "what": "Wikimedia Foundation monochrome logo"
+  },
+  {
+   "box_2d": [
+    917,
+    469,
+    961,
+    498
+   ],
+   "what": "Wikimedia Commons logo"
+  },
+  {
+   "box_2d": [
+    917,
+    636,
+    961,
+    667
+   ],
+   "what": "Wikivoyage compass logo"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830223-R2FrXMmPhoMxHvvctYYf",
+  "usage": {
+   "prompt_tokens": 2990,
+   "completion_tokens": 2860,
+   "total_tokens": 5850,
+   "cost": 0.025935,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.025935,
+    "upstream_inference_prompt_cost": 0.004485,
+    "upstream_inference_completions_cost": 0.02145
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1550,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 18.5,
+  "input_size": [
+   960,
+   565
+  ]
+ }
+}
