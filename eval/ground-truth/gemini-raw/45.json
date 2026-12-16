@@ -1,0 +1,1084 @@
+{
+ "screen_type": "spreadsheet application customer list",
+ "language": "ja",
+ "summary_ja": "顧客一覧のスプレッドシート画面で、顧客番号、会社名、担当者氏名、部署、電話番号、メールアドレス、郵便番号、住所、最終取引日などの個人情報・企業情報が一覧表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    9,
+    31,
+    26,
+    141
+   ],
+   "text": "顧客リスト 2026下期.xlsx",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ユーザーが作成したファイル名で業務内容を推測できるため"
+  },
+  {
+   "box_2d": [
+    9,
+    922,
+    41,
+    941
+   ],
+   "text": "野",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーの苗字のイニシャルを含むアバターのため"
+  },
+  {
+   "box_2d": [
+    89,
+    51,
+    105,
+    87
+   ],
+   "text": "野口 智也",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "数式バーに表示された個人名のため"
+  },
+  {
+   "box_2d": [
+    171,
+    31,
+    185,
+    70
+   ],
+   "text": "C-10021",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    171,
+    92,
+    185,
+    178
+   ],
+   "text": "有限会社みどり園芸",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    171,
+    226,
+    185,
+    263
+   ],
+   "text": "松井 和也",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    171,
+    302,
+    185,
+    331
+   ],
+   "text": "営業部",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "担当者個人に紐づく所属部署情報のため"
+  },
+  {
+   "box_2d": [
+    171,
+    383,
+    185,
+    449
+   ],
+   "text": "052-000-1187",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    171,
+    470,
+    188,
+    625
+   ],
+   "text": "matsui@midori-engei.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含むメールアドレスのため"
+  },
+  {
+   "box_2d": [
+    171,
+    667,
+    185,
+    714
+   ],
+   "text": "460-0008",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    171,
+    728,
+    186,
+    840
+   ],
+   "text": "愛知県名古屋市中区栄4-2-29",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    171,
+    930,
+    185,
+    986
+   ],
+   "text": "2026/11/28",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  },
+  {
+   "box_2d": [
+    198,
+    31,
+    211,
+    71
+   ],
+   "text": "C-10022",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    198,
+    92,
+    212,
+    169
+   ],
+   "text": "株式会社北斗精機",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    198,
+    226,
+    212,
+    263
+   ],
+   "text": "片山 恵美",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    198,
+    302,
+    212,
+    331
+   ],
+   "text": "購買課",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "担当者個人に紐づく所属部署情報のため"
+  },
+  {
+   "box_2d": [
+    198,
+    383,
+    211,
+    449
+   ],
+   "text": "011-000-3360",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    198,
+    470,
+    214,
+    646
+   ],
+   "text": "e.katayama@hokuto-seiki.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含むメールアドレスのため"
+  },
+  {
+   "box_2d": [
+    198,
+    667,
+    211,
+    714
+   ],
+   "text": "060-0807",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    198,
+    728,
+    212,
+    849
+   ],
+   "text": "北海道札幌市北区北7条西2-8-1",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    198,
+    930,
+    211,
+    986
+   ],
+   "text": "2026/11/30",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  },
+  {
+   "box_2d": [
+    224,
+    31,
+    238,
+    71
+   ],
+   "text": "C-10025",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    224,
+    92,
+    238,
+    176
+   ],
+   "text": "丸三フーズ株式会社",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    224,
+    226,
+    238,
+    263
+   ],
+   "text": "野口 智也",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    224,
+    302,
+    238,
+    349
+   ],
+   "text": "品質管理室",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "担当者個人に紐づく所属部署情報のため"
+  },
+  {
+   "box_2d": [
+    224,
+    383,
+    238,
+    449
+   ],
+   "text": "06-0000-7741",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    224,
+    470,
+    241,
+    648
+   ],
+   "text": "noguchi.t@marusan-foods.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含むメールアドレスのため"
+  },
+  {
+   "box_2d": [
+    224,
+    667,
+    238,
+    714
+   ],
+   "text": "541-0041",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    224,
+    728,
+    239,
+    846
+   ],
+   "text": "大阪府大阪市中央区北浜2-6-11",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    224,
+    930,
+    238,
+    986
+   ],
+   "text": "2026/12/01",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  },
+  {
+   "box_2d": [
+    251,
+    31,
+    264,
+    70
+   ],
+   "text": "C-10031",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    251,
+    92,
+    265,
+    158
+   ],
+   "text": "合同会社ソラノ",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    251,
+    226,
+    265,
+    255
+   ],
+   "text": "菅原 葵",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    251,
+    302,
+    265,
+    321
+   ],
+   "text": "代表",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "担当者個人に紐づく役職情報のため"
+  },
+  {
+   "box_2d": [
+    251,
+    383,
+    264,
+    449
+   ],
+   "text": "092-000-5524",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    251,
+    470,
+    268,
+    597
+   ],
+   "text": "aoi@sorano.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含むメールアドレスのため"
+  },
+  {
+   "box_2d": [
+    251,
+    667,
+    264,
+    714
+   ],
+   "text": "810-0001",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    251,
+    728,
+    265,
+    846
+   ],
+   "text": "福岡県福岡市中央区天神2-11-3",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    251,
+    930,
+    264,
+    986
+   ],
+   "text": "2026/12/02",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  },
+  {
+   "box_2d": [
+    277,
+    31,
+    291,
+    71
+   ],
+   "text": "C-10033",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    277,
+    92,
+    291,
+    177
+   ],
+   "text": "株式会社いろは出版",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    277,
+    226,
+    291,
+    263
+   ],
+   "text": "堀 健一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    277,
+    302,
+    291,
+    331
+   ],
+   "text": "編集部",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "担当者個人に紐づく所属部署情報のため"
+  },
+  {
+   "box_2d": [
+    277,
+    383,
+    291,
+    449
+   ],
+   "text": "03-0000-6219",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    277,
+    470,
+    294,
+    608
+   ],
+   "text": "hori@iroha-pub.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含むメールアドレスのため"
+  },
+  {
+   "box_2d": [
+    277,
+    667,
+    291,
+    714
+   ],
+   "text": "101-0051",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    277,
+    728,
+    292,
+    847
+   ],
+   "text": "東京都千代田区神田神保町1-32",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    277,
+    930,
+    291,
+    986
+   ],
+   "text": "2026/12/03",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  },
+  {
+   "box_2d": [
+    304,
+    31,
+    318,
+    71
+   ],
+   "text": "C-10040",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    304,
+    92,
+    318,
+    169
+   ],
+   "text": "東和建設株式会社",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    304,
+    226,
+    318,
+    263
+   ],
+   "text": "村田 早紀",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    304,
+    302,
+    318,
+    331
+   ],
+   "text": "総務部",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "担当者個人に紐づく所属部署情報のため"
+  },
+  {
+   "box_2d": [
+    304,
+    383,
+    318,
+    449
+   ],
+   "text": "022-000-8452",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    304,
+    470,
+    321,
+    644
+   ],
+   "text": "s.murata@towa-kensetsu.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含むメールアドレスのため"
+  },
+  {
+   "box_2d": [
+    304,
+    667,
+    318,
+    714
+   ],
+   "text": "980-0811",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    304,
+    728,
+    318,
+    845
+   ],
+   "text": "宮城県仙台市青葉区一番町3-1-1",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    304,
+    930,
+    318,
+    986
+   ],
+   "text": "2026/12/04",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  },
+  {
+   "box_2d": [
+    331,
+    31,
+    344,
+    70
+   ],
+   "text": "C-10041",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    331,
+    92,
+    345,
+    178
+   ],
+   "text": "株式会社ハルカ医療",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    331,
+    226,
+    345,
+    263
+   ],
+   "text": "酒井 隼人",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    331,
+    302,
+    345,
+    359
+   ],
+   "text": "情報システム課",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "担当者個人に紐づく所属部署情報のため"
+  },
+  {
+   "box_2d": [
+    331,
+    383,
+    344,
+    449
+   ],
+   "text": "045-000-2908",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    331,
+    470,
+    347,
+    624
+   ],
+   "text": "h.sakai@haruka-med.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含むメールアドレスのため"
+  },
+  {
+   "box_2d": [
+    331,
+    667,
+    344,
+    714
+   ],
+   "text": "220-0012",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    331,
+    728,
+    345,
+    875
+   ],
+   "text": "神奈川県横浜市西区みなとみらい2-3-5",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    331,
+    930,
+    344,
+    986
+   ],
+   "text": "2026/12/05",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  },
+  {
+   "box_2d": [
+    357,
+    31,
+    371,
+    71
+   ],
+   "text": "C-10047",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客識別番号のため"
+  },
+  {
+   "box_2d": [
+    357,
+    92,
+    371,
+    159
+   ],
+   "text": "信州りんご農園",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名のため"
+  },
+  {
+   "box_2d": [
+    357,
+    226,
+    371,
+    263
+   ],
+   "text": "宮崎 文子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名のため"
+  },
+  {
+   "box_2d": [
+    357,
+    383,
+    371,
+    449
+   ],
+   "text": "026-000-7713",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号のため"
+  },
+  {
+   "box_2d": [
+    357,
+    470,
+    374,
+    619
+   ],
+   "text": "info@shinshu-ringo.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客企業の連絡先メールアドレスのため"
+  },
+  {
+   "box_2d": [
+    357,
+    667,
+    371,
+    714
+   ],
+   "text": "380-0836",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号のため"
+  },
+  {
+   "box_2d": [
+    357,
+    728,
+    372,
+    832
+   ],
+   "text": "長野県長野市南県町1082",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "所在地住所のため"
+  },
+  {
+   "box_2d": [
+    357,
+    930,
+    371,
+    986
+   ],
+   "text": "2026/12/06",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "顧客ごとの最終取引日を示す日付のため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    9,
+    6,
+    40,
+    22
+   ],
+   "what": "green spreadsheet document logo icon"
+  },
+  {
+   "box_2d": [
+    26,
+    30,
+    41,
+    193
+   ],
+   "what": "application menu bar text items"
+  },
+  {
+   "box_2d": [
+    56,
+    8,
+    79,
+    141
+   ],
+   "what": "spreadsheet toolbar action icons"
+  },
+  {
+   "box_2d": [
+    56,
+    149,
+    77,
+    277
+   ],
+   "what": "zoom level and font setting labels"
+  },
+  {
+   "box_2d": [
+    9,
+    948,
+    41,
+    995
+   ],
+   "what": "share button with padlock icon"
+  },
+  {
+   "box_2d": [
+    89,
+    8,
+    105,
+    22
+   ],
+   "what": "active cell reference C4"
+  },
+  {
+   "box_2d": [
+    112,
+    27,
+    137,
+    1000
+   ],
+   "what": "spreadsheet column letters A through I"
+  },
+  {
+   "box_2d": [
+    137,
+    27,
+    163,
+    1000
+   ],
+   "what": "table column header labels"
+  },
+  {
+   "box_2d": [
+    962,
+    8,
+    993,
+    33
+   ],
+   "what": "add new sheet plus icon button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442327-xN3o9rwKSGvvdxVKA6NI",
+  "usage": {
+   "prompt_tokens": 3043,
+   "completion_tokens": 10434,
+   "total_tokens": 13477,
+   "cost": 0.0828195,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0828195,
+    "upstream_inference_prompt_cost": 0.0045645,
+    "upstream_inference_completions_cost": 0.078255
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3448,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 48.7,
+  "input_size": [
+   1600,
+   900
+  ]
+ }
+}

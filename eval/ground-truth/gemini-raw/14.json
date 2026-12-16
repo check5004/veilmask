@@ -1,0 +1,540 @@
+{
+ "screen_type": "phpMyAdmin database administration dashboard",
+ "language": "en",
+ "summary_ja": "phpMyAdminの管理画面。ローカルホスト上の多数のデータベース名、データベースユーザー名（root@localhost）、およびサーバー・PHP・MySQLのバージョン情報が確認できる。",
+ "regions": [
+  {
+   "box_2d": [
+    16,
+    264,
+    38,
+    319
+   ],
+   "text": "localhost",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "接続先のサーバーホスト名"
+  },
+  {
+   "box_2d": [
+    143,
+    20,
+    166,
+    61
+   ],
+   "text": "calnord",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部プロジェクトや用途を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    173,
+    20,
+    196,
+    88
+   ],
+   "text": "dedi_admins",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    203,
+    20,
+    226,
+    54
+   ],
+   "text": "dp7db",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    233,
+    20,
+    256,
+    54
+   ],
+   "text": "drupal",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "使用CMSを示すデータベース名"
+  },
+  {
+   "box_2d": [
+    263,
+    20,
+    286,
+    52
+   ],
+   "text": "forum",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    292,
+    20,
+    315,
+    77
+   ],
+   "text": "fundanemt",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部プロジェクトを示すデータベース名"
+  },
+  {
+   "box_2d": [
+    321,
+    20,
+    344,
+    50
+   ],
+   "text": "geshi",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    379,
+    20,
+    402,
+    38
+   ],
+   "text": "mw",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    437,
+    20,
+    460,
+    34
+   ],
+   "text": "oe",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    466,
+    20,
+    489,
+    66
+   ],
+   "text": "olympus",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部プロジェクトを示すデータベース名"
+  },
+  {
+   "box_2d": [
+    495,
+    20,
+    518,
+    79
+   ],
+   "text": "openbravo",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "使用システムを示すデータベース名"
+  },
+  {
+   "box_2d": [
+    524,
+    20,
+    547,
+    61
+   ],
+   "text": "opit_d2",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部プロジェクトを示すデータベース名"
+  },
+  {
+   "box_2d": [
+    553,
+    20,
+    576,
+    40
+   ],
+   "text": "osc",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    582,
+    20,
+    605,
+    61
+   ],
+   "text": "oscfree",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    611,
+    20,
+    634,
+    70
+   ],
+   "text": "phpbbcal",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    669,
+    20,
+    692,
+    54
+   ],
+   "text": "shake",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    698,
+    20,
+    721,
+    68
+   ],
+   "text": "ultrastats",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    727,
+    20,
+    750,
+    57
+   ],
+   "text": "unique",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    756,
+    20,
+    779,
+    55
+   ],
+   "text": "vanilla",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    785,
+    20,
+    808,
+    52
+   ],
+   "text": "webid",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    814,
+    20,
+    837,
+    69
+   ],
+   "text": "webshop",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成を示すデータベース名"
+  },
+  {
+   "box_2d": [
+    293,
+    255,
+    318,
+    324
+   ],
+   "text": "localhost",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "接続先のサーバーホスト名"
+  },
+  {
+   "box_2d": [
+    195,
+    768,
+    220,
+    878
+   ],
+   "text": "localhost via TCP/IP",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "サーバーホスト名と接続方式"
+  },
+  {
+   "box_2d": [
+    236,
+    809,
+    260,
+    921
+   ],
+   "text": "5.0.41-community-nt",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "OSやエディションを含むMySQLサーバーの詳細バージョン"
+  },
+  {
+   "box_2d": [
+    308,
+    759,
+    332,
+    841
+   ],
+   "text": "root@localhost",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "データベースのユーザー名およびホスト名"
+  },
+  {
+   "box_2d": [
+    466,
+    725,
+    491,
+    910
+   ],
+   "text": "Apache/2.0.59 (Win32) PHP/5.2.3",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "Webサーバー・OS・PHPの詳細構成情報"
+  },
+  {
+   "box_2d": [
+    503,
+    845,
+    526,
+    883
+   ],
+   "text": "5.0.37",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "MySQLクライアントのバージョン情報"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    10,
+    29,
+    55,
+    155
+   ],
+   "what": "phpMyAdmin logo in the top-left sidebar"
+  },
+  {
+   "box_2d": [
+    75,
+    31,
+    120,
+    155
+   ],
+   "what": "navigation toolbar icon buttons (Home, Exit, SQL, Help, Query window)"
+  },
+  {
+   "box_2d": [
+    14,
+    198,
+    41,
+    215
+   ],
+   "what": "server icon next to Server label"
+  },
+  {
+   "box_2d": [
+    60,
+    200,
+    99,
+    976
+   ],
+   "what": "tab bar icons for Databases, SQL, Status, Variables, Charsets, Engines, Privileges, Processes, Export, Import"
+  },
+  {
+   "box_2d": [
+    190,
+    212,
+    220,
+    230
+   ],
+   "what": "key icon next to Change password"
+  },
+  {
+   "box_2d": [
+    228,
+    212,
+    258,
+    230
+   ],
+   "what": "exit door icon next to Log out"
+  },
+  {
+   "box_2d": [
+    350,
+    212,
+    381,
+    230
+   ],
+   "what": "create database icon"
+  },
+  {
+   "box_2d": [
+    360,
+    366,
+    386,
+    380
+   ],
+   "what": "question mark help icon"
+  },
+  {
+   "box_2d": [
+    433,
+    212,
+    463,
+    230
+   ],
+   "what": "collation charset icon"
+  },
+  {
+   "box_2d": [
+    566,
+    212,
+    597,
+    230
+   ],
+   "what": "language person icon"
+  },
+  {
+   "box_2d": [
+    623,
+    212,
+    653,
+    230
+   ],
+   "what": "color palette icon for Theme / Style"
+  },
+  {
+   "box_2d": [
+    670,
+    313,
+    703,
+    333
+   ],
+   "what": "rainbow icon for Custom color"
+  },
+  {
+   "box_2d": [
+    187,
+    703,
+    257,
+    721
+   ],
+   "what": "server icons in MySQL info panel"
+  },
+  {
+   "box_2d": [
+    685,
+    703,
+    798,
+    721
+   ],
+   "what": "documentation, wiki, and homepage icons"
+  },
+  {
+   "box_2d": [
+    755,
+    833,
+    916,
+    995
+   ],
+   "what": "phpMyAdmin sailboat watermark logo in bottom-right corner"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829766-j2aJvwhOWawAsa6zqveQ",
+  "usage": {
+   "prompt_tokens": 3019,
+   "completion_tokens": 6801,
+   "total_tokens": 9820,
+   "cost": 0.055536,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.055536,
+    "upstream_inference_prompt_cost": 0.0045285,
+    "upstream_inference_completions_cost": 0.0510075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4322,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 36.9,
+  "input_size": [
+   960,
+   497
+  ]
+ }
+}

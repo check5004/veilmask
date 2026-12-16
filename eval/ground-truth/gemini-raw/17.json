@@ -1,0 +1,954 @@
+{
+ "screen_type": "Matrix/Element desktop chat client",
+ "language": "en",
+ "summary_ja": "Matrixクライアント（Element）のチャット画面。複数のユーザー名、人名、アバターのイニシャル、メッセージ本文、参加中のルーム名やDM相手が表示されており、これらがマスク対象となる。",
+ "regions": [
+  {
+   "box_2d": [
+    214,
+    50,
+    250,
+    70
+   ],
+   "text": "1",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "DM相手のユーザー名に紐づくアバターのイニシャル"
+  },
+  {
+   "box_2d": [
+    224,
+    76,
+    241,
+    101
+   ],
+   "text": "1658",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "DM相手のユーザー名"
+  },
+  {
+   "box_2d": [
+    271,
+    76,
+    289,
+    114
+   ],
+   "text": "Riot-bot",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "medium",
+   "note_ja": "DM欄に表示されている連絡先・ボット名"
+  },
+  {
+   "box_2d": [
+    362,
+    76,
+    380,
+    121
+   ],
+   "text": "Arch Linux",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    410,
+    76,
+    428,
+    101
+   ],
+   "text": "Cinny",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    457,
+    76,
+    475,
+    110
+   ],
+   "text": "Discord",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    505,
+    76,
+    524,
+    170
+   ],
+   "text": "Element Web/Desktop",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    552,
+    76,
+    571,
+    188
+   ],
+   "text": "GamingOnLinux - Off topic",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    600,
+    76,
+    617,
+    128
+   ],
+   "text": "Haiku - Main",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    647,
+    76,
+    666,
+    141
+   ],
+   "text": "Matrix Bridging",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    695,
+    76,
+    713,
+    122
+   ],
+   "text": "Matrix HQ",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    743,
+    76,
+    761,
+    138
+   ],
+   "text": "Pepper&Carrot",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    790,
+    76,
+    807,
+    107
+   ],
+   "text": "Plasma",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    837,
+    76,
+    855,
+    114
+   ],
+   "text": "Riot-bot",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    956,
+    76,
+    975,
+    134
+   ],
+   "text": "System Alerts",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    19,
+    300,
+    41,
+    368
+   ],
+   "text": "Matrix HQ",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "現在開いているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    63,
+    311,
+    79,
+    369
+   ],
+   "text": "deactivetad",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    92,
+    311,
+    111,
+    869
+   ],
+   "text": "I assume my account might be deactivated because I tried to bruteforce the password. I know thats rude but it is my account not anybody",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文（アカウント状況に関する記述を含む）"
+  },
+  {
+   "box_2d": [
+    117,
+    311,
+    134,
+    385
+   ],
+   "text": "others account",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    162,
+    311,
+    181,
+    355
+   ],
+   "text": "morguldir",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "投稿者のユーザー名"
+  },
+  {
+   "box_2d": [
+    189,
+    311,
+    209,
+    588
+   ],
+   "text": "it will say it's deactivated no matter what you put as the password",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    186,
+    966,
+    206,
+    978
+   ],
+   "text": "W",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    230,
+    276,
+    265,
+    297
+   ],
+   "text": "M",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "投稿者maxicosyのアバターイニシャル"
+  },
+  {
+   "box_2d": [
+    235,
+    311,
+    255,
+    355
+   ],
+   "text": "maxicosy",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "投稿者のユーザー名"
+  },
+  {
+   "box_2d": [
+    263,
+    319,
+    281,
+    362
+   ],
+   "text": "morguldir",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "返信先として引用されたユーザー名"
+  },
+  {
+   "box_2d": [
+    286,
+    319,
+    304,
+    594
+   ],
+   "text": "it will say it's deactivated no matter what you put as the password",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "引用されたメッセージ本文"
+  },
+  {
+   "box_2d": [
+    320,
+    311,
+    339,
+    549
+   ],
+   "text": "ah ok then teh accoutn is not deactiveted. thank you",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    317,
+    948,
+    337,
+    959
+   ],
+   "text": "M",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    317,
+    966,
+    337,
+    978
+   ],
+   "text": "R",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    375,
+    311,
+    392,
+    322
+   ],
+   "text": "kz",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    375,
+    420,
+    394,
+    483
+   ],
+   "text": "Violet Figueroa",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "イベントログに表示された個人名"
+  },
+  {
+   "box_2d": [
+    375,
+    709,
+    392,
+    735
+   ],
+   "text": "neerc",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    371,
+    845,
+    394,
+    916
+   ],
+   "text": "LUNAR ဋ္ဌြို်န့်",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    434,
+    311,
+    452,
+    339
+   ],
+   "text": "Violet",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "投稿者のユーザー名"
+  },
+  {
+   "box_2d": [
+    461,
+    311,
+    482,
+    796
+   ],
+   "text": "Hiya! anyone know how to set certain servers on matrix so that they don't give notifications when messages arrive?;",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    492,
+    311,
+    513,
+    396
+   ],
+   "text": "i'm using nheko atm;",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    519,
+    311,
+    538,
+    323
+   ],
+   "text": "W",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "参加ユーザーwesternbrahminのアバターイニシャル"
+  },
+  {
+   "box_2d": [
+    520,
+    328,
+    537,
+    404
+   ],
+   "text": "westernbrahmin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    517,
+    940,
+    538,
+    952
+   ],
+   "text": "W",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    517,
+    958,
+    538,
+    970
+   ],
+   "text": "M",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    563,
+    311,
+    581,
+    339
+   ],
+   "text": "Violet",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "投稿者のユーザー名"
+  },
+  {
+   "box_2d": [
+    592,
+    311,
+    612,
+    631
+   ],
+   "text": "nm talked to some friends and worked out how to set room specific settings;",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    649,
+    311,
+    667,
+    386
+   ],
+   "text": "westernbrahmin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    649,
+    463,
+    668,
+    524
+   ],
+   "text": "hopenursery",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    649,
+    647,
+    667,
+    686
+   ],
+   "text": "unixfruit",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    649,
+    822,
+    667,
+    840
+   ],
+   "text": "aha",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    672,
+    311,
+    690,
+    396
+   ],
+   "text": "christopherhaueter",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    672,
+    480,
+    689,
+    558
+   ],
+   "text": "diamondburned",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    700,
+    276,
+    735,
+    297
+   ],
+   "text": "C",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "投稿者chen liのアバターイニシャル"
+  },
+  {
+   "box_2d": [
+    706,
+    311,
+    724,
+    344
+   ],
+   "text": "chen li",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の表示名・人名"
+  },
+  {
+   "box_2d": [
+    736,
+    311,
+    753,
+    322
+   ],
+   "text": "hi",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    731,
+    956,
+    752,
+    968
+   ],
+   "text": "C",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    764,
+    328,
+    783,
+    424
+   ],
+   "text": "Jigme Datse (they/them)",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "イベントログに表示された個人名・表示名"
+  },
+  {
+   "box_2d": [
+    793,
+    311,
+    813,
+    323
+   ],
+   "text": "L",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "参加ユーザーlabradorのアバターイニシャル"
+  },
+  {
+   "box_2d": [
+    793,
+    328,
+    811,
+    369
+   ],
+   "text": "labrador",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    791,
+    966,
+    811,
+    978
+   ],
+   "text": "Y",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    833,
+    276,
+    868,
+    297
+   ],
+   "text": "L",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "投稿者labradorのアバターイニシャル"
+  },
+  {
+   "box_2d": [
+    839,
+    311,
+    858,
+    352
+   ],
+   "text": "labrador",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "投稿者のユーザー名"
+  },
+  {
+   "box_2d": [
+    869,
+    311,
+    886,
+    322
+   ],
+   "text": "hi",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿メッセージ本文"
+  },
+  {
+   "box_2d": [
+    865,
+    948,
+    885,
+    959
+   ],
+   "text": "L",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "既読ユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    899,
+    318,
+    918,
+    329
+   ],
+   "text": "F",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザーのアバターイニシャル"
+  },
+  {
+   "box_2d": [
+    899,
+    331,
+    919,
+    365
+   ],
+   "text": "swodig",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    899,
+    474,
+    918,
+    510
+   ],
+   "text": "fleetcat",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  },
+  {
+   "box_2d": [
+    899,
+    535,
+    918,
+    594
+   ],
+   "text": "wadika4477",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "イベントログに表示されたユーザー名"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    11,
+    11,
+    52,
+    34
+   ],
+   "what": "Illustrated anime user/space avatar (not a real face photo) in top-left rail"
+  },
+  {
+   "box_2d": [
+    64,
+    11,
+    109,
+    35
+   ],
+   "what": "Home navigation icon in left rail"
+  },
+  {
+   "box_2d": [
+    119,
+    13,
+    158,
+    33
+   ],
+   "what": "Penguin illustration space icon in left rail"
+  },
+  {
+   "box_2d": [
+    170,
+    13,
+    210,
+    33
+   ],
+   "what": "Cartoon illustration space icon in left rail"
+  },
+  {
+   "box_2d": [
+    222,
+    11,
+    263,
+    36
+   ],
+   "what": "Space icon with notification count badge 3"
+  },
+  {
+   "box_2d": [
+    277,
+    13,
+    314,
+    33
+   ],
+   "what": "Generic space icon with letter D"
+  },
+  {
+   "box_2d": [
+    11,
+    47,
+    50,
+    232
+   ],
+   "what": "Search bar with placeholder text Filter and shortcut badge Ctrl K"
+  },
+  {
+   "box_2d": [
+    14,
+    273,
+    47,
+    294
+   ],
+   "what": "Matrix HQ room logo icon"
+  },
+  {
+   "box_2d": [
+    18,
+    886,
+    47,
+    985
+   ],
+   "what": "Top-right toolbar icons (call, video, search, notifications, room info)"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829867-2H2PR8IcB2VBYQEs3gpt",
+  "usage": {
+   "prompt_tokens": 2990,
+   "completion_tokens": 12437,
+   "total_tokens": 15427,
+   "cost": 0.0977625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0977625,
+    "upstream_inference_prompt_cost": 0.004485,
+    "upstream_inference_completions_cost": 0.0932775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7708,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 113.4,
+  "input_size": [
+   960,
+   557
+  ]
+ }
+}

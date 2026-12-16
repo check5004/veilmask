@@ -1,0 +1,166 @@
+{
+ "screen_type": "email client welcome and folder view",
+ "language": "en",
+ "summary_ja": "Mozilla Thunderbirdのアカウント設定・初期画面と左側のフォルダ一覧が表示されているが、アカウントのメールアドレス部分は空白になっており、画面上にマスクが必要な個人情報や機密情報は見当たらない。",
+ "regions": [],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    38,
+    12,
+    195,
+    34
+   ],
+   "what": "left vertical spaces toolbar icons (Mail, Address Book, Calendar, Tasks, Chat)"
+  },
+  {
+   "box_2d": [
+    925,
+    12,
+    982,
+    34
+   ],
+   "what": "bottom-left settings gear and collapse sidebar icons"
+  },
+  {
+   "box_2d": [
+    42,
+    41,
+    61,
+    57
+   ],
+   "what": "mail account icon in tab bar"
+  },
+  {
+   "box_2d": [
+    115,
+    185,
+    136,
+    202
+   ],
+   "what": "blue mail account icon in main header"
+  },
+  {
+   "box_2d": [
+    130,
+    49,
+    148,
+    63
+   ],
+   "what": "first blue mail account icon in folder tree"
+  },
+  {
+   "box_2d": [
+    364,
+    49,
+    382,
+    63
+   ],
+   "what": "second blue mail account icon in folder tree"
+  },
+  {
+   "box_2d": [
+    150,
+    58,
+    358,
+    86
+   ],
+   "what": "folder icons in first account tree"
+  },
+  {
+   "box_2d": [
+    384,
+    58,
+    574,
+    86
+   ],
+   "what": "folder icons in second account tree"
+  },
+  {
+   "box_2d": [
+    576,
+    49,
+    638,
+    75
+   ],
+   "what": "Local Folders icons in folder tree"
+  },
+  {
+   "box_2d": [
+    72,
+    40,
+    91,
+    56
+   ],
+   "what": "Get Messages toolbar icon"
+  },
+  {
+   "box_2d": [
+    72,
+    968,
+    91,
+    982
+   ],
+   "what": "hamburger menu icon on top right toolbar"
+  },
+  {
+   "box_2d": [
+    12,
+    935,
+    32,
+    985
+   ],
+   "what": "window control icons (minimize, maximize, close)"
+  },
+  {
+   "box_2d": [
+    680,
+    725,
+    975,
+    982
+   ],
+   "what": "Thunderbird bird watermark logo in bottom right"
+  },
+  {
+   "box_2d": [
+    966,
+    40,
+    984,
+    56
+   ],
+   "what": "bottom-left connection status icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829430-T1mFdCX5KhvGr9d3BSyp",
+  "usage": {
+   "prompt_tokens": 2995,
+   "completion_tokens": 3212,
+   "total_tokens": 6207,
+   "cost": 0.0285825,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0285825,
+    "upstream_inference_prompt_cost": 0.0044925,
+    "upstream_inference_completions_cost": 0.02409
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2456,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 25.3,
+  "input_size": [
+   960,
+   645
+  ]
+ }
+}
