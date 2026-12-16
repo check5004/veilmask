@@ -1,0 +1,351 @@
+{
+ "screen_type": "call center CRM customer detail screen",
+ "language": "ja",
+ "summary_ja": "コールセンターのCRM画面であり、通話中の顧客の電話番号、氏名、生年月日、住所、メールアドレス、クレジットカード末尾番号、対応履歴、請求額や家族の電話番号を含むメモなどの個人情報が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    20,
+    62,
+    34,
+    86
+   ],
+   "text": "03:42",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "通話時間であり対応状況の特定につながるコンテキスト情報"
+  },
+  {
+   "box_2d": [
+    20,
+    134,
+    34,
+    191
+   ],
+   "text": "090-0000-3371",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の着信電話番号"
+  },
+  {
+   "box_2d": [
+    19,
+    882,
+    35,
+    932
+   ],
+   "text": "小池 まどか",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "対応オペレーターの氏名"
+  },
+  {
+   "box_2d": [
+    20,
+    957,
+    34,
+    977
+   ],
+   "text": "2214",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "オペレーターに割り当てられた内線番号"
+  },
+  {
+   "box_2d": [
+    137,
+    121,
+    152,
+    163
+   ],
+   "text": "K-0091822",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "システム上の顧客番号"
+  },
+  {
+   "box_2d": [
+    178,
+    121,
+    195,
+    215
+   ],
+   "text": "田中 美香（タナカ ミカ）",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名およびフリガナ"
+  },
+  {
+   "box_2d": [
+    220,
+    122,
+    235,
+    166
+   ],
+   "text": "1984/02/14",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "顧客の生年月日"
+  },
+  {
+   "box_2d": [
+    261,
+    121,
+    278,
+    293
+   ],
+   "text": "〒214-0014 神奈川県川崎市多摩区登戸2763",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の郵便番号および住所"
+  },
+  {
+   "box_2d": [
+    303,
+    121,
+    319,
+    243
+   ],
+   "text": "mika.tanaka84@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    343,
+    121,
+    360,
+    232
+   ],
+   "text": "定期便コース A（毎月 15 日）",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客の契約プランおよび配送サイクル情報"
+  },
+  {
+   "box_2d": [
+    385,
+    196,
+    398,
+    269
+   ],
+   "text": "****-****-****-3021",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "マスクされたクレジットカード番号（末尾4桁）"
+  },
+  {
+   "box_2d": [
+    424,
+    121,
+    441,
+    243
+   ],
+   "text": "生年月日と郵便番号で確認済み",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "本人確認の実施状況に関する情報"
+  },
+  {
+   "box_2d": [
+    175,
+    522,
+    191,
+    567
+   ],
+   "text": "12/16 10:12",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "対応履歴の日時"
+  },
+  {
+   "box_2d": [
+    174,
+    669,
+    191,
+    853
+   ],
+   "text": "配送日の変更依頼。12/18→12/20 に変更済み。",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客からの依頼内容および対応メモ"
+  },
+  {
+   "box_2d": [
+    216,
+    522,
+    232,
+    567
+   ],
+   "text": "12/02 15:40",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "対応履歴の日時"
+  },
+  {
+   "box_2d": [
+    215,
+    669,
+    232,
+    858
+   ],
+   "text": "定期便の解約引き止め。継続で合意（担当 小池）。",
+   "class": "personal",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "対応メモおよび担当者名「小池」が含まれている"
+  },
+  {
+   "box_2d": [
+    257,
+    522,
+    273,
+    567
+   ],
+   "text": "11/20 11:05",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "対応履歴の日時"
+  },
+  {
+   "box_2d": [
+    256,
+    669,
+    273,
+    790
+   ],
+   "text": "クレジットカード期限切れの案内",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客への案内内容を示す対応メモ"
+  },
+  {
+   "box_2d": [
+    354,
+    522,
+    371,
+    907
+   ],
+   "text": "12/20 着に変更。次回請求額 ¥4,980。お客様より「夜は 080-0000-5532（ご主人）へ」とのこと。",
+   "class": "personal",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "家族の電話番号、請求額、配送日を含むフリーテキストメモ"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    17,
+    13,
+    36,
+    25
+   ],
+   "what": "green phone handset icon in top status bar"
+  },
+  {
+   "box_2d": [
+    10,
+    709,
+    43,
+    739
+   ],
+   "what": "red end-call action button"
+  },
+  {
+   "box_2d": [
+    10,
+    749,
+    43,
+    780
+   ],
+   "what": "gray hold-call action button"
+  },
+  {
+   "box_2d": [
+    10,
+    790,
+    43,
+    821
+   ],
+   "what": "gray transfer-call action button"
+  },
+  {
+   "box_2d": [
+    20,
+    34,
+    34,
+    60
+   ],
+   "what": "fixed UI status label indicating active call"
+  },
+  {
+   "box_2d": [
+    20,
+    96,
+    34,
+    131
+   ],
+   "what": "fixed UI field label for caller ID"
+  },
+  {
+   "box_2d": [
+    19,
+    833,
+    35,
+    879
+   ],
+   "what": "fixed UI label for operator"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442989-RNr0ndHXLPBsFKP446Td",
+  "usage": {
+   "prompt_tokens": 3043,
+   "completion_tokens": 5552,
+   "total_tokens": 8595,
+   "cost": 0.0462045,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0462045,
+    "upstream_inference_prompt_cost": 0.0045645,
+    "upstream_inference_completions_cost": 0.04164
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4124,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 33.8,
+  "input_size": [
+   1600,
+   900
+  ]
+ }
+}

@@ -1,4 +1,4 @@
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=BIZ+UDPGothic:wght@400;700&family=M+PLUS+1+Code:wght@400;600&family=Noto+Serif+JP:wght@400;700&display=block" rel="stylesheet">'
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=BIZ+UDPGothic:wght@400;700&family=M+PLUS+1+Code:wght@400;600&family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=block" rel="stylesheet">'
 P = {
  'home':'M3 11l9-8 9 8v10h-6v-6H9v6H3z','cart':'M3 4h3l2 11h11l2-8H7M9 20a1.5 1.5 0 1 0 0 .1M18 20a1.5 1.5 0 1 0 0 .1',
  'users':'M9 11a4 4 0 1 0 0-.1M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-.1M18 15c3 0 5 2 5 5',

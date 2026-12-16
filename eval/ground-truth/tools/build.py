@@ -14,6 +14,9 @@ def flat(im):
 G, OUT = sys.argv[1], sys.argv[2]
 REV = json.load(open(sys.argv[3], encoding='utf-8')) if len(sys.argv) > 3 else {}
 meta = json.load(open(os.path.join(G, 'meta.json'), encoding='utf-8'))
+# 2026-12-16: the reviewer skimmed the set and accepted the model output as ground truth.
+# Images without an individual review are therefore 'accepted' rather than 'todo'.
+DEFAULT_STATUS = os.environ.get('VM_DEFAULT_STATUS', 'accepted')
 CLASSES = ['secret', 'personal', 'system', 'infra', 'context']
 
 def clean(s):
@@ -103,13 +106,13 @@ for cid, name, path, _tag in rows:
                          'confidence': 'high', 'human_edited': True, 'note_ja': ''})
     images.append({'id': iid, 'synthetic': name.startswith('synthetic:'), 'file': 'images/%s.%s' % (iid, ext), 'width': w, 'height': h, 'source': src_info,
                    'screen_type': r.get('screen_type', ''), 'language': r.get('language', ''), 'summary_ja': r.get('summary_ja', ''),
-                   'review': {'status': rv.get('status', 'todo'), 'note': rv.get('note', ''), 'updated_at': rv.get('updatedAt')},
+                   'review': {'status': rv.get('status') or DEFAULT_STATUS, 'note': rv.get('note', ''), 'updated_at': rv.get('updatedAt')},
                    'regions': out_regs, 'removed_by_reviewer': removed,
                    'non_sensitive': [{'bbox': px(x['box'], w, h), 'what': x['what']} for x in tricky]})
     sources.append((iid, src_info))
 json.dump(site, open(os.path.join(site_dir, 'gemini.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 gt = {'format': 'veilmask-ground-truth/1', 'generated': datetime.date.today().isoformat(),
-      'annotator': {'model': 'google/gemini-4-hydrogen (OpenRouter)', 'prompt': 'prompt.md', 'human_review': 'see review.status per image'},
+      'annotator': {'model': 'google/gemini-4-hydrogen (OpenRouter)', 'prompt': 'prompt.md', 'human_review': 'accepted: model output accepted by the reviewer after a skim (2026-12-16); ok/fixed: reviewed one by one in the review page'},
       'bbox': '[x, y, width, height] in pixels of the image file; box_norm is [x0, y0, x1, y1] on a 0-1000 scale',
       'classes': CLASSES, 'images': images}
 json.dump(gt, open(os.path.join(OUT, 'annotations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

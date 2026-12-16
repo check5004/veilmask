@@ -1,0 +1,309 @@
+{
+ "screen_type": "API client request and response view",
+ "language": "ja",
+ "summary_ja": "APIクライアントの画面で、リクエストURL内の注文ID、AuthorizationヘッダーのBearerトークン、APIキー、テナントID、およびレスポンスJSON内の顧客の氏名・メールアドレス・電話番号・住所・カード下4桁などが表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    24,
+    237,
+    39,
+    571
+   ],
+   "text": "https://api.shop.example.com/v2/orders/ORD-20261209-000142?include=member",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "注文IDおよびAPIホスト名を含むリクエストURL"
+  },
+  {
+   "box_2d": [
+    156,
+    469,
+    171,
+    648
+   ],
+   "text": "Bearer 5c2e8a1f9b7d3e6a0c4f8b2d7e1a9c3f",
+   "class": "secret",
+   "kind": "access_token",
+   "confidence": "high",
+   "note_ja": "Authorizationヘッダーに含まれるBearerアクセストークン"
+  },
+  {
+   "box_2d": [
+    197,
+    469,
+    212,
+    616
+   ],
+   "text": "ak_live_7Hq2Lr9Vx4Tz1Nm6Pb3Kd8Wf",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "X-Api-Keyヘッダーに設定された本番用APIキー"
+  },
+  {
+   "box_2d": [
+    279,
+    469,
+    294,
+    543
+   ],
+   "text": "tenant-aoba-0042",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "組織やテナントを識別するテナントID"
+  },
+  {
+   "box_2d": [
+    391,
+    266,
+    405,
+    356
+   ],
+   "text": "ORD-20261209-000142",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "注文を一意に識別する注文ID"
+  },
+  {
+   "box_2d": [
+    427,
+    248,
+    440,
+    281
+   ],
+   "text": "100261",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "会員を識別する会員ID"
+  },
+  {
+   "box_2d": [
+    444,
+    261,
+    459,
+    311
+   ],
+   "text": "岡田 誠一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会員の氏名"
+  },
+  {
+   "box_2d": [
+    462,
+    266,
+    476,
+    344
+   ],
+   "text": "okada.s@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "会員のメールアドレス"
+  },
+  {
+   "box_2d": [
+    480,
+    256,
+    494,
+    317
+   ],
+   "text": "075-000-1180",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "会員の電話番号"
+  },
+  {
+   "box_2d": [
+    515,
+    306,
+    530,
+    469
+   ],
+   "text": "京都府京都市上京区烏丸通下立売上る",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "配送先の住所"
+  },
+  {
+   "box_2d": [
+    534,
+    276,
+    547,
+    300
+   ],
+   "text": "1881",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード番号の下4桁"
+  },
+  {
+   "box_2d": [
+    551,
+    247,
+    565,
+    276
+   ],
+   "text": "24800",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく注文合計金額"
+  },
+  {
+   "box_2d": [
+    569,
+    276,
+    583,
+    392
+   ],
+   "text": "2026-12-09T10:21:09+09:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文の作成日時"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    44,
+    9,
+    57,
+    20
+   ],
+   "what": "folder icon in sidebar"
+  },
+  {
+   "box_2d": [
+    78,
+    9,
+    91,
+    20
+   ],
+   "what": "folder icon in sidebar"
+  },
+  {
+   "box_2d": [
+    113,
+    9,
+    126,
+    20
+   ],
+   "what": "folder icon in sidebar"
+  },
+  {
+   "box_2d": [
+    147,
+    9,
+    160,
+    20
+   ],
+   "what": "folder icon in sidebar"
+  },
+  {
+   "box_2d": [
+    156,
+    198,
+    171,
+    207
+   ],
+   "what": "checked checkbox icon in headers table"
+  },
+  {
+   "box_2d": [
+    197,
+    198,
+    212,
+    207
+   ],
+   "what": "checked checkbox icon in headers table"
+  },
+  {
+   "box_2d": [
+    238,
+    198,
+    253,
+    207
+   ],
+   "what": "checked checkbox icon in headers table"
+  },
+  {
+   "box_2d": [
+    279,
+    198,
+    294,
+    207
+   ],
+   "what": "checked checkbox icon in headers table"
+  },
+  {
+   "box_2d": [
+    14,
+    189,
+    49,
+    224
+   ],
+   "what": "HTTP method GET selector badge"
+  },
+  {
+   "box_2d": [
+    14,
+    955,
+    49,
+    992
+   ],
+   "what": "Send button"
+  },
+  {
+   "box_2d": [
+    333,
+    245,
+    348,
+    276
+   ],
+   "what": "HTTP 200 OK status text"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442583-2Ztrk558ORJPYicA98Rk",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 5645,
+   "total_tokens": 8680,
+   "cost": 0.04689,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04689,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.0423375
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3784,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 33.5,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

@@ -1,0 +1,626 @@
+{
+ "screen_type": "video conference screen share of member edit page",
+ "language": "ja",
+ "summary_ja": "Web会議で顧客情報の編集画面を共有している様子。会議のパスコードやID、顧客の氏名・連絡先・住所・生年月日・免許証番号の一部、参加者の氏名、チャット内のテスト用パスワードや社内WikiのURLなどが映っている。",
+ "regions": [
+  {
+   "box_2d": [
+    11,
+    21,
+    24,
+    110
+   ],
+   "text": "週次定例：会員管理の改修",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "社内会議のタイトルで業務内容が推測できるため"
+  },
+  {
+   "box_2d": [
+    12,
+    161,
+    24,
+    213
+   ],
+   "text": "834 0000 2291",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "Web会議のミーティングIDであるため"
+  },
+  {
+   "box_2d": [
+    12,
+    260,
+    24,
+    287
+   ],
+   "text": "552019",
+   "class": "secret",
+   "kind": "password",
+   "confidence": "high",
+   "note_ja": "会議参加用のパスコードであるため"
+  },
+  {
+   "box_2d": [
+    51,
+    10,
+    64,
+    53
+   ],
+   "text": "宮本 さくら",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "画面共有者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    99,
+    34,
+    113,
+    209
+   ],
+   "text": "https://admin.shop.example.com/members/100285/edit",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "管理画面ドメインおよび会員IDを含むURLであるため"
+  },
+  {
+   "box_2d": [
+    175,
+    104,
+    188,
+    129
+   ],
+   "text": "100285",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "顧客を識別する会員IDであるため"
+  },
+  {
+   "box_2d": [
+    209,
+    104,
+    222,
+    136
+   ],
+   "text": "近藤 悠斗",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名であるため"
+  },
+  {
+   "box_2d": [
+    244,
+    104,
+    256,
+    157
+   ],
+   "text": "コンドウ ユウト",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    278,
+    104,
+    291,
+    193
+   ],
+   "text": "yuto.kondo@example.net",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    312,
+    104,
+    325,
+    155
+   ],
+   "text": "080-0000-2715",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    347,
+    104,
+    360,
+    299
+   ],
+   "text": "〒530-0001 大阪府大阪市北区梅田1-3-1 大阪駅前第1ビル7F",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の郵便番号と住所であるため"
+  },
+  {
+   "box_2d": [
+    381,
+    104,
+    393,
+    154
+   ],
+   "text": "1993年12月1日",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "顧客の生年月日であるため"
+  },
+  {
+   "box_2d": [
+    415,
+    104,
+    428,
+    139
+   ],
+   "text": "12,480 pt",
+   "class": "context",
+   "kind": "money",
+   "confidence": "medium",
+   "note_ja": "個人に紐づく保有ポイント数であるため"
+  },
+  {
+   "box_2d": [
+    449,
+    104,
+    463,
+    345
+   ],
+   "text": "12/3 電話にて住所変更の依頼あり。本人確認済み（免許証番号末尾 4471）",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "対応履歴および運転免許証番号の末尾が含まれるため"
+  },
+  {
+   "box_2d": [
+    87,
+    899,
+    114,
+    915
+   ],
+   "text": "高",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "参加者の姓の頭文字アイコンであるため"
+  },
+  {
+   "box_2d": [
+    139,
+    826,
+    150,
+    856
+   ],
+   "text": "高田 雅人",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会議参加者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    205,
+    899,
+    233,
+    915
+   ],
+   "text": "宮",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "参加者の姓の頭文字アイコンであるため"
+  },
+  {
+   "box_2d": [
+    256,
+    826,
+    268,
+    862
+   ],
+   "text": "宮本 さくら",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会議参加者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    299,
+    899,
+    327,
+    915
+   ],
+   "text": "西",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "参加者の姓の頭文字アイコンであるため"
+  },
+  {
+   "box_2d": [
+    374,
+    826,
+    386,
+    856
+   ],
+   "text": "西川 陽介",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会議参加者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    442,
+    899,
+    470,
+    915
+   ],
+   "text": "藤",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "参加者の姓の頭文字アイコンであるため"
+  },
+  {
+   "box_2d": [
+    493,
+    826,
+    505,
+    876
+   ],
+   "text": "藤井 理沙 (外部)",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会議参加者の氏名および外部属性であるため"
+  },
+  {
+   "box_2d": [
+    560,
+    899,
+    588,
+    915
+   ],
+   "text": "小",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "参加者の姓の頭文字アイコンであるため"
+  },
+  {
+   "box_2d": [
+    611,
+    826,
+    623,
+    856
+   ],
+   "text": "小野 拓真",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会議参加者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    674,
+    827,
+    686,
+    863
+   ],
+   "text": "宮本 さくら",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "チャット送信者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    675,
+    866,
+    685,
+    882
+   ],
+   "text": "10:02",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チャット送信時刻であるため"
+  },
+  {
+   "box_2d": [
+    692,
+    827,
+    704,
+    955
+   ],
+   "text": "この会員さんの住所、旧住所のままでした",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客状況に言及するチャット本文であるため"
+  },
+  {
+   "box_2d": [
+    720,
+    827,
+    732,
+    857
+   ],
+   "text": "高田 雅人",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "チャット送信者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    722,
+    860,
+    731,
+    876
+   ],
+   "text": "10:03",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チャット送信時刻であるため"
+  },
+  {
+   "box_2d": [
+    738,
+    827,
+    750,
+    964
+   ],
+   "text": "修正お願いします。テスト用アカウントは test-",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "ログイン用のユーザー名の一部を含むため"
+  },
+  {
+   "box_2d": [
+    756,
+    827,
+    767,
+    922
+   ],
+   "text": "admin / Admin#2026 で入れます",
+   "class": "secret",
+   "kind": "password",
+   "confidence": "high",
+   "note_ja": "アカウントのパスワードが記載されているため"
+  },
+  {
+   "box_2d": [
+    784,
+    827,
+    796,
+    857
+   ],
+   "text": "西川 陽介",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "チャット送信者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    785,
+    860,
+    795,
+    876
+   ],
+   "text": "10:05",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チャット送信時刻であるため"
+  },
+  {
+   "box_2d": [
+    802,
+    827,
+    813,
+    875
+   ],
+   "text": "議事録はこちら",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "medium",
+   "note_ja": "社内のやり取りを示すチャット本文であるため"
+  },
+  {
+   "box_2d": [
+    819,
+    827,
+    831,
+    987
+   ],
+   "text": "https://wiki.corp.example/pages/viewpage.action?",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "社内Wikiの内部URLであるため"
+  },
+  {
+   "box_2d": [
+    836,
+    827,
+    848,
+    871
+   ],
+   "text": "pageId=88213",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "社内WikiのページIDを含むため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    9,
+    6,
+    25,
+    16
+   ],
+   "what": "green security shield icon in top bar"
+  },
+  {
+   "box_2d": [
+    7,
+    929,
+    27,
+    967
+   ],
+   "what": "recording indicator badge"
+  },
+  {
+   "box_2d": [
+    9,
+    973,
+    25,
+    991
+   ],
+   "what": "participant icon and generic count"
+  },
+  {
+   "box_2d": [
+    99,
+    21,
+    112,
+    27
+   ],
+   "what": "browser padlock icon"
+  },
+  {
+   "box_2d": [
+    364,
+    904,
+    373,
+    910
+   ],
+   "what": "small mute cross icon under avatar"
+  },
+  {
+   "box_2d": [
+    953,
+    372,
+    988,
+    394
+   ],
+   "what": "mute toolbar button icon and label"
+  },
+  {
+   "box_2d": [
+    955,
+    408,
+    988,
+    424
+   ],
+   "what": "video toolbar button icon and label"
+  },
+  {
+   "box_2d": [
+    954,
+    439,
+    988,
+    458
+   ],
+   "what": "participants toolbar button icon and label"
+  },
+  {
+   "box_2d": [
+    954,
+    471,
+    988,
+    491
+   ],
+   "what": "chat toolbar button icon and label"
+  },
+  {
+   "box_2d": [
+    955,
+    507,
+    988,
+    520
+   ],
+   "what": "share screen toolbar button icon and label"
+  },
+  {
+   "box_2d": [
+    954,
+    532,
+    988,
+    561
+   ],
+   "what": "reactions toolbar button icon and label"
+  },
+  {
+   "box_2d": [
+    959,
+    575,
+    988,
+    588
+   ],
+   "what": "more options toolbar button icon and label"
+  },
+  {
+   "box_2d": [
+    952,
+    602,
+    991,
+    631
+   ],
+   "what": "leave meeting red button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442376-9t7jZwDxOIk2VbDWKh3J",
+  "usage": {
+   "prompt_tokens": 3044,
+   "completion_tokens": 9230,
+   "total_tokens": 12274,
+   "cost": 0.073791,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.073791,
+    "upstream_inference_prompt_cost": 0.004566,
+    "upstream_inference_completions_cost": 0.069225
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5297,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 47.7,
+  "input_size": [
+   1920,
+   1080
+  ]
+ }
+}

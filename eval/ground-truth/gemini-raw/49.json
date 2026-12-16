@@ -1,0 +1,529 @@
+{
+ "screen_type": "cloud console EC2 instances list and details",
+ "language": "ja",
+ "summary_ja": "クラウドコンソールのインスタンス一覧と詳細画面であり、アカウントIDやユーザー名、インスタンスID、ホスト名、プライベート/パブリックIPアドレス、セキュリティグループID、VPC ID、IAMロールARNなどのインフラ・システム識別情報が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    17,
+    850,
+    35,
+    922
+   ],
+   "text": "aoba-prod-admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "ログイン中の管理者ユーザー名・ロール名であり組織名も含むため"
+  },
+  {
+   "box_2d": [
+    17,
+    933,
+    35,
+    990
+   ],
+   "text": "1234-5678-9012",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "クラウドアカウントIDであるため"
+  },
+  {
+   "box_2d": [
+    160,
+    34,
+    178,
+    80
+   ],
+   "text": "web-prd-01",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部のインスタンス名・ホスト名であるため"
+  },
+  {
+   "box_2d": [
+    160,
+    154,
+    178,
+    235
+   ],
+   "text": "i-0a1b2c3d4e5f60718",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "特定のインスタンスを識別するIDであるため"
+  },
+  {
+   "box_2d": [
+    160,
+    613,
+    178,
+    657
+   ],
+   "text": "10.20.1.11",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "プライベートIPアドレスであり内部ネットワーク構成が判明するため"
+  },
+  {
+   "box_2d": [
+    160,
+    725,
+    178,
+    772
+   ],
+   "text": "54.250.0.31",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "パブリックIPアドレスであるため"
+  },
+  {
+   "box_2d": [
+    160,
+    822,
+    178,
+    909
+   ],
+   "text": "sg-0f12ab34cd56ef789",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "セキュリティグループIDであるため"
+  },
+  {
+   "box_2d": [
+    201,
+    34,
+    219,
+    80
+   ],
+   "text": "web-prd-02",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部のインスタンス名・ホスト名であるため"
+  },
+  {
+   "box_2d": [
+    201,
+    154,
+    219,
+    235
+   ],
+   "text": "i-0b2c3d4e5f6071829",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "特定のインスタンスを識別するIDであるため"
+  },
+  {
+   "box_2d": [
+    201,
+    613,
+    219,
+    657
+   ],
+   "text": "10.20.2.12",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "プライベートIPアドレスであり内部ネットワーク構成が判明するため"
+  },
+  {
+   "box_2d": [
+    201,
+    725,
+    219,
+    772
+   ],
+   "text": "54.250.0.32",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "パブリックIPアドレスであるため"
+  },
+  {
+   "box_2d": [
+    201,
+    822,
+    219,
+    909
+   ],
+   "text": "sg-0f12ab34cd56ef789",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "セキュリティグループIDであるため"
+  },
+  {
+   "box_2d": [
+    242,
+    34,
+    260,
+    86
+   ],
+   "text": "batch-prd-01",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部のインスタンス名・ホスト名であるため"
+  },
+  {
+   "box_2d": [
+    242,
+    154,
+    260,
+    235
+   ],
+   "text": "i-0c3d4e5f607182930",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "特定のインスタンスを識別するIDであるため"
+  },
+  {
+   "box_2d": [
+    242,
+    613,
+    260,
+    657
+   ],
+   "text": "10.20.1.40",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "プライベートIPアドレスであり内部ネットワーク構成が判明するため"
+  },
+  {
+   "box_2d": [
+    242,
+    822,
+    260,
+    909
+   ],
+   "text": "sg-0a98bc76de54fa321",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "セキュリティグループIDであるため"
+  },
+  {
+   "box_2d": [
+    283,
+    34,
+    301,
+    64
+   ],
+   "text": "bastion",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "踏み台サーバーのインスタンス名・役割を示すホスト名であるため"
+  },
+  {
+   "box_2d": [
+    283,
+    154,
+    301,
+    235
+   ],
+   "text": "i-0d4e5f60718293041",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "特定のインスタンスを識別するIDであるため"
+  },
+  {
+   "box_2d": [
+    283,
+    613,
+    301,
+    652
+   ],
+   "text": "10.20.0.5",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "プライベートIPアドレスであり内部ネットワーク構成が判明するため"
+  },
+  {
+   "box_2d": [
+    283,
+    725,
+    301,
+    772
+   ],
+   "text": "13.112.0.77",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "パブリックIPアドレスであるため"
+  },
+  {
+   "box_2d": [
+    283,
+    822,
+    301,
+    909
+   ],
+   "text": "sg-0c11dd22ee33ff445",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "セキュリティグループIDであるため"
+  },
+  {
+   "box_2d": [
+    324,
+    34,
+    342,
+    90
+   ],
+   "text": "stg-db-tunnel",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部のインスタンス名・ホスト名であるため"
+  },
+  {
+   "box_2d": [
+    324,
+    154,
+    342,
+    235
+   ],
+   "text": "i-0e5f6071829304152",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "特定のインスタンスを識別するIDであるため"
+  },
+  {
+   "box_2d": [
+    324,
+    613,
+    342,
+    652
+   ],
+   "text": "10.30.2.8",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "プライベートIPアドレスであり内部ネットワーク構成が判明するため"
+  },
+  {
+   "box_2d": [
+    324,
+    822,
+    342,
+    909
+   ],
+   "text": "sg-0c11dd22ee33ff445",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "セキュリティグループIDであるため"
+  },
+  {
+   "box_2d": [
+    375,
+    75,
+    395,
+    112
+   ],
+   "text": "bastion",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "選択中インスタンスのホスト名・役割名であるため"
+  },
+  {
+   "box_2d": [
+    431,
+    123,
+    449,
+    241
+   ],
+   "text": "i-0d4e5f60718293041 (bastion)",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "特定のインスタンスを識別するIDおよびインスタンス名であるため"
+  },
+  {
+   "box_2d": [
+    471,
+    123,
+    489,
+    170
+   ],
+   "text": "13.112.0.77",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "パブリックIPv4アドレスであるため"
+  },
+  {
+   "box_2d": [
+    511,
+    123,
+    529,
+    298
+   ],
+   "text": "ip-10-20-0-5.ap-northeast-1.compute.internal",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "プライベートDNSホスト名であり内部IPとリージョン構成が含まれるため"
+  },
+  {
+   "box_2d": [
+    551,
+    123,
+    569,
+    198
+   ],
+   "text": "aoba-bastion-2026",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "組織名や用途を示すSSHキーペア識別名であるため"
+  },
+  {
+   "box_2d": [
+    591,
+    123,
+    609,
+    297
+   ],
+   "text": "arn:aws:iam::123456789012:role/bastion-ssm",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "アカウントIDと内部IAMロール名を含むARNであるため"
+  },
+  {
+   "box_2d": [
+    631,
+    123,
+    649,
+    216
+   ],
+   "text": "vpc-0123abcd4567ef890",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "VPCを識別するリソースIDであるため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    12,
+    38,
+    28
+   ],
+   "what": "cloud service logo icon in top-left header"
+  },
+  {
+   "box_2d": [
+    18,
+    84,
+    33,
+    96
+   ],
+   "what": "magnifying glass search icon inside search bar"
+  },
+  {
+   "box_2d": [
+    16,
+    784,
+    34,
+    795
+   ],
+   "what": "notification bell icon in top-right header"
+  },
+  {
+   "box_2d": [
+    16,
+    804,
+    34,
+    816
+   ],
+   "what": "settings gear/sun icon in top-right header"
+  },
+  {
+   "box_2d": [
+    160,
+    22,
+    177,
+    32
+   ],
+   "what": "unchecked checkbox in row 1"
+  },
+  {
+   "box_2d": [
+    282,
+    22,
+    300,
+    32
+   ],
+   "what": "checked checkbox in row 4"
+  },
+  {
+   "box_2d": [
+    162,
+    395,
+    177,
+    405
+   ],
+   "what": "green status indicator dot for running instance"
+  },
+  {
+   "box_2d": [
+    325,
+    395,
+    340,
+    405
+   ],
+   "what": "grey status indicator dot for stopped instance"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442536-hd6z5wlmKFV6aHpZSODX",
+  "usage": {
+   "prompt_tokens": 3043,
+   "completion_tokens": 8682,
+   "total_tokens": 11725,
+   "cost": 0.0696795,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0696795,
+    "upstream_inference_prompt_cost": 0.0045645,
+    "upstream_inference_completions_cost": 0.065115
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5133,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 47.5,
+  "input_size": [
+   1600,
+   900
+  ]
+ }
+}

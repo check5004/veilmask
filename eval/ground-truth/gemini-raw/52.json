@@ -1,0 +1,447 @@
+{
+ "screen_type": "E2E test runner with browser checkout confirmation preview",
+ "language": "ja",
+ "summary_ja": "E2Eテストランナーの画面と注文完了ページのプレビューが表示されており、テスト用のメールアドレス、パスワード、氏名、住所、電話番号、クレジットカード情報、CVV、注文番号、内部ステージングURLなどが含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    25,
+    31,
+    99
+   ],
+   "text": "checkout.spec.ts",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "medium",
+   "note_ja": "テストスクリプトのファイル名"
+  },
+  {
+   "box_2d": [
+    16,
+    896,
+    31,
+    995
+   ],
+   "text": "videos/checkout-failed.webm",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "medium",
+   "note_ja": "テスト録画動画のファイルパス"
+  },
+  {
+   "box_2d": [
+    78,
+    18,
+    92,
+    114
+   ],
+   "text": "qa-user03@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "テストログ内のユーザーメールアドレス"
+  },
+  {
+   "box_2d": [
+    78,
+    122,
+    92,
+    171
+   ],
+   "text": "Qa!Pass2026",
+   "class": "secret",
+   "kind": "password",
+   "confidence": "high",
+   "note_ja": "平文で表示されているログインパスワード"
+  },
+  {
+   "box_2d": [
+    138,
+    36,
+    151,
+    80
+   ],
+   "text": "TEA-HJ-030",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "medium",
+   "note_ja": "商品のSKU識別子"
+  },
+  {
+   "box_2d": [
+    197,
+    18,
+    210,
+    53
+   ],
+   "text": "山中 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "テストログ内の受取人氏名"
+  },
+  {
+   "box_2d": [
+    197,
+    61,
+    210,
+    108
+   ],
+   "text": "〒064-0809",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "配送先の郵便番号"
+  },
+  {
+   "box_2d": [
+    197,
+    110,
+    210,
+    214
+   ],
+   "text": "北海道札幌市中央区南9条西4-3-15",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "配送先の住所"
+  },
+  {
+   "box_2d": [
+    256,
+    18,
+    269,
+    105
+   ],
+   "text": "4000 0000 0000 0002",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード番号"
+  },
+  {
+   "box_2d": [
+    256,
+    113,
+    269,
+    134
+   ],
+   "text": "12/30",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカードの有効期限"
+  },
+  {
+   "box_2d": [
+    256,
+    142,
+    269,
+    156
+   ],
+   "text": "123",
+   "class": "secret",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "クレジットカードのセキュリティコード(CVV/CVC)が平文表示されている"
+  },
+  {
+   "box_2d": [
+    314,
+    92,
+    328,
+    169
+   ],
+   "text": "ご注文ありがとうございます",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "確認メールの件名"
+  },
+  {
+   "box_2d": [
+    381,
+    52,
+    395,
+    208
+   ],
+   "text": "http://mailhog.stg.corp.example:8025",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部ステージング用メールサーバーのホスト名とポート番号"
+  },
+  {
+   "box_2d": [
+    381,
+    233,
+    395,
+    247
+   ],
+   "text": "qa-",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "折り返し表示されたメールアドレスの前半部分"
+  },
+  {
+   "box_2d": [
+    400,
+    12,
+    413,
+    91
+   ],
+   "text": "user03@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "折り返し表示されたメールアドレスの後半部分"
+  },
+  {
+   "box_2d": [
+    417,
+    32,
+    431,
+    163
+   ],
+   "text": "tests/e2e/checkout.spec.ts:88:11",
+   "class": "infra",
+   "kind": "file_path",
+   "confidence": "medium",
+   "note_ja": "ソースコードの内部ディレクトリ構成と行番号"
+  },
+  {
+   "box_2d": [
+    55,
+    342,
+    70,
+    620
+   ],
+   "text": "https://stg-shop.corp.example/checkout/complete?order=ORD-20261216-000031",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "内部ステージング環境のホスト名と注文番号を含むURL"
+  },
+  {
+   "box_2d": [
+    175,
+    382,
+    190,
+    474
+   ],
+   "text": "ORD-20261216-000031",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "注文番号"
+  },
+  {
+   "box_2d": [
+    220,
+    447,
+    234,
+    481
+   ],
+   "text": "山中 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "注文者の氏名"
+  },
+  {
+   "box_2d": [
+    259,
+    447,
+    274,
+    494
+   ],
+   "text": "〒064-0809",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "お届け先の郵便番号"
+  },
+  {
+   "box_2d": [
+    259,
+    496,
+    274,
+    618
+   ],
+   "text": "北海道札幌市中央区南9条西4-3-15",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    300,
+    447,
+    314,
+    499
+   ],
+   "text": "011-000-4512",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    339,
+    447,
+    354,
+    504
+   ],
+   "text": "VISA 末尾 0002",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカードのブランドと下4桁"
+  },
+  {
+   "box_2d": [
+    379,
+    447,
+    394,
+    473
+   ],
+   "text": "¥3,252",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文の合計金額"
+  },
+  {
+   "box_2d": [
+    425,
+    444,
+    440,
+    539
+   ],
+   "text": "qa-user03@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "登録メールアドレス"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    6,
+    32,
+    18
+   ],
+   "what": "bug/test runner logo icon"
+  },
+  {
+   "box_2d": [
+    16,
+    341,
+    31,
+    351
+   ],
+   "what": "browser reload icon"
+  },
+  {
+   "box_2d": [
+    16,
+    359,
+    31,
+    370
+   ],
+   "what": "preview visibility eye icon"
+  },
+  {
+   "box_2d": [
+    56,
+    6,
+    69,
+    14
+   ],
+   "what": "green checkmark icon in step 1"
+  },
+  {
+   "box_2d": [
+    116,
+    6,
+    129,
+    14
+   ],
+   "what": "green checkmark icon in step 2"
+  },
+  {
+   "box_2d": [
+    175,
+    6,
+    188,
+    14
+   ],
+   "what": "green checkmark icon in step 3"
+  },
+  {
+   "box_2d": [
+    234,
+    6,
+    247,
+    14
+   ],
+   "what": "green checkmark icon in step 4"
+  },
+  {
+   "box_2d": [
+    294,
+    6,
+    307,
+    14
+   ],
+   "what": "red cross icon in failed step 5"
+  },
+  {
+   "box_2d": [
+    128,
+    348,
+    149,
+    362
+   ],
+   "what": "large green checkmark icon on order confirmation page"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442659-8V9NbUbuTN2A9SYx6Kx1",
+  "usage": {
+   "prompt_tokens": 3043,
+   "completion_tokens": 7190,
+   "total_tokens": 10233,
+   "cost": 0.0584895,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0584895,
+    "upstream_inference_prompt_cost": 0.0045645,
+    "upstream_inference_completions_cost": 0.053925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4985,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 42.6,
+  "input_size": [
+   1600,
+   900
+  ]
+ }
+}

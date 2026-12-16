@@ -1,0 +1,382 @@
+{
+ "screen_type": "mobile messaging app chat",
+ "language": "ja",
+ "summary_ja": "モバイルメッセージアプリのチャット画面であり、相手の氏名、電話番号、PayPayのユーザーID、住所、予約番号、および待ち合わせに関する会話内容が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    18,
+    42,
+    33,
+    141
+   ],
+   "text": "21:08",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "ステータスバーに表示されている現在時刻"
+  },
+  {
+   "box_2d": [
+    60,
+    72,
+    79,
+    227
+   ],
+   "text": "新井 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "チャット相手の氏名"
+  },
+  {
+   "box_2d": [
+    102,
+    26,
+    132,
+    94
+   ],
+   "text": "美",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "相手の名前の一部を含むイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    114,
+    137,
+    131,
+    756
+   ],
+   "text": "今日の打ち上げ、19時に新宿東口でい",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "予定時刻や待ち合わせ場所を含むユーザーメッセージ本文"
+  },
+  {
+   "box_2d": [
+    136,
+    138,
+    152,
+    192
+   ],
+   "text": "い？",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文の続き"
+  },
+  {
+   "box_2d": [
+    187,
+    321,
+    204,
+    941
+   ],
+   "text": "OK！お店は「炉端 しんじゅく」で予約",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "利用店舗名を含むユーザーメッセージ本文"
+  },
+  {
+   "box_2d": [
+    208,
+    322,
+    224,
+    598
+   ],
+   "text": "しといた。予約番号",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文の続き"
+  },
+  {
+   "box_2d": [
+    210,
+    608,
+    224,
+    735
+   ],
+   "text": "R-58821",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "予約システムで発行された予約番号"
+  },
+  {
+   "box_2d": [
+    248,
+    26,
+    278,
+    94
+   ],
+   "text": "美",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "相手の名前の一部を含むイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    260,
+    136,
+    276,
+    752
+   ],
+   "text": "ありがとう！幹事の連絡先これで合っ",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文"
+  },
+  {
+   "box_2d": [
+    282,
+    137,
+    298,
+    222
+   ],
+   "text": "てる？",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文の続き"
+  },
+  {
+   "box_2d": [
+    282,
+    232,
+    297,
+    456
+   ],
+   "text": "090-0000-8216",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "幹事の携帯電話番号"
+  },
+  {
+   "box_2d": [
+    333,
+    322,
+    349,
+    932
+   ],
+   "text": "合ってる。あと立替のPayPay送って",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文"
+  },
+  {
+   "box_2d": [
+    354,
+    322,
+    370,
+    467
+   ],
+   "text": "ね。ID は",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文の続き"
+  },
+  {
+   "box_2d": [
+    355,
+    477,
+    371,
+    649
+   ],
+   "text": "kenta_0412",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "決済サービスのユーザーID"
+  },
+  {
+   "box_2d": [
+    356,
+    657,
+    370,
+    718
+   ],
+   "text": "です",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文の末尾"
+  },
+  {
+   "box_2d": [
+    394,
+    26,
+    424,
+    94
+   ],
+   "text": "美",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "相手の名前の一部を含むイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    406,
+    138,
+    422,
+    512
+   ],
+   "text": "了解。住所も念のため →",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーメッセージ本文"
+  },
+  {
+   "box_2d": [
+    406,
+    520,
+    422,
+    750
+   ],
+   "text": "東京都新宿区",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "メッセージ内の住所情報"
+  },
+  {
+   "box_2d": [
+    428,
+    137,
+    444,
+    496
+   ],
+   "text": "新宿3-24-1 新宿ビル8F",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "メッセージ内の番地・建物名を含む住所情報"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    20,
+    920,
+    32,
+    958
+   ],
+   "what": "Wi-Fi signal icon in status bar"
+  },
+  {
+   "box_2d": [
+    66,
+    31,
+    76,
+    44
+   ],
+   "what": "back navigation chevron icon"
+  },
+  {
+   "box_2d": [
+    60,
+    775,
+    79,
+    816
+   ],
+   "what": "search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    59,
+    848,
+    79,
+    892
+   ],
+   "what": "phone call icon"
+  },
+  {
+   "box_2d": [
+    67,
+    926,
+    71,
+    959
+   ],
+   "what": "three-dots menu icon"
+  },
+  {
+   "box_2d": [
+    960,
+    32,
+    980,
+    73
+   ],
+   "what": "plus attachment icon"
+  },
+  {
+   "box_2d": [
+    962,
+    108,
+    978,
+    157
+   ],
+   "what": "eye or media icon in bottom bar"
+  },
+  {
+   "box_2d": [
+    963,
+    214,
+    977,
+    255
+   ],
+   "what": "Aa placeholder text in empty message input field"
+  },
+  {
+   "box_2d": [
+    960,
+    926,
+    979,
+    968
+   ],
+   "what": "smiley emoji picker icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442849-blCXc0mLbGENl6QGZvZC",
+  "usage": {
+   "prompt_tokens": 3020,
+   "completion_tokens": 3710,
+   "total_tokens": 6730,
+   "cost": 0.032355,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.032355,
+    "upstream_inference_prompt_cost": 0.00453,
+    "upstream_inference_completions_cost": 0.027825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2313,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 26.2,
+  "input_size": [
+   430,
+   932
+  ]
+ }
+}

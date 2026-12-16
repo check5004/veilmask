@@ -1,0 +1,139 @@
+{
+ "screen_type": "database ER diagram",
+ "language": "ja",
+ "summary_ja": "ECサイト向けの一般的な論理ER図（members、orders、order_items、products、payments、shipmentsのテーブル定義）が表示されている。実際の個人情報や認証情報、サーバー情報などの機密データは含まれていない。",
+ "regions": [],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    17,
+    831,
+    50,
+    856
+   ],
+   "what": "plus toolbar icon button"
+  },
+  {
+   "box_2d": [
+    17,
+    864,
+    50,
+    889
+   ],
+   "what": "magnifying glass search toolbar icon button"
+  },
+  {
+   "box_2d": [
+    17,
+    896,
+    50,
+    922
+   ],
+   "what": "download toolbar icon button"
+  },
+  {
+   "box_2d": [
+    17,
+    929,
+    50,
+    954
+   ],
+   "what": "printer toolbar icon button"
+  },
+  {
+   "box_2d": [
+    17,
+    962,
+    50,
+    987
+   ],
+   "what": "sun theme toggle toolbar icon button"
+  },
+  {
+   "box_2d": [
+    100,
+    44,
+    118,
+    56
+   ],
+   "what": "cube table icon next to members header"
+  },
+  {
+   "box_2d": [
+    100,
+    294,
+    118,
+    306
+   ],
+   "what": "cube table icon next to orders header"
+  },
+  {
+   "box_2d": [
+    100,
+    544,
+    118,
+    556
+   ],
+   "what": "cube table icon next to order_items header"
+  },
+  {
+   "box_2d": [
+    100,
+    794,
+    118,
+    806
+   ],
+   "what": "cube table icon next to products header"
+  },
+  {
+   "box_2d": [
+    478,
+    294,
+    496,
+    306
+   ],
+   "what": "cube table icon next to payments header"
+  },
+  {
+   "box_2d": [
+    478,
+    544,
+    496,
+    556
+   ],
+   "what": "cube table icon next to shipments header"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797443068-M00E8Y1spuzrTXsK7zLW",
+  "usage": {
+   "prompt_tokens": 3043,
+   "completion_tokens": 2664,
+   "total_tokens": 5707,
+   "cost": 0.0245445,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0245445,
+    "upstream_inference_prompt_cost": 0.0045645,
+    "upstream_inference_completions_cost": 0.01998
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2048,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 23.8,
+  "input_size": [
+   1600,
+   900
+  ]
+ }
+}

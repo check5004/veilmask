@@ -1,0 +1,551 @@
+{
+ "screen_type": "GitHub-like pull request page",
+ "language": "ja",
+ "summary_ja": "GitHub風のプルリクエスト画面（aoba-dev / order-api #412）です。開発者のユーザー名、確認環境の内部URLやアカウント名、コミット履歴、テスト用会員データ（氏名・メールアドレス・電話番号・会員ID）および削除されたAPIトークンが表示されており、これらをマスクする必要があります。",
+ "regions": [
+  {
+   "box_2d": [
+    22,
+    46,
+    40,
+    141
+   ],
+   "text": "aoba-dev / order-api",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "組織名およびリポジトリ名"
+  },
+  {
+   "box_2d": [
+    14,
+    962,
+    46,
+    982
+   ],
+   "text": "岡",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーの頭文字アバター"
+  },
+  {
+   "box_2d": [
+    89,
+    28,
+    114,
+    217
+   ],
+   "text": "会員検索の全角スペース対応",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "プルリクエストのタイトル"
+  },
+  {
+   "box_2d": [
+    91,
+    219,
+    111,
+    251
+   ],
+   "text": "#412",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "プルリクエスト番号"
+  },
+  {
+   "box_2d": [
+    130,
+    65,
+    145,
+    135
+   ],
+   "text": "okamoto-rena",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "作成者のユーザー名"
+  },
+  {
+   "box_2d": [
+    130,
+    338,
+    147,
+    474
+   ],
+   "text": "fix/member-search-space",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "作業ブランチ名"
+  },
+  {
+   "box_2d": [
+    226,
+    99,
+    241,
+    147
+   ],
+   "text": "青木　美穂",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "説明文中の氏名"
+  },
+  {
+   "box_2d": [
+    250,
+    81,
+    265,
+    227
+   ],
+   "text": "https://stg-admin.corp.example",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "社内ステージング環境のURL"
+  },
+  {
+   "box_2d": [
+    249,
+    405,
+    265,
+    449
+   ],
+   "text": "stg-admin",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "確認用アカウントの登録名"
+  },
+  {
+   "box_2d": [
+    331,
+    56,
+    359,
+    74
+   ],
+   "text": "O",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "コミット作成者のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    337,
+    83,
+    353,
+    243
+   ],
+   "text": "fix: 会員検索で全角スペースを正規化",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "コミットメッセージ"
+  },
+  {
+   "box_2d": [
+    338,
+    711,
+    352,
+    752
+   ],
+   "text": "a3f9c21",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "コミットハッシュ"
+  },
+  {
+   "box_2d": [
+    384,
+    56,
+    412,
+    74
+   ],
+   "text": "K",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "コミット作成者のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    390,
+    83,
+    406,
+    240
+   ],
+   "text": "test: 結合テストのダミー会員を追加",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "コミットメッセージ"
+  },
+  {
+   "box_2d": [
+    390,
+    711,
+    405,
+    752
+   ],
+   "text": "7d1e0b4",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "コミットハッシュ"
+  },
+  {
+   "box_2d": [
+    437,
+    56,
+    465,
+    74
+   ],
+   "text": "O",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "コミット作成者のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    443,
+    83,
+    459,
+    203
+   ],
+   "text": "chore: .env.example を更新",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "コミットメッセージ"
+  },
+  {
+   "box_2d": [
+    443,
+    711,
+    457,
+    752
+   ],
+   "text": "e52c8aa",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "コミットハッシュ"
+  },
+  {
+   "box_2d": [
+    505,
+    35,
+    521,
+    157
+   ],
+   "text": "tests/fixtures/members.json",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "変更されたファイルパス"
+  },
+  {
+   "box_2d": [
+    537,
+    84,
+    549,
+    114
+   ],
+   "text": "900001",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "会員ID"
+  },
+  {
+   "box_2d": [
+    536,
+    168,
+    550,
+    206
+   ],
+   "text": "結合 太郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会員氏名"
+  },
+  {
+   "box_2d": [
+    536,
+    265,
+    551,
+    384
+   ],
+   "text": "ketsugo.taro@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    537,
+    433,
+    550,
+    497
+   ],
+   "text": "090-0000-0001",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    558,
+    84,
+    570,
+    114
+   ],
+   "text": "900002",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "会員ID"
+  },
+  {
+   "box_2d": [
+    557,
+    168,
+    571,
+    206
+   ],
+   "text": "試験 花子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "会員氏名"
+  },
+  {
+   "box_2d": [
+    557,
+    265,
+    572,
+    389
+   ],
+   "text": "shiken.hanako@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    558,
+    438,
+    570,
+    502
+   ],
+   "text": "090-0000-0002",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    578,
+    114,
+    591,
+    287
+   ],
+   "text": "tk_9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "APIトークン"
+  },
+  {
+   "box_2d": [
+    194,
+    777,
+    227,
+    798
+   ],
+   "text": "桑",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "レビュアーの頭文字アバター"
+  },
+  {
+   "box_2d": [
+    204,
+    801,
+    217,
+    868
+   ],
+   "text": "kuwabara-itsuki",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "レビュアーのユーザー名"
+  },
+  {
+   "box_2d": [
+    228,
+    777,
+    261,
+    798
+   ],
+   "text": "藤",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "レビュアーの頭文字アバター"
+  },
+  {
+   "box_2d": [
+    237,
+    801,
+    253,
+    839
+   ],
+   "text": "fujita-ryo",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "レビュアーのユーザー名"
+  },
+  {
+   "box_2d": [
+    298,
+    777,
+    311,
+    837
+   ],
+   "text": "okamoto-rena",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "担当者のユーザー名"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    18,
+    17,
+    41,
+    36
+   ],
+   "what": "git branch logo icon in top bar"
+  },
+  {
+   "box_2d": [
+    21,
+    892,
+    38,
+    902
+   ],
+   "what": "search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    22,
+    916,
+    37,
+    926
+   ],
+   "what": "plus icon button"
+  },
+  {
+   "box_2d": [
+    22,
+    940,
+    39,
+    950
+   ],
+   "what": "notification bell icon"
+  },
+  {
+   "box_2d": [
+    125,
+    28,
+    148,
+    59
+   ],
+   "what": "Open status badge"
+  },
+  {
+   "box_2d": [
+    336,
+    36,
+    353,
+    47
+   ],
+   "what": "git commit icon"
+  },
+  {
+   "box_2d": [
+    389,
+    36,
+    405,
+    47
+   ],
+   "what": "git commit icon"
+  },
+  {
+   "box_2d": [
+    442,
+    36,
+    458,
+    47
+   ],
+   "what": "git commit icon"
+  },
+  {
+   "box_2d": [
+    348,
+    777,
+    378,
+    803
+   ],
+   "what": "bug label badge"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442479-4YWVMqdSGuEYkEJTle7Z",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 11257,
+   "total_tokens": 14292,
+   "cost": 0.08898,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.08898,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.0844275
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 8613,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 56.3,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

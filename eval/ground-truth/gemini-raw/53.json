@@ -1,0 +1,469 @@
+{
+ "screen_type": "business quotation document",
+ "language": "ja",
+ "summary_ja": "企業宛てのシステム改修に関する御見積書であり、顧客および発行元の企業名・担当者名・住所・電話番号・メールアドレス・見積番号・金額・サーバーホスト名・会員データ件数などの機密・個人情報が含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    110,
+    81,
+    123,
+    329
+   ],
+   "text": "株式会社ミナトロジスティクス",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の会社名"
+  },
+  {
+   "box_2d": [
+    130,
+    80,
+    141,
+    160
+   ],
+   "text": "情報システム部",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "顧客の部署名"
+  },
+  {
+   "box_2d": [
+    130,
+    168,
+    141,
+    228
+   ],
+   "text": "西村 孝",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の担当者名"
+  },
+  {
+   "box_2d": [
+    109,
+    850,
+    118,
+    919
+   ],
+   "text": "Q-2026-1187",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "見積番号"
+  },
+  {
+   "box_2d": [
+    125,
+    833,
+    135,
+    918
+   ],
+   "text": "2026年12月5日",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "発行日"
+  },
+  {
+   "box_2d": [
+    158,
+    118,
+    168,
+    258
+   ],
+   "text": "会員管理システム改修",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "案件の件名"
+  },
+  {
+   "box_2d": [
+    174,
+    142,
+    185,
+    231
+   ],
+   "text": "2027年1月15日",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "見積の有効期限"
+  },
+  {
+   "box_2d": [
+    191,
+    118,
+    202,
+    214
+   ],
+   "text": "ご発注後 3か月",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "納期に関する条件"
+  },
+  {
+   "box_2d": [
+    158,
+    795,
+    168,
+    919
+   ],
+   "text": "株式会社アオバ開発",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "発行元の会社名"
+  },
+  {
+   "box_2d": [
+    175,
+    678,
+    184,
+    728
+   ],
+   "text": "980-0021",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "発行元の郵便番号"
+  },
+  {
+   "box_2d": [
+    174,
+    732,
+    185,
+    919
+   ],
+   "text": "宮城県仙台市青葉区中央2-9-27",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "発行元の所在地"
+  },
+  {
+   "box_2d": [
+    191,
+    725,
+    200,
+    803
+   ],
+   "text": "022-000-3150",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "発行元の電話番号"
+  },
+  {
+   "box_2d": [
+    191,
+    843,
+    200,
+    918
+   ],
+   "text": "022-000-3151",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "発行元のFAX番号"
+  },
+  {
+   "box_2d": [
+    207,
+    806,
+    217,
+    858
+   ],
+   "text": "営業二課",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "発行元の部署名"
+  },
+  {
+   "box_2d": [
+    207,
+    873,
+    217,
+    918
+   ],
+   "text": "藤田 亮",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "発行元の担当者名"
+  },
+  {
+   "box_2d": [
+    224,
+    732,
+    235,
+    919
+   ],
+   "text": "r.fujita@aoba-dev.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    264,
+    210,
+    278,
+    319
+   ],
+   "text": "¥2,200,000-",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "税抜の見積合計金額"
+  },
+  {
+   "box_2d": [
+    264,
+    381,
+    278,
+    489
+   ],
+   "text": "¥2,420,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "税込の見積合計金額"
+  },
+  {
+   "box_2d": [
+    333,
+    89,
+    344,
+    304
+   ],
+   "text": "会員管理機能 改修（要件定義・設計）",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "明細の作業項目"
+  },
+  {
+   "box_2d": [
+    334,
+    857,
+    344,
+    912
+   ],
+   "text": "¥480,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "明細の金額"
+  },
+  {
+   "box_2d": [
+    358,
+    89,
+    369,
+    209
+   ],
+   "text": "同 実装・単体テスト",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "明細の作業項目"
+  },
+  {
+   "box_2d": [
+    360,
+    857,
+    369,
+    912
+   ],
+   "text": "¥920,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "明細の金額"
+  },
+  {
+   "box_2d": [
+    384,
+    89,
+    395,
+    218
+   ],
+   "text": "結合テスト・受入支援",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "明細の作業項目"
+  },
+  {
+   "box_2d": [
+    385,
+    857,
+    395,
+    912
+   ],
+   "text": "¥360,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "明細の金額"
+  },
+  {
+   "box_2d": [
+    409,
+    89,
+    420,
+    216
+   ],
+   "text": "保守（月額、3か月分）",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "明細の作業項目"
+  },
+  {
+   "box_2d": [
+    410,
+    857,
+    420,
+    912
+   ],
+   "text": "¥240,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "明細の金額"
+  },
+  {
+   "box_2d": [
+    436,
+    848,
+    445,
+    912
+   ],
+   "text": "¥2,000,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "小計金額"
+  },
+  {
+   "box_2d": [
+    461,
+    857,
+    471,
+    912
+   ],
+   "text": "¥200,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "諸経費金額"
+  },
+  {
+   "box_2d": [
+    486,
+    857,
+    496,
+    912
+   ],
+   "text": "¥220,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "消費税金額"
+  },
+  {
+   "box_2d": [
+    554,
+    111,
+    564,
+    429
+   ],
+   "text": "前提：既存会員データ 128,400 件の移行を含みます。",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客の保有会員数を含む備考テキスト"
+  },
+  {
+   "box_2d": [
+    571,
+    179,
+    581,
+    267
+   ],
+   "text": "prd-db-primary",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "本番環境の内部サーバーホスト名"
+  },
+  {
+   "box_2d": [
+    587,
+    173,
+    597,
+    199
+   ],
+   "text": "西村",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当窓口の担当者姓"
+  },
+  {
+   "box_2d": [
+    587,
+    236,
+    597,
+    320
+   ],
+   "text": "080-0000-1923",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "担当窓口の携帯電話番号"
+  }
+ ],
+ "tricky_non_sensitive": [],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442701-VgebysIYuRzTlgWgVvZA",
+  "usage": {
+   "prompt_tokens": 3036,
+   "completion_tokens": 6115,
+   "total_tokens": 9151,
+   "cost": 0.0504165,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0504165,
+    "upstream_inference_prompt_cost": 0.004554,
+    "upstream_inference_completions_cost": 0.0458625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3749,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 34.4,
+  "input_size": [
+   1240,
+   1754
+  ]
+ }
+}
