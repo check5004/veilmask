@@ -7,10 +7,17 @@ OS="$1"; DEST="$2"
 URL_BASE="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
 TMP="$(mktemp -d)"
 mkdir -p "$DEST"
+# unzip is not in every Git Bash; Windows runners have 7-Zip.
+extract_zip() {
+  if command -v unzip >/dev/null 2>&1; then unzip -q "$1" -d "$2"
+  elif command -v 7z >/dev/null 2>&1; then 7z x -y -bso0 -bsp0 "-o$2" "$1"
+  else python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$1" "$2"
+  fi
+}
 case "$OS" in
   windows)
     curl -fsSL --retry 5 -o "$TMP/ff.zip" "$URL_BASE/ffmpeg-master-latest-win64-lgpl.zip"
-    unzip -q "$TMP/ff.zip" -d "$TMP"
+    extract_zip "$TMP/ff.zip" "$TMP"
     cp "$TMP"/ffmpeg-*/bin/ffmpeg.exe "$DEST/"
     cp "$TMP"/ffmpeg-*/LICENSE.txt "$DEST/FFMPEG-LICENSE.txt" 2>/dev/null || echo "FFmpeg is licensed under the LGPL 2.1 or later: https://ffmpeg.org/legal.html" > "$DEST/FFMPEG-LICENSE.txt"
     ;;
