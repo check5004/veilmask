@@ -5,6 +5,7 @@ use crate::history::{History, Snapshot};
 use crate::items::{
     Content, FrameScan, ImageItem, ImageMask, Item, Kind, TextItem, VideoItem, kind_of,
 };
+use crate::settings::Settings;
 use crate::tasks::{self, TaskResult, Tasks, VideoRun};
 use egui::{Color32, Pos2, Sense, Stroke, StrokeKind, Vec2};
 use image::{DynamicImage, RgbaImage};
@@ -13,6 +14,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use veilmask_core::imaging::{self, MaskOp};
+use veilmask_core::ocr::{DEFAULT_PADDING_PERCENT, MAX_PADDING_PERCENT, MapOptions};
 use veilmask_core::spec::Capabilities;
 use veilmask_core::{AlwaysMask, Class, Engine, ImageStyle, Profile, Rect, TextStyle, UserConfig};
 use veilmask_ocr::PaddleOcr;
@@ -50,10 +52,12 @@ pub struct App {
     shortcut_copy: bool,
     /// Editable contents of the always-mask word list.
     always_mask_text: String,
-    /// Outline places that only other modes would hide.
-    show_hints: bool,
     /// Hints to emphasise in this frame.
     highlight: Highlight,
+    /// Remembered between runs.
+    settings: Settings,
+    /// What the settings file holds, to write it only after a change.
+    saved_settings: Settings,
 }
 
 impl App {
@@ -79,6 +83,9 @@ impl App {
         if caps.tier == veilmask_core::spec::Tier::Low {
             video_options.analyze_every = 4;
         }
+        let settings = Settings::default_path()
+            .map(|p| Settings::load(&p))
+            .unwrap_or_default();
         let mut app = App {
             engine,
             config_path,
@@ -104,8 +111,9 @@ impl App {
             always_mask_text: AlwaysMask::default_path()
                 .and_then(|p| std::fs::read_to_string(p).ok())
                 .unwrap_or_default(),
-            show_hints: true,
             highlight: Highlight::None,
+            saved_settings: settings.clone(),
+            settings,
         };
         // Files given on the command line (also "Open with" from the OS).
         for arg in std::env::args_os().skip(1) {
@@ -121,6 +129,25 @@ impl App {
         match &self.ocr {
             OcrState::Ready(o) => Some(o.clone()),
             _ => None,
+        }
+    }
+
+    /// How detected text becomes mask rectangles, with the chosen margin.
+    fn map_options(&self) -> MapOptions {
+        MapOptions::default().with_padding_percent(self.settings.mask_padding_percent)
+    }
+
+    /// Write the settings file when a value differs from what it holds.
+    fn save_settings(&mut self) {
+        if self.settings == self.saved_settings {
+            return;
+        }
+        // Also after a failure: do not try again on every frame.
+        self.saved_settings = self.settings.clone();
+        if let Some(path) = Settings::default_path()
+            && let Err(e) = self.settings.save(&path)
+        {
+            self.status = format!("設定を保存できませんでした: {e}");
         }
     }
 
@@ -233,18 +260,19 @@ impl App {
     }
 
     fn restore(&mut self, s: Snapshot) {
-        s.apply(&mut self.profile, &mut self.items);
+        s.apply(
+            &mut self.profile,
+            &mut self.settings.mask_padding_percent,
+            &mut self.items,
+        );
         for item in &mut self.items {
             match &mut item.content {
                 Content::Text(t) => t.refresh(&self.engine, &self.profile),
-                Content::Video(v) => {
-                    if let Some(s) = &mut v.scan {
-                        s.rescan(&self.engine, &self.profile);
-                    }
-                }
-                Content::Image(_) => {}
+                Content::Image(_) | Content::Video(_) => {}
             }
         }
+        // Images added after the snapshot was taken, hints and video frames.
+        self.padding_changed();
         self.selected_mask = None;
         self.drag_start = None;
     }
@@ -413,6 +441,7 @@ impl App {
                 }
                 TaskResult::OcrLoaded(Err(e)) => self.ocr = OcrState::Failed(e),
                 TaskResult::ImageLines { item_id, lines } => {
+                    let map = self.map_options();
                     let (engine, profile) = (&self.engine, &self.profile);
                     if let Some(item) = self.items.iter_mut().find(|i| i.id == item_id)
                         && let Content::Image(im) = &mut item.content
@@ -421,8 +450,8 @@ impl App {
                         match lines {
                             Ok(l) => {
                                 im.lines = Some(l);
-                                im.rescan(engine, profile);
-                                im.refresh_hints(engine);
+                                im.rescan(engine, profile, map);
+                                im.refresh_hints(engine, map);
                                 self.history.rebase();
                                 let n = im.masks.iter().filter(|m| m.auto).count();
                                 self.status =
@@ -437,6 +466,7 @@ impl App {
                     frame,
                     lines,
                 } => {
+                    let map = self.map_options();
                     if let Some(item) = self.items.iter_mut().find(|i| i.id == item_id)
                         && let Content::Video(v) = &mut item.content
                     {
@@ -447,7 +477,13 @@ impl App {
                             self.status = format!("OCR に失敗しました: {e}");
                             Vec::new()
                         });
-                        v.scan = Some(FrameScan::new(frame, lines, &self.engine, &self.profile));
+                        v.scan = Some(FrameScan::new(
+                            frame,
+                            lines,
+                            &self.engine,
+                            &self.profile,
+                            map,
+                        ));
                     }
                 }
                 TaskResult::VideoDone {
@@ -503,12 +539,13 @@ impl App {
 
     /// The rules or profiles themselves changed.
     fn engine_changed(&mut self) {
+        let map = self.map_options();
         for item in &mut self.items {
             match &mut item.content {
-                Content::Image(im) => im.refresh_hints(&self.engine),
+                Content::Image(im) => im.refresh_hints(&self.engine, map),
                 Content::Video(v) => {
                     if let Some(s) = &mut v.scan {
-                        s.refresh_hints(&self.engine);
+                        s.refresh_hints(&self.engine, map);
                     }
                 }
                 Content::Text(_) => {}
@@ -518,15 +555,32 @@ impl App {
     }
 
     fn profile_changed(&mut self) {
+        let map = self.map_options();
         for item in &mut self.items {
             match &mut item.content {
                 Content::Text(t) => t.refresh(&self.engine, &self.profile),
-                Content::Image(im) => im.rescan(&self.engine, &self.profile),
+                Content::Image(im) => im.rescan(&self.engine, &self.profile, map),
                 Content::Video(v) => {
                     if let Some(s) = &mut v.scan {
-                        s.rescan(&self.engine, &self.profile);
+                        s.rescan(&self.engine, &self.profile, map);
                     }
                 }
+            }
+        }
+    }
+
+    fn padding_changed(&mut self) {
+        let map = self.map_options();
+        for item in &mut self.items {
+            match &mut item.content {
+                Content::Image(im) => im.repad(map),
+                Content::Video(v) => {
+                    if let Some(s) = &mut v.scan {
+                        s.rescan(&self.engine, &self.profile, map);
+                        hints::repad(&mut s.hints, map);
+                    }
+                }
+                Content::Text(_) => {}
             }
         }
     }
@@ -655,6 +709,27 @@ impl App {
                 });
             if changed {
                 self.profile_changed();
+            }
+            ui.separator();
+            ui.label("余白");
+            if ui
+                .add(
+                    egui::Slider::new(
+                        &mut self.settings.mask_padding_percent,
+                        0..=MAX_PADDING_PERCENT,
+                    )
+                    .suffix("%"),
+                )
+                .on_hover_text(format!(
+                    "自動検出した文字とマスクの縁の間隔です。\n\
+                     文字の高さに対する割合で、既定は {DEFAULT_PADDING_PERCENT}% です。\n\
+                     動画には次の書き出しから反映されます。\n\
+                     小さくすると文字の端が見えることがあります。\n\
+                     値は次回の起動時にも引き継ぎます。",
+                ))
+                .changed()
+            {
+                self.padding_changed();
             }
         });
     }
@@ -875,7 +950,12 @@ impl App {
                 };
             }
         });
-        let clicked = hints::legend(ui, &t.summary, &mut self.show_hints, &mut self.highlight);
+        let clicked = hints::legend(
+            ui,
+            &t.summary,
+            &mut self.settings.show_hints,
+            &mut self.highlight,
+        );
         ui.columns(2, |cols| {
             cols[0].label("元のテキスト (編集可)");
             egui::ScrollArea::vertical()
@@ -890,7 +970,11 @@ impl App {
                     if changed {
                         t.refresh(&self.engine, &self.profile);
                     }
-                    let open: &[_] = if self.show_hints { &t.hints } else { &[] };
+                    let open: &[_] = if self.settings.show_hints {
+                        &t.hints
+                    } else {
+                        &[]
+                    };
                     hints::paint_text(
                         &ui.painter().with_clip_rect(out.text_clip_rect),
                         &out.galley,
@@ -1010,7 +1094,12 @@ impl App {
             self.detect_image(&ctx, idx);
         }
         let summary = self.items[idx].summary();
-        if let Some(c) = hints::legend(ui, &summary, &mut self.show_hints, &mut self.highlight) {
+        if let Some(c) = hints::legend(
+            ui,
+            &summary,
+            &mut self.settings.show_hints,
+            &mut self.highlight,
+        ) {
             self.enable_hinted(idx, c, &summary.by_class[&c].1);
         }
         if save || copy {
@@ -1084,7 +1173,7 @@ impl App {
         };
         let to_image = |p: Pos2| ((p.x - origin.x) / scale, (p.y - origin.y) / scale);
 
-        let show_hints = self.show_hints && !self.preview_masked;
+        let show_hints = self.settings.show_hints && !self.preview_masked;
         if show_hints {
             if self.highlight == Highlight::AllText {
                 let col = hints::class_color(Class::Context);
@@ -1139,6 +1228,7 @@ impl App {
             if r.w >= 3 && r.h >= 3 {
                 im.masks.push(ImageMask {
                     rect: r,
+                    text: None,
                     class: self.manual_class,
                     label: "手動".into(),
                     auto: false,
@@ -1189,9 +1279,13 @@ impl App {
             let m = &im.masks[i];
             resp.clone()
                 .on_hover_text(format!("{} / {}", m.class.label_ja(), m.label));
-            if ctx.input(|inp| {
-                inp.key_pressed(egui::Key::Delete) || inp.key_pressed(egui::Key::Backspace)
-            }) {
+            // Not while typing a number or words into a field.
+            let typing = ctx.memory(|m| m.focused().is_some());
+            if !typing
+                && ctx.input(|inp| {
+                    inp.key_pressed(egui::Key::Delete) || inp.key_pressed(egui::Key::Backspace)
+                })
+            {
                 im.masks.remove(i);
                 self.selected_mask = None;
             }
@@ -1403,7 +1497,12 @@ impl App {
             }
         }
         let summary = v.summary();
-        let clicked = hints::legend(ui, &summary, &mut self.show_hints, &mut self.highlight);
+        let clicked = hints::legend(
+            ui,
+            &summary,
+            &mut self.settings.show_hints,
+            &mut self.highlight,
+        );
         ui.horizontal(|ui| {
             if v.scanning {
                 ui.spinner();
@@ -1460,7 +1559,7 @@ impl App {
                 )
             };
             let mut add = None;
-            if self.show_hints {
+            if self.settings.show_hints {
                 let open = v.open_hints();
                 if self.highlight == Highlight::AllText {
                     let col = hints::class_color(Class::Context);
@@ -1545,6 +1644,7 @@ impl App {
             };
             let mut options = self.video_options.clone();
             options.check_only = true;
+            options.analyzer.map = self.map_options();
             let run = tasks::start_video(
                 &self.tasks,
                 ctx.clone(),
@@ -1576,6 +1676,8 @@ impl App {
             let Content::Video(v) = &self.items[idx].content else {
                 return;
             };
+            let mut options = self.video_options.clone();
+            options.analyzer.map = self.map_options();
             let run = tasks::start_video(
                 &self.tasks,
                 ctx,
@@ -1587,7 +1689,7 @@ impl App {
                 self.engine.scanner(&self.profile),
                 self.ocr(),
                 v.manual.clone(),
-                self.video_options.clone(),
+                options,
             );
             self.video_run = Some(run);
         }
@@ -1636,8 +1738,18 @@ impl eframe::App for App {
         self.shortcut_save = false;
         self.shortcut_copy = false;
         let gesture = ctx.input(|i| i.pointer.any_down());
-        self.history
-            .observe(Snapshot::capture(&self.profile, &self.items), gesture);
+        self.history.observe(
+            Snapshot::capture(
+                &self.profile,
+                self.settings.mask_padding_percent,
+                &self.items,
+            ),
+            gesture,
+        );
+        // Once per drag, not on every step of it.
+        if !gesture {
+            self.save_settings();
+        }
         if self.video_run.is_some() || matches!(self.ocr, OcrState::Loading) {
             ctx.request_repaint_after(std::time::Duration::from_millis(250));
         }

@@ -5,10 +5,9 @@
 use egui::{Color32, Pos2, Shape, Stroke, StrokeKind};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
-use veilmask_core::ocr::{MapOptions, OcrLine, detect_in_lines};
+use veilmask_core::ocr::{MapOptions, OcrLine, TextDetection, detect_text_in_lines};
 use veilmask_core::rules::Rule;
 use veilmask_core::{Class, Engine, Finding, Profile, Rect};
-use veilmask_video::analyzer::dedup;
 
 /// What a hint is, and which modes would hide it.
 #[derive(Debug, Clone, PartialEq)]
@@ -22,7 +21,10 @@ pub struct HintInfo {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ImageHint {
+    /// With the margin; computed from `text`.
     pub rect: Rect,
+    /// Box of the text itself, and the height of its line.
+    pub text: (Rect, u32),
     pub info: HintInfo,
 }
 
@@ -60,13 +62,12 @@ impl Highlight {
 pub fn image_hints(engine: &Engine, lines: &[OcrLine], opt: MapOptions) -> Vec<ImageHint> {
     let mut out: Vec<ImageHint> = Vec::new();
     for (mode, p) in engine.profiles.iter().enumerate() {
-        let mut dets = detect_in_lines(&engine.scanner(p), lines, opt);
-        dedup(&mut dets);
-        for d in dets {
+        for t in dedup(detect_text_in_lines(&engine.scanner(p), lines, opt)) {
+            let d = t.detection;
             // The same place found by another mode. Only near-identical
             // boxes count, so that a mode is never credited with hiding more
             // than it does.
-            if let Some(h) = out.iter_mut().find(|h| iou(&h.rect, &d.rect) > 0.8) {
+            if let Some(h) = out.iter_mut().find(|h| iou(&h.text.0, &d.rect) > 0.8) {
                 h.info.modes.insert(mode);
                 h.info.rules.insert(d.rule_id);
                 if d.class.severity() < h.info.class.severity() {
@@ -76,7 +77,8 @@ pub fn image_hints(engine: &Engine, lines: &[OcrLine], opt: MapOptions) -> Vec<I
                 continue;
             }
             out.push(ImageHint {
-                rect: d.rect,
+                rect: opt.pad(d.rect, t.line_h),
+                text: (d.rect, t.line_h),
                 info: HintInfo {
                     class: d.class,
                     label: d.rule_name,
@@ -88,6 +90,38 @@ pub fn image_hints(engine: &Engine, lines: &[OcrLine], opt: MapOptions) -> Vec<I
     }
     // Large boxes first, so that small ones are drawn, and hit, on top.
     out.sort_by_key(|h| std::cmp::Reverse(h.rect.area()));
+    out
+}
+
+/// Apply a new margin.
+pub fn repad(hints: &mut [ImageHint], opt: MapOptions) {
+    for h in hints {
+        h.rect = opt.pad(h.text.0, h.text.1);
+    }
+}
+
+/// One mode often finds a place several times: drop boxes inside another of
+/// the same or a more severe class, and join boxes of one class that mostly
+/// overlap.
+fn dedup(mut found: Vec<TextDetection>) -> Vec<TextDetection> {
+    found.sort_by_key(|t| std::cmp::Reverse(t.detection.rect.area()));
+    let mut out: Vec<TextDetection> = Vec::with_capacity(found.len());
+    'next: for t in found {
+        let d = &t.detection;
+        for o in &mut out {
+            let big = &mut o.detection;
+            let inside = big.rect.intersect(&d.rect) == Some(d.rect);
+            if inside && big.class.severity() <= d.class.severity() {
+                continue 'next;
+            }
+            if big.class == d.class && iou(&big.rect, &d.rect) > 0.5 {
+                big.rect = big.rect.union(&d.rect);
+                o.line_h = o.line_h.max(t.line_h);
+                continue 'next;
+            }
+        }
+        out.push(t);
+    }
     out
 }
 
@@ -467,6 +501,7 @@ pub fn text_hint_at<'a>(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use veilmask_core::ocr::detect_in_lines;
 
     const TEXT: &str = "key=AKIAIOSFODNN7EXAMPLE user=taro@example.com ip=10.0.0.1";
 
@@ -575,6 +610,18 @@ mod tests {
             && h.info.modes.contains(&mode(&e, "ai_upload"))
             && !h.info.modes.contains(&mode(&e, "log_analysis"))));
         assert!(open.iter().all(|h| h.rect.y > 100), "{open:?}");
+
+        // A new margin gives the same boxes as a new scan with it.
+        let wide = MapOptions::default().with_padding_percent(120);
+        let mut moved = hints.clone();
+        repad(&mut moved, wide);
+        assert_ne!(moved, hints);
+        let rects = |hs: &[ImageHint]| {
+            hs.iter()
+                .map(|h| h.rect)
+                .collect::<std::collections::HashSet<_>>()
+        };
+        assert_eq!(rects(&moved), rects(&image_hints(&e, &lines, wide)));
     }
 
     #[test]
