@@ -441,7 +441,7 @@ impl LiveMasker {
         self.publish(next, unsure, pass)
     }
 
-    fn publish(&mut self, next: Known, extra: Vec<Detection>, pass: Pass) -> MaskedFrame {
+    fn publish(&mut self, mut next: Known, extra: Vec<Detection>, pass: Pass) -> MaskedFrame {
         let mut detections = next.detections.clone();
         detections.extend(next.held.iter().map(|x| x.det.clone()));
         detections.extend(extra);
@@ -460,11 +460,29 @@ impl LiveMasker {
             style: ImageStyle::Solid,
         }));
         let mut image = next.frame.clone();
-        cut::paint(
-            &mut image,
-            &cut::cut_text(&next.frame, next.lines.iter().map(|l| l.bbox)),
-        );
+        let pieces = cut::cut_text(&next.frame, next.lines.iter().map(|l| l.bbox));
+        cut::paint(&mut image, &pieces);
         imaging::apply_masks_rgb(&mut image, &ops);
+        // A line that is cut off is easily misread. It is painted over now,
+        // and read again when more of it shows: do not keep its masks.
+        let cut: Vec<Rect> = (next.lines.iter())
+            .map(|l| l.bbox)
+            .filter(|l| {
+                let covers = |p: &Rect| {
+                    let rows = p.bottom().min(l.bottom()) - p.y.max(l.y);
+                    p.x < l.right() && p.right() > l.x && rows * 2 > l.h.min(p.h) as i32
+                };
+                pieces.iter().any(|(p, _)| covers(p))
+            })
+            .collect();
+        next.detections.retain(|d| {
+            let middle = d.rect.y + d.rect.h as i32 / 2;
+            !cut.iter().any(|l| {
+                (l.y..l.bottom()).contains(&middle)
+                    && d.rect.x < l.right()
+                    && d.rect.right() > l.x
+            })
+        });
         self.known = Some(next);
         MaskedFrame {
             image,
@@ -501,14 +519,15 @@ fn settle(prev: &RgbImage, cur: &mut RgbImage) -> bool {
                         return false;
                     }
                     let mut changed = false;
-                    for (a, b) in p.chunks_exact(3).zip(c.chunks_exact_mut(3)) {
+                    let (p, c) = (p.as_chunks::<3>().0, c.as_chunks_mut::<3>().0);
+                    for (a, b) in p.iter().zip(c) {
                         let d = a[0].abs_diff(b[0]) as u32
                             + a[1].abs_diff(b[1]) as u32
                             + a[2].abs_diff(b[2]) as u32;
                         if d > PIXEL_TOLERANCE {
                             changed = true;
                         } else if d > 0 {
-                            b.copy_from_slice(a);
+                            *b = *a;
                         }
                     }
                     changed
