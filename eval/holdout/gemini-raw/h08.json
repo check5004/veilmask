@@ -1,0 +1,1424 @@
+{
+ "screen_type": "hospital electronic medical record patient and appointment list",
+ "language": "ja",
+ "summary_ja": "病院の電子カルテ・予約管理画面であり、患者の氏名・フリガナ・生年月日・電話番号・保険証番号・カルテ番号・予約日時・担当医師名に加え、端末やサーバーのIPアドレスおよびログイン職員名が一覧表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    18,
+    36,
+    36,
+    106
+   ],
+   "text": "さくら総合病院",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "医療機関名であり、システム利用組織を特定できるため"
+  },
+  {
+   "box_2d": [
+    19,
+    646,
+    36,
+    748
+   ],
+   "text": "2025年05月14日(水) 10:24",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "操作日時を示すタイムスタンプであるため"
+  },
+  {
+   "box_2d": [
+    19,
+    788,
+    36,
+    841
+   ],
+   "text": "10.24.18.42",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "端末のIPアドレスであり内部ネットワーク構成を示すため"
+  },
+  {
+   "box_2d": [
+    14,
+    880,
+    41,
+    898
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン職員の姓に由来するイニシャルアバターであるため"
+  },
+  {
+   "box_2d": [
+    19,
+    938,
+    36,
+    979
+   ],
+   "text": "佐藤 花子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中の医療事務職員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    262,
+    398,
+    279,
+    450
+   ],
+   "text": "05/14/2025",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "予約日の検索条件として入力された日付であるため"
+  },
+  {
+   "box_2d": [
+    942,
+    43,
+    954,
+    85
+   ],
+   "text": "192.0.2.15",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "連携サーバーのIPアドレスであるため"
+  },
+  {
+   "box_2d": [
+    958,
+    49,
+    970,
+    82
+   ],
+   "text": "10:23:55",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "最終同期時刻を示すため"
+  },
+  {
+   "box_2d": [
+    365,
+    196,
+    381,
+    241
+   ],
+   "text": "PT-004821",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    356,
+    255,
+    372,
+    298
+   ],
+   "text": "伊藤 健二",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    374,
+    255,
+    388,
+    304
+   ],
+   "text": "イトウ ケンジ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    365,
+    336,
+    381,
+    416
+   ],
+   "text": "1978/04/12 (47歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    365,
+    431,
+    381,
+    491
+   ],
+   "text": "090-0000-1428",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    365,
+    506,
+    381,
+    598
+   ],
+   "text": "06130012 / 482-109",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    365,
+    614,
+    381,
+    695
+   ],
+   "text": "2025/05/14 09:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    365,
+    758,
+    381,
+    796
+   ],
+   "text": "山田 太郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    418,
+    196,
+    434,
+    241
+   ],
+   "text": "PT-005104",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    409,
+    255,
+    425,
+    298
+   ],
+   "text": "渡辺 麻衣",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    427,
+    255,
+    441,
+    304
+   ],
+   "text": "ワタナベ マイ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    418,
+    336,
+    434,
+    416
+   ],
+   "text": "1991/11/03 (33歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    418,
+    431,
+    434,
+    491
+   ],
+   "text": "080-0000-8831",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    418,
+    506,
+    434,
+    598
+   ],
+   "text": "01140089 / 119-042",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    418,
+    614,
+    434,
+    695
+   ],
+   "text": "2025/05/14 10:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    418,
+    758,
+    434,
+    796
+   ],
+   "text": "鈴木 一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    472,
+    196,
+    488,
+    241
+   ],
+   "text": "PT-003912",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    462,
+    255,
+    478,
+    298
+   ],
+   "text": "中村 義男",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    480,
+    255,
+    494,
+    308
+   ],
+   "text": "ナカムラ ヨシオ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    472,
+    336,
+    488,
+    416
+   ],
+   "text": "1955/02/19 (70歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    472,
+    431,
+    488,
+    486
+   ],
+   "text": "03-0000-4410",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    472,
+    506,
+    488,
+    598
+   ],
+   "text": "39130045 / 882-301",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    472,
+    614,
+    488,
+    695
+   ],
+   "text": "2025/05/14 10:15",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    472,
+    758,
+    488,
+    796
+   ],
+   "text": "田中 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    525,
+    196,
+    541,
+    241
+   ],
+   "text": "PT-006230",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    516,
+    255,
+    532,
+    306
+   ],
+   "text": "小林 さくら",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    534,
+    255,
+    548,
+    310
+   ],
+   "text": "コバヤシ サクラ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    525,
+    336,
+    541,
+    411
+   ],
+   "text": "2018/07/24 (6歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    525,
+    431,
+    541,
+    491
+   ],
+   "text": "090-0000-3392",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    525,
+    506,
+    541,
+    598
+   ],
+   "text": "06130012 / 901-774",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    525,
+    614,
+    541,
+    695
+   ],
+   "text": "2025/05/14 10:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    525,
+    749,
+    541,
+    787
+   ],
+   "text": "高橋 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    578,
+    196,
+    594,
+    241
+   ],
+   "text": "PT-002845",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    569,
+    255,
+    585,
+    298
+   ],
+   "text": "加藤 誠一",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    587,
+    255,
+    601,
+    308
+   ],
+   "text": "カトウ セイイチ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    578,
+    336,
+    594,
+    416
+   ],
+   "text": "1964/09/08 (60歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    578,
+    431,
+    594,
+    486
+   ],
+   "text": "03-0000-9120",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    578,
+    506,
+    594,
+    598
+   ],
+   "text": "01130021 / 330-512",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    578,
+    614,
+    594,
+    695
+   ],
+   "text": "2025/05/14 10:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    578,
+    758,
+    594,
+    796
+   ],
+   "text": "山田 太郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    632,
+    196,
+    648,
+    241
+   ],
+   "text": "PT-007119",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    622,
+    255,
+    638,
+    298
+   ],
+   "text": "吉田 優子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    640,
+    255,
+    654,
+    304
+   ],
+   "text": "ヨシダ ユウコ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    632,
+    336,
+    648,
+    416
+   ],
+   "text": "1986/01/30 (39歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    632,
+    431,
+    648,
+    491
+   ],
+   "text": "080-0000-5504",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    632,
+    506,
+    648,
+    598
+   ],
+   "text": "06140077 / 612-889",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    632,
+    614,
+    648,
+    695
+   ],
+   "text": "2025/05/14 10:45",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    632,
+    767,
+    648,
+    805
+   ],
+   "text": "鈴木 一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    685,
+    196,
+    701,
+    241
+   ],
+   "text": "PT-004408",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    675,
+    255,
+    691,
+    298
+   ],
+   "text": "松本 大輔",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    693,
+    255,
+    707,
+    316
+   ],
+   "text": "マツモト ダイスケ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    685,
+    336,
+    701,
+    416
+   ],
+   "text": "1995/05/17 (29歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    685,
+    431,
+    701,
+    491
+   ],
+   "text": "090-0000-7721",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    685,
+    506,
+    701,
+    598
+   ],
+   "text": "01130054 / 204-918",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    685,
+    614,
+    701,
+    695
+   ],
+   "text": "2025/05/14 11:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    685,
+    758,
+    701,
+    796
+   ],
+   "text": "田中 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    738,
+    196,
+    754,
+    241
+   ],
+   "text": "PT-005892",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    729,
+    255,
+    745,
+    298
+   ],
+   "text": "井上 千尋",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    747,
+    255,
+    761,
+    308
+   ],
+   "text": "イノウエ チヒロ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    738,
+    336,
+    754,
+    416
+   ],
+   "text": "1972/12/05 (52歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    738,
+    431,
+    754,
+    486
+   ],
+   "text": "03-0000-6033",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    738,
+    506,
+    754,
+    598
+   ],
+   "text": "06130098 / 773-102",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    738,
+    614,
+    754,
+    695
+   ],
+   "text": "2025/05/14 11:00",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    738,
+    758,
+    754,
+    796
+   ],
+   "text": "山田 太郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    791,
+    196,
+    807,
+    241
+   ],
+   "text": "PT-001934",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    782,
+    255,
+    798,
+    298
+   ],
+   "text": "木村 達也",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    800,
+    255,
+    814,
+    304
+   ],
+   "text": "キムラ タツヤ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    791,
+    336,
+    807,
+    416
+   ],
+   "text": "1950/08/22 (74歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    791,
+    431,
+    807,
+    486
+   ],
+   "text": "03-0000-2189",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    791,
+    506,
+    807,
+    598
+   ],
+   "text": "39130011 / 551-004",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    791,
+    614,
+    807,
+    695
+   ],
+   "text": "2025/05/14 11:15",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    791,
+    758,
+    807,
+    796
+   ],
+   "text": "鈴木 一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    844,
+    196,
+    860,
+    241
+   ],
+   "text": "PT-007450",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    835,
+    255,
+    851,
+    287
+   ],
+   "text": "林 美穂",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    853,
+    255,
+    867,
+    296
+   ],
+   "text": "ハヤシ ミホ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    844,
+    336,
+    860,
+    416
+   ],
+   "text": "1989/03/11 (36歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    844,
+    431,
+    860,
+    491
+   ],
+   "text": "080-0000-4012",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    844,
+    506,
+    860,
+    598
+   ],
+   "text": "01140033 / 849-221",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    844,
+    614,
+    860,
+    695
+   ],
+   "text": "2025/05/14 11:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    844,
+    749,
+    860,
+    787
+   ],
+   "text": "高橋 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  },
+  {
+   "box_2d": [
+    898,
+    196,
+    914,
+    241
+   ],
+   "text": "PT-006811",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "患者を特定するカルテ番号であるため"
+  },
+  {
+   "box_2d": [
+    888,
+    255,
+    904,
+    298
+   ],
+   "text": "清水 浩二",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    906,
+    255,
+    920,
+    304
+   ],
+   "text": "シミズ コウジ",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "患者の氏名（フリガナ）であるため"
+  },
+  {
+   "box_2d": [
+    898,
+    336,
+    914,
+    416
+   ],
+   "text": "1980/10/14 (44歳)",
+   "class": "personal",
+   "kind": "birth_date",
+   "confidence": "high",
+   "note_ja": "患者の生年月日および年齢であるため"
+  },
+  {
+   "box_2d": [
+    898,
+    431,
+    914,
+    491
+   ],
+   "text": "090-0000-9956",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "患者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    898,
+    506,
+    914,
+    598
+   ],
+   "text": "06130040 / 318-665",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の保険証番号（記号・番号）であるため"
+  },
+  {
+   "box_2d": [
+    898,
+    614,
+    914,
+    695
+   ],
+   "text": "2025/05/14 11:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "患者の予約日時であるため"
+  },
+  {
+   "box_2d": [
+    898,
+    767,
+    914,
+    805
+   ],
+   "text": "山田 太郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当医師の氏名であるため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    14,
+    41,
+    31
+   ],
+   "what": "hospital cross logo icon in top-left header"
+  },
+  {
+   "box_2d": [
+    20,
+    344,
+    34,
+    355
+   ],
+   "what": "magnifying glass icon in search bar"
+  },
+  {
+   "box_2d": [
+    18,
+    857,
+    37,
+    869
+   ],
+   "what": "notification bell icon"
+  },
+  {
+   "box_2d": [
+    108,
+    13,
+    123,
+    25
+   ],
+   "what": "dashboard grid icon in sidebar"
+  },
+  {
+   "box_2d": [
+    156,
+    13,
+    173,
+    26
+   ],
+   "what": "patients group icon in sidebar"
+  },
+  {
+   "box_2d": [
+    207,
+    13,
+    223,
+    26
+   ],
+   "what": "calendar icon in sidebar"
+  },
+  {
+   "box_2d": [
+    155,
+    326,
+    194,
+    352
+   ],
+   "what": "calendar icon in total appointments KPI card"
+  },
+  {
+   "box_2d": [
+    155,
+    533,
+    194,
+    560
+   ],
+   "what": "clock icon in waiting patients KPI card"
+  },
+  {
+   "box_2d": [
+    155,
+    740,
+    194,
+    767
+   ],
+   "what": "heartbeat pulse icon in consultation KPI card"
+  },
+  {
+   "box_2d": [
+    155,
+    948,
+    194,
+    974
+   ],
+   "what": "add user icon in first-visit KPI card"
+  },
+  {
+   "box_2d": [
+    80,
+    738,
+    97,
+    748
+   ],
+   "what": "download icon on CSV export button"
+  },
+  {
+   "box_2d": [
+    80,
+    811,
+    97,
+    822
+   ],
+   "what": "printer icon on print button"
+  },
+  {
+   "box_2d": [
+    261,
+    461,
+    276,
+    470
+   ],
+   "what": "calendar picker icon in date filter"
+  },
+  {
+   "box_2d": [
+    319,
+    14,
+    336,
+    25
+   ],
+   "what": "document icon in sidebar"
+  },
+  {
+   "box_2d": [
+    439,
+    13,
+    456,
+    26
+   ],
+   "what": "settings gear icon in sidebar"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012202-p3yFlGT2CCVnC1EqQWkc",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 15659,
+   "total_tokens": 18694,
+   "cost": 0.121995,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.121995,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.1174425
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7952,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 64.3,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

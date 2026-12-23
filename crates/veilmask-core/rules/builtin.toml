@@ -146,15 +146,69 @@ group = 1
 id = "url_credentials"
 name = "URL 内のパスワード"
 class = "secret"
-pattern = '''\b[a-zA-Z][a-zA-Z0-9+.\-]{1,20}://[^\s:/@"']{1,64}:([^\s@/"']{1,128})@'''
+pattern = '''\b[a-zA-Z][a-zA-Z0-9+.\-]{1,20}://([^\s:/@"']{1,64}:[^\s@/"']{1,128}|[A-Za-z0-9_\-]{16,})@'''
 group = 1
 
 [[rules]]
 id = "password_assignment"
 name = "パスワード・キーの代入"
 class = "secret"
-pattern = '''(?i)(?:pass(?:word|wd|phrase)?|pwd|secret|api[_\-]?key|apikey|access[_\-]?key|access[_\-]?token|auth[_\-]?token|refresh[_\-]?token|client[_\-]?secret|private[_\-]?key|パスワード|暗証番号)["']?\s*(?:[:=]|=>|：)\s*["']?([^\s"',;<>]{4,})'''
+pattern = '''(?i)(?:pass(?:word|wd|phrase)?|pwd|secret|api[_\-]?key|apikey|access[_\-]?key|access[_\-]?token|auth[_\-]?token|refresh[_\-]?token|client[_\-]?secret|private[_\-]?key|パス(?:ワ[ーｰ\-－一~]?ド|コ[ーｰ\-－一]?ド)|暗証番号)["']?\s*(?:[:=]|=>|：)\s*["']?([^\s"',;<>]{4,})'''
 group = 1
+
+[[rules]]
+id = "credential_pair"
+name = "ユーザー名 / パスワードの組"
+class = "secret"
+description = "「admin / Pass123 でログイン」のように、ログインの説明に書かれた ID とパスワード。"
+pattern = '[^\s/／]{3,}\s?[/／]\s?[^\s/／]{4,}\s?(?:で(?:ログイン|入れ|入って|サインイン|アクセス)|(?i:to log ?in|to sign ?in))'
+
+[[rules]]
+id = "secret_env_assignment"
+name = "シークレットらしい名前の変数への代入"
+class = "secret"
+description = "STRIPE_SECRET_KEY=… や \"api_token\": \"…\" のように、名前に KEY・TOKEN・SECRET などを含む設定値。"
+pattern = '''\b(?:[A-Z][A-Z0-9]*[_ ])*(?:SECRET|TOKEN|KEY|PASSWORD|PASSWD|PASS|PWD|DSN|CREDENTIALS?|AUTH|PRIVATE|SALT|SIGNATURE)(?:[_ ][A-Z0-9]+)*\s?=\s?["']?([^\s"'#]{2,}(?:\s[^\s"'=#]+){0,3})|(?i)"[\w\-]*(?:token|secret|key|password|passwd|pwd|auth|credential|dsn)[\w\-]*"\s?:\s?"([^"\s]{6,})"'''
+
+[[rules]]
+id = "prefixed_token"
+name = "接頭辞付きのトークン (sk_… / tok_… など)"
+class = "secret"
+pattern = '\b(?:sk|rk|pk|tok|tk|whsec|key|secret|token)_?(?:test_|live_|[a-z]{2,12}_)?[A-Za-z0-9]{12,}\b'
+validator = "mixed_alnum"
+
+[[rules]]
+id = "session_value"
+name = "セッション ID・クッキー・URL のキー"
+class = "secret"
+pattern = '''(?i)(?:\b|_)(?:sid|sess|sesion|session(?:_?id)?|jsessionid|phpsessid|connect\.sid|csrf(?:_?token)?|xsrf(?:_?token)?|api_?key|apikey|access_?token|auth_?token|token|sig|signature|secret|password|passwd|pwd)=([^\s;&"',]{6,})'''
+group = 1
+
+[[rules]]
+id = "passcode"
+name = "パスコード・暗証番号"
+class = "secret"
+pattern = '(?i)(?:パスコード|パス[コワ][ーｰ\-－一~]?ド|暗証番号|passcode|pass\s?code)\s?[:：=]?\s?([!-~]{4,})|(?i:\bpin)\s?[:：=]\s?([0-9]{4,8})'
+group = 1
+
+[[rules]]
+id = "credential_after_email"
+name = "メールアドレス / パスワード"
+class = "secret"
+pattern = '[A-Za-z0-9._%+\-]{1,64}@[A-Za-z0-9.\-]{1,253}\s?[/／]\s?([!-~]{6,})'
+group = 1
+
+[[rules]]
+id = "ssh_fingerprint"
+name = "SSH 鍵の指紋・ランダムアート"
+class = "secret"
+pattern = '\b(?:SHA256|SHA1|MD5):[A-Za-z0-9+/=:]{16,}|(?m)^\s*[|+][\s.oO=*BEX+S^@%&\-]{8,}[|+]\s*$|(?m)^\s*\+-+\[(?:RSA|DSA|ECDSA|ED25519|SHA256|MD5)[^\]]{0,12}\]-+\+\s*$'
+
+[[rules]]
+id = "totp_secret"
+name = "2 段階認証の秘密鍵 (Base32)"
+class = "secret"
+pattern = '\b(?:[A-Z2-7]{4}[\s\-]){3,}[A-Z2-7]{4}\b'
 
 [[rules]]
 id = "high_entropy_token"
@@ -230,8 +284,8 @@ validator = "honorific_name"
 id = "name_common_surname"
 name = "氏名 (よくある姓から推定)"
 class = "personal"
-description = "よくある姓で始まる 2〜6 文字の氏名。行頭・区切りの後にあるものだけ。"
-pattern = '(?m)(?:^|[\s　:：、,（(])((?:久保田|五十嵐|佐々木|大久保|小野寺|長谷川|三宅|三浦|上原|上田|上野|中井|中尾|中山|中島|中川|中村|中沢|中澤|中田|中西|中野|丸山|久保|井上|今井|今村|伊藤|佐藤|佐野|内山|内田|内藤|前川|前田|加藤|北原|北川|北村|千葉|原口|原田|及川|古川|古田|吉原|吉岡|吉川|吉村|吉田|吉野|和田|土屋|坂井|坂口|坂本|堀内|堀田|増田|大塚|大山|大島|大川|大森|大橋|大石|大竹|大西|大谷|大野|太田|奥村|宇野|安田|安藤|安達|宮下|宮内|宮原|宮崎|宮本|宮田|富田|小倉|小山|小島|小川|小松|小林|小池|小沢|小泉|小澤|小田|小西|小野|尾崎|山下|山中|山内|山口|山岸|山崎|山本|山根|山田|岡崎|岡本|岡田|岩崎|岩本|岩田|島田|川上|川口|川崎|川村|工藤|市川|平井|平山|平田|平野|後藤|成田|斉藤|斎藤|新井|新田|早川|星野|服部|望月|木下|木村|本田|本間|杉山|杉本|村上|村田|松下|松井|松尾|松岡|松本|松村|松永|松浦|松田|柴田|栗原|根本|桑原|桜井|森下|森川|森本|森田|植田|樋口|横井|横山|横田|橋本|檜山|櫻井|武田|武藤|水野|永井|永田|池田|沢田|河合|河野|浅野|浜田|清水|渡辺|渡邉|渡邊|渡部|澤田|濱田|熊谷|片山|片岡|田中|田口|田村|田辺|白石|矢野|石井|石原|石川|石橋|石田|福島|福田|秋山|竹内|竹田|篠原|米田|細川|若林|荒井|荒木|菅原|菅野|菊地|菊池|藤井|藤原|藤本|藤田|西尾|西山|西岡|西川|西村|西田|谷口|足立|近藤|遠藤|酒井|野中|野口|野村|野田|金井|金子|鈴木|鎌田|長田|関口|阿部|青山|青木|須田|須藤|飯田|馬場|高山|高木|高橋|高田|高野|髙橋|黒木|黒田|齊藤|齋藤)[\s　]?[\p{Han}々]{1,3}|(?:林|森|原|関|東|辻|堀|南|谷|楠|西|北|岡|島|泉|浅|結城)[\s　]+[\p{Han}々]{1,3})(?:$|[\s　、。,（(])'
+description = "よくある姓で始まる氏名 (名は漢字・ひらがな・カタカナ)、または姓だけ。行頭・区切り・「担当」などの後にあるものだけ。"
+pattern = '(?m)(?:^|[\s　:：、,（(「『【\[<>/|・]|担当者?|課|部|室|係|宛先|差出人|送信者|作成者|申請者|承認者|起票者|報告者|依頼者|氏名|名前)((?:久保田|五十嵐|佐々木|大久保|小野寺|長谷川|三宅|三浦|上原|上田|上野|中井|中尾|中山|中島|中川|中村|中沢|中澤|中田|中西|中野|丸山|久保|井上|今井|今村|伊藤|佐藤|佐野|内山|内田|内藤|前川|前田|加藤|北原|北川|北村|千葉|原口|原田|及川|古川|古田|吉原|吉岡|吉川|吉村|吉田|吉野|和田|土屋|坂井|坂口|坂本|堀内|堀田|増田|大塚|大山|大島|大川|大森|大橋|大石|大竹|大西|大谷|大野|太田|奥村|宇野|安田|安藤|安達|宮下|宮内|宮原|宮崎|宮本|宮田|富田|小倉|小山|小島|小川|小松|小林|小池|小沢|小泉|小澤|小田|小西|小野|尾崎|山下|山中|山内|山口|山岸|山崎|山本|山根|山田|岡崎|岡本|岡田|岩崎|岩本|岩田|島田|川上|川口|川崎|川村|工藤|市川|平井|平山|平田|平野|後藤|成田|斉藤|斎藤|新井|新田|早川|星野|服部|望月|木下|木村|本田|本間|杉山|杉本|村上|村田|松下|松井|松尾|松岡|松本|松村|松永|松浦|松田|柴田|栗原|根本|桑原|桜井|森下|森川|森本|森田|植田|樋口|横井|横山|横田|橋本|檜山|櫻井|武田|武藤|水野|永井|永田|池田|沢田|河合|河野|浅野|浜田|清水|渡辺|渡邉|渡邊|渡部|澤田|濱田|熊谷|片山|片岡|田中|田口|田村|田辺|白石|矢野|石井|石原|石川|石橋|石田|福島|福田|秋山|竹内|竹田|篠原|米田|細川|若林|荒井|荒木|菅原|菅野|菊地|菊池|藤井|藤原|藤本|藤田|西尾|西山|西岡|西川|西村|西田|谷口|足立|近藤|遠藤|酒井|野中|野口|野村|野田|金井|金子|鈴木|鎌田|長田|関口|阿部|青山|青木|須田|須藤|飯田|馬場|高山|高木|高橋|高田|高野|髙橋|黒木|黒田|齊藤|齋藤)(?:[\s　]?(?:[\p{Han}々]{1,3}|[\p{Hiragana}]{2,4}|[\p{Katakana}ー]{2,5}))?|(?:林|森|原|関|東|辻|堀|南|谷|楠|西|北|岡|島|泉|浅|結城)[\s　]+[\p{Han}々]{1,3})(?:$|[\s　、。,（()）」』】\]<＜@/|・\d]|です|でした|と申します|より|から|まで|の|が|は|に|へ|も|宛)'
 group = 1
 
 [[rules]]
@@ -268,6 +322,89 @@ class = "personal"
 fallback = true
 pattern = '(?:^|[^A-Za-z0-9._%+\-])(@[A-Za-z0-9_][A-Za-z0-9_.\-]{1,38})'
 group = 1
+
+[[rules]]
+id = "name_western"
+name = "氏名 (英語圏などのよくある名前から推定)"
+class = "personal"
+description = "よくある名 (英・仏・独・西・伊・露・日本語のローマ字など) に、大文字で始まる姓が続くもの。"
+pattern = '''\b(?:Aaron|Abigail|Adam|Adrian|Adriana|Agnes|Ahmed|Aiden|Aisha|Akiko|Akira|Alan|Albert|Alberto|Alejandro|Aleksandr|Alessandro|Alex|Alexa|Alexander|Alexandra|Alexandre|Alexei|Alexis|Alfred|Alfredo|Ali|Alice|Alicia|Alina|Alison|Allison|Amanda|Amelia|Amir|Amy|Ana|Anastasia|Anders|Andre|Andrea|Andreas|Andrei|Andrew|Andrzej|Andy|Angela|Angelika|Angelo|Anita|Ann|Anna|Anne|Annette|Anthony|Antoine|Anton|Antonio|Arjun|Arnaud|Arnold|Arthur|Astrid|Aurelien|Axel|Ayaka|Ayumi|Barbara|Bastian|Beatrice|Ben|Benjamin|Benoit|Bernard|Bernd|Bertrand|Beth|Bethany|Bianca|Birgit|Bob|Bobby|Boris|Brad|Bradley|Brandon|Brenda|Brennan|Brian|Bridget|Bruce|Bruno|Bryan|Caleb|Camille|Carl|Carla|Carlos|Carmen|Carol|Caroline|Carsten|Catherine|Cecile|Cedric|Celine|Charles|Charlotte|Chiara|Chihiro|Chloe|Chris|Christian|Christina|Christine|Christoph|Christophe|Christopher|Cindy|Claire|Clara|Claude|Claudia|Claudio|Colin|Connor|Craig|Cristina|Cynthia|Cyril|Daichi|Daiki|Daisuke|Damien|Dan|Daniel|Daniela|Daniele|Danielle|Dariusz|David|Deborah|Denis|Dennis|Derek|Diana|Diane|Diego|Dieter|Dimitri|Dmitri|Dmitry|Dominik|Dominique|Donald|Donna|Doris|Dorothy|Douglas|Dylan|Edward|Edwin|Eileen|Eleanor|Elena|Elias|Elif|Elisa|Elisabeth|Elizabeth|Ella|Ellen|Emi|Emil|Emily|Emma|Emmanuel|Enrico|Enrique|Eric|Erik|Erika|Ernst|Esther|Ethan|Eugene|Eva|Evan|Evelyn|Fabian|Fabien|Fabio|Fatima|Federico|Felix|Fernando|Filip|Florian|Francesca|Francesco|Francis|Francisco|Franck|Francois|Frank|Franz|Frederic|Frederick|Gabriel|Gabriela|Gabriele|Gareth|Gary|Gauthier|Georg|George|Gerald|Gerard|Gerhard|Giorgio|Giovanni|Giulia|Giuseppe|Gordon|Gregor|Gregory|Guillaume|Gunther|Gustavo|Hannah|Hans|Harald|Harold|Harry|Haruka|Haruki|Haruto|Hassan|Heather|Heinz|Helen|Helena|Helmut|Henrik|Henry|Herbert|Hikari|Hina|Hinata|Hiroki|Hiroko|Hiroshi|Hiroto|Hiroyuki|Hugo|Hugues|Ian|Ichiro|Igor|Ingrid|Irene|Isaac|Isabel|Isabella|Isabelle|Ivan|Jacob|Jacqueline|Jacques|Jakob|James|Jana|Jane|Janet|Janine|Jason|Javier|Jean|Jeff|Jeffrey|Jennifer|Jens|Jeremy|Jerome|Jessica|Jill|Jim|Jimmy|Joachim|Joan|Joanna|Joao|Joe|Joel|Johan|Johann|Johannes|John|Jonas|Jonathan|Jorge|Jose|Joseph|Josh|Joshua|Juan|Judith|Julia|Julian|Julie|Julien|Jurgen|Justin|Kai|Kaito|Kaori|Karen|Karin|Karina|Karl|Kate|Katharina|Katherine|Kathleen|Kathryn|Katie|Katrin|Kazuki|Kazuya|Keiko|Kenichi|Kenji|Kenta|Kevin|Kim|Kirill|Klaus|Koji|Konstantin|Kristina|Kumiko|Kurt|Kyle|Lars|Laura|Lauren|Laurent|Lea|Leon|Leonardo|Leonie|Lisa|Lorenzo|Louis|Louise|Luc|Luca|Lucas|Lucia|Lucy|Ludovic|Luis|Luisa|Lukas|Luke|Magnus|Makoto|Mami|Manuel|Marc|Marcel|Marco|Marcus|Marek|Margaret|Maria|Marie|Marina|Mario|Marion|Marius|Markus|Marta|Martin|Martina|Mary|Masahiro|Masaki|Masato|Mathias|Mathieu|Matteo|Matthew|Matthias|Maureen|Maurice|Maxime|Maximilian|Mayu|Megan|Megumi|Melanie|Melissa|Michael|Michel|Michele|Michelle|Miguel|Miho|Mika|Mikhail|Miki|Milan|Minato|Misaki|Mizuki|Mohamed|Mohammed|Momoka|Monica|Monika|Nadia|Nadine|Naoki|Naoko|Naomi|Natalia|Natalie|Nathalie|Nathan|Nicholas|Nicolas|Nicole|Niklas|Nikolai|Nils|Nina|Noah|Nora|Olaf|Oleg|Olga|Oliver|Olivia|Olivier|Omar|Oscar|Oskar|Owen|Pablo|Pamela|Paolo|Pascal|Patricia|Patrick|Paul|Paula|Paulo|Pavel|Pedro|Peter|Petra|Philip|Philipp|Philippe|Pierre|Piotr|Rachel|Rafael|Rainer|Ralf|Ralph|Ramon|Raphael|Rebecca|Reinhard|Remi|Rene|Ricardo|Richard|Riku|Rina|Robert|Roberto|Robin|Roger|Roland|Roman|Ronald|Rosa|Ruth|Ryan|Ryo|Ryota|Ryusei|Sabine|Sabrina|Sakura|Samantha|Samuel|Sandra|Sara|Sarah|Sascha|Satoshi|Sayaka|Scott|Sebastian|Sebastien|Sergei|Sergey|Sergio|Shinji|Shota|Shun|Simon|Simone|Sofia|Sophia|Sophie|Sota|Souta|Stefan|Stefanie|Stephan|Stephane|Stephanie|Stephen|Steve|Steven|Susan|Susanne|Sven|Sylvain|Sylvia|Sylvie|Taichi|Takashi|Takeshi|Takuma|Takumi|Takuya|Tanja|Taro|Tatsuya|Teresa|Tetsuya|Theo|Thierry|Thomas|Thorsten|Tim|Timo|Timothy|Tobias|Todd|Tom|Tomas|Tommy|Tomoko|Tomoya|Tony|Torsten|Tristan|Tsubasa|Ulrich|Ursula|Uwe|Valentin|Valentina|Valerie|Vanessa|Vera|Veronica|Veronika|Viktor|Vincent|Violet|Vladimir|Walter|Werner|Wilhelm|William|Wolfgang|Xavier|Yann|Yannick|Yoko|Yoshiko|Yosuke|Yui|Yuichi|Yuka|Yuki|Yuko|Yuma|Yumi|Yuri|Yusuf|Yusuke|Yuta|Yuto|Yves|Zoe)(?:\s[A-Z]\.)?\s(?:(?:Mc|Mac|O[’']|De|Di|Da|Le|La|Van|Von|van|von|de|da|di|le)\s?)?(?:\p{Lu}[\p{Ll}’'\-]{1,24}|\p{Lu}{2,24})(?:[\s\-]\p{Lu}[\p{Ll}’'\-]{1,24})?\b'''
+
+[[rules]]
+id = "name_after_greeting"
+name = "あいさつの後の名前"
+class = "personal"
+pattern = '(?:\b(?i:hi|hey|hello|dear|thanks|thank you|cheers|bonjour|salut|hallo|liebe|lieber|hola|ciao)),?\s(\p{Lu}[\p{Ll}]{1,20}(?:\s\p{Lu}[\p{Ll}]{1,20})?)\b'
+group = 1
+
+[[rules]]
+id = "name_after_role"
+name = "担当者などの後の氏名"
+class = "personal"
+pattern = '(?:担当者?|作成者|申請者|承認者|起票者|報告者|依頼者|差出人|送信者|受付者|対応者)(?:\s?[:：]\s?|\s)([\p{Han}々]{1,4}(?:[\s　]?[\p{Han}\p{Hiragana}\p{Katakana}々ー]{1,4})?)'
+group = 1
+
+[[rules]]
+id = "actor_before_verb"
+name = "操作したユーザー名 (〜 joined / commented など)"
+class = "personal"
+fallback = true
+description = "チャットや課題管理の通知で、動作の前に書かれるユーザー名。"
+pattern = '(?m)(?:^|,\s|;\s|and\s)[\s•●·]*(@?[\p{L}\p{N}_.\-]+(?:\s[\p{L}\p{N}_.\-]+){0,2}?)\s(?:joined|left|mentioned|added|commented|changed|invited|reacted|replied|shared|created|updated|assigned|closed|opened|merged|pushed|approved|requested|wants to merge|starred|forked|edited|deleted|removed|uploaded|sent|wrote|reviewed|resolved|reopened)\b'
+group = 1
+
+[[rules]]
+id = "user_at_host"
+name = "ユーザー名@ホスト名"
+class = "personal"
+fallback = true
+description = "端末のプロンプト (user@host) や DB のユーザー (root@localhost) など、ドメインのない @ 付きの名前。"
+pattern = '\b[A-Za-z_][A-Za-z0-9_.\-]{0,31}@[A-Za-z0-9][A-Za-z0-9\-]{0,62}(?:\.[A-Za-z0-9\-]{1,63})*\b'
+
+[[rules]]
+id = "handle_only_line"
+name = "ユーザー名らしい語だけの行 (okamoto-rena など)"
+class = "personal"
+fallback = true
+default_enabled = false
+pattern = '(?m)^[\s•●·□■@]*([a-z][a-z0-9]*(?:[._\-][a-z0-9]+)+)[\s]*$'
+group = 1
+
+[[rules]]
+id = "card_masked"
+name = "伏せ字のカード番号"
+class = "personal"
+pattern = '(?:[*•●xX＊]{2,4}[\s\-]?){2,3}[*•●xX＊]{0,4}[\s\-]?\d{4}\b|(?i:visa|master\s?card|amex|jcb|diners)\s?(?:末尾\s?)?[*•●＊]*\s?\d{4}\b'
+
+[[rules]]
+id = "bank_account_jp"
+name = "銀行口座 (日本)"
+class = "personal"
+pattern = '[\p{Han}\p{Katakana}\p{Hiragana}ー]{1,10}(?:銀行|信用金庫|信金|信用組合|労働金庫)\s?(?:[\p{Han}\p{Katakana}ー]{1,10}(?:支店|出張所|営業部))?\s?(?:[（(]?\s?店番\s?\d{3}\s?[)）]?)?\s?(?:(?:普通|当座|貯蓄)(?:預金)?\s?(?:口座\s?)?\d{6,8})?|(?:[\p{Han}\p{Katakana}ー]{1,10}支店\s?)?(?:普通|当座|貯蓄)(?:預金)?\s?(?:口座\s?)?\d{6,8}'
+
+[[rules]]
+id = "account_holder_kana"
+name = "口座名義 (カ）〇〇 など)"
+class = "personal"
+pattern = '(?:カ|ユ|ド|シャ|ザイ|イ|ガク)[)）]\s?[\p{Katakana}ー・\s]{2,24}|[\p{Katakana}ー]{2,24}\s?[(（](?:カ|ユ|ド)[)）]'
+
+[[rules]]
+id = "id_document_number"
+name = "保険証・免許証などの番号"
+class = "personal"
+pattern = '記号\s?[\d\-]{1,8}\s?番号\s?\d{1,10}|(?:免許証|保険証|保険者|被保険者|パスポート|旅券|在留カード|基礎年金|年金手帳|個人番号|マイナンバー)(?:番号)?\s?(?:末尾)?\s?[:：]?\s?([A-Za-z0-9\-]{3,})'
+
+[[rules]]
+id = "org_name_jp"
+name = "会社名・団体名 (日本)"
+class = "system"
+pattern = '(?:株式会社|有限会社|合同会社|合資会社|一般社団法人|一般財団法人|公益社団法人|公益財団法人|社会福祉法人|医療法人|学校法人|特定非営利活動法人|NPO法人)\s?[\p{Han}\p{Katakana}ーA-Za-z0-9・&＆[\p{Hiragana}--[のはがをにでとへもや]]]{1,20}|[\p{Han}\p{Katakana}ーA-Za-z0-9・&＆[\p{Hiragana}--[のはがをにでとへもや]]]{1,20}?(?:株式会社|有限会社|合同会社)|(?:\(株\)|（株）|㈱|\(有\)|（有）|㈲)\s?[\p{Han}\p{Katakana}ーA-Za-z0-9・]{1,20}|[\p{Han}\p{Katakana}ー]{1,12}(?:信用金庫|信用組合|銀行|農業協同組合)(?:\s?[\p{Han}\p{Katakana}ー]{1,10}支店)?'
+
+[[rules]]
+id = "org_name_en"
+name = "会社名 (Inc. / Ltd. / GmbH など)"
+class = "system"
+pattern = '\b(?:\p{Lu}[\p{L}\p{N}&.\-]*\s){0,4}\p{Lu}[\p{L}\p{N}&.\-]*,?\s(?:Inc\.?|LLC|L\.L\.C\.|Ltd\.?|Limited|Co\.,?\s?Ltd\.?|Corp\.?|Corporation|GmbH|AG|S\.A\.|SAS|SARL|S\.r\.l\.|K\.K\.|plc|PLC|Pty|B\.V\.|N\.V\.)(?:\b|$)'
 
 # ----------------------------------------------------------------- system ---
 
@@ -325,6 +462,21 @@ class = "system"
 fallback = true
 pattern = '(?i)\b(?:https?://|www\.)[^\s<>"]+|\b(?:[a-z0-9\-]+\.)+(?:com|net|org|jp|io|dev|app|ai|co|me|info|biz|cloud|xyz)(?:/[^\s<>"]*)|\.(?:com|net|org|jp|io|dev|app|ai)/[^\s<>"]+'
 
+[[rules]]
+id = "login_id"
+name = "ログイン ID・ユーザー名 (ID: 〜)"
+class = "system"
+pattern = '(?i)(?:^|[\s(（/|、,])(?:id|user(?:name)?|login|ユーザ[ーｰ\-－一]?(?:id|名)?|ログイン\s?id|アカウント(?:id|名)?)\s?[:：=]\s?([^\s,;、。()（）]{3,})'
+group = 1
+
+[[rules]]
+id = "file_path"
+name = "ファイルのパス"
+class = "system"
+fallback = true
+description = "ユーザー名や案件名が入りやすいフォルダーのパス。"
+pattern = '[A-Za-z]:\\(?:[^\\\n"<>|*?]+\\)*[^\\\n"<>|*?\s]*|\\\\[^\\\s]+(?:\\[^\\\n"<>|*?]+)*|(?:~|\.{1,2})?/(?:[\w.\-@]+/)+[\w.\-@]*|\b[\w\-]+(?:/[\w.\-]+)+\.[A-Za-z0-9]{1,6}\b|~/[\w.\-@/]*'
+
 # ------------------------------------------------------------------ infra ---
 
 [[rules]]
@@ -351,6 +503,14 @@ name = "社内ホスト名"
 class = "infra"
 pattern = '(?i)\b[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?)*\.(?:internal|local|corp|lan|intra|localdomain)\b'
 
+[[rules]]
+id = "domain_name"
+name = "ドメイン名・ホスト名"
+class = "infra"
+fallback = true
+default_enabled = false
+pattern = '(?i)\b(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+(?:com|net|org|edu|gov|mil|int|jp|io|dev|app|ai|co|me|info|biz|cloud|xyz|fm|tv|ly|de|fr|uk|us|eu|ca|au|cn|kr|tw|ru|nl|se|ch|it|es|example|test|invalid|localhost)\b'
+
 # ---------------------------------------------------------------- context ---
 
 [[rules]]
@@ -373,3 +533,18 @@ name = "金額・残高"
 class = "context"
 fallback = true
 pattern = '(?:[<>≦≧]\s?)?-?[¥￥$€£]\s?-?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?(?:円|ドル|万円|億円|USD|JPY|EUR|BTC|ETH)|\b\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:\s?pt)?'
+
+[[rules]]
+id = "file_name"
+name = "ファイル名"
+class = "context"
+fallback = true
+pattern = '(?i)[\w\-()（）\p{Han}\p{Katakana}\p{Hiragana}ー.]{1,60}\.(?:ts|tsx|js|jsx|mjs|json|py|rb|rs|go|java|kt|swift|cpp|cs|php|sql|sh|ps1|bat|ya?ml|toml|ini|cfg|conf|env|pem|key|crt|p12|pfx|kdbx|pdf|docx?|xlsx?|xlsm|pptx?|csv|tsv|txt|md|log|zip|7z|tar|gz|rar|png|jpe?g|gif|webp|svg|bmp|tiff?|mp4|mov|webm|avi|mkv|mp3|wav|html?|xml|bak|db|sqlite)\b\*?'
+
+[[rules]]
+id = "channel_name"
+name = "チャンネル名・タグ (#〜)"
+class = "context"
+fallback = true
+pattern = '(?:^|[\s(（+])(#\s?[\p{L}\p{N}_\-]{2,40})'
+group = 1

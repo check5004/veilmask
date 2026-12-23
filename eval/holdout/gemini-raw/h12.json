@@ -1,0 +1,1502 @@
+{
+ "screen_type": "school student roster management web application",
+ "language": "ja",
+ "summary_ja": "架空の学校の校務支援システムにおける生徒名簿画面で、学校名、担任教員名、生徒と保護者の氏名・電話番号・住所・学籍番号・アレルギー情報、および内部IPアドレスなどが含まれており、マスキングが必要。",
+ "regions": [
+  {
+   "box_2d": [
+    20,
+    32,
+    39,
+    98
+   ],
+   "text": "桜ヶ丘学園",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "学校・組織名であるため"
+  },
+  {
+   "box_2d": [
+    22,
+    412,
+    36,
+    470
+   ],
+   "text": "2026年度 1学期",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "対象年度・学期の時期情報であるため"
+  },
+  {
+   "box_2d": [
+    14,
+    899,
+    44,
+    918
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーの苗字の頭文字アイコンであるため"
+  },
+  {
+   "box_2d": [
+    16,
+    926,
+    30,
+    969
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中の教員の個人名であるため"
+  },
+  {
+   "box_2d": [
+    33,
+    926,
+    44,
+    986
+   ],
+   "text": "2年A組 担任 / 教諭",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "個人を特定し得る担当クラス・役職情報であるため"
+  },
+  {
+   "box_2d": [
+    105,
+    224,
+    126,
+    297
+   ],
+   "text": "2年A組 (42名)",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "表示対象クラスと在籍数の情報であるため"
+  },
+  {
+   "box_2d": [
+    183,
+    180,
+    206,
+    214
+   ],
+   "text": "42名",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "クラスの在籍人数であるため"
+  },
+  {
+   "box_2d": [
+    215,
+    180,
+    228,
+    261
+   ],
+   "text": "男子 21名 / 女子 21名",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "クラス内の男女別人数であるため"
+  },
+  {
+   "box_2d": [
+    183,
+    382,
+    206,
+    405
+   ],
+   "text": "8名",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "アレルギー登録者数であるため"
+  },
+  {
+   "box_2d": [
+    215,
+    382,
+    228,
+    469
+   ],
+   "text": "うちエピペン携行 2名",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "エピペン携行者の人数情報であるため"
+  },
+  {
+   "box_2d": [
+    183,
+    585,
+    206,
+    626
+   ],
+   "text": "100%",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "緊急連絡先の確認割合であるため"
+  },
+  {
+   "box_2d": [
+    215,
+    584,
+    228,
+    650
+   ],
+   "text": "全42世帯 確認完了",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "確認済み世帯数の情報であるため"
+  },
+  {
+   "box_2d": [
+    183,
+    787,
+    206,
+    809
+   ],
+   "text": "1名",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "本日の欠席・遅刻者数であるため"
+  },
+  {
+   "box_2d": [
+    215,
+    786,
+    228,
+    862
+   ],
+   "text": "欠席 1名 / 遅刻 0名",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "欠席・遅刻の内訳人数であるため"
+  },
+  {
+   "box_2d": [
+    275,
+    204,
+    289,
+    219
+   ],
+   "text": "2年",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "絞り込み条件の学年情報であるため"
+  },
+  {
+   "box_2d": [
+    275,
+    256,
+    289,
+    273
+   ],
+   "text": "A組",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "絞り込み条件の組情報であるため"
+  },
+  {
+   "box_2d": [
+    276,
+    916,
+    289,
+    984
+   ],
+   "text": "1~12件 / 全42件",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "登録生徒総数と表示件数であるため"
+  },
+  {
+   "box_2d": [
+    387,
+    207,
+    400,
+    257
+   ],
+   "text": "S2025-0201",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    380,
+    277,
+    407,
+    294
+   ],
+   "text": "青",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    379,
+    302,
+    392,
+    344
+   ],
+   "text": "青木 陽翔",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    396,
+    302,
+    407,
+    346
+   ],
+   "text": "あおき はると",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    387,
+    393,
+    400,
+    434
+   ],
+   "text": "青木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    387,
+    496,
+    400,
+    558
+   ],
+   "text": "090-0000-1101",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    387,
+    597,
+    400,
+    712
+   ],
+   "text": "東京都桜ヶ丘市若葉町 2-14-8",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    387,
+    761,
+    400,
+    840
+   ],
+   "text": "そば (重度・エピペン)",
+   "class": "personal",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "生徒個人に紐づくアレルギー・医療情報であるため"
+  },
+  {
+   "box_2d": [
+    440,
+    207,
+    452,
+    258
+   ],
+   "text": "S2025-0202",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    434,
+    277,
+    460,
+    294
+   ],
+   "text": "石",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    432,
+    302,
+    445,
+    344
+   ],
+   "text": "石井 結衣",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    449,
+    302,
+    461,
+    336
+   ],
+   "text": "いしい ゆい",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    440,
+    393,
+    453,
+    425
+   ],
+   "text": "石井 誠",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    440,
+    496,
+    452,
+    558
+   ],
+   "text": "080-0000-2204",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    440,
+    597,
+    453,
+    712
+   ],
+   "text": "東京都桜ヶ丘市緑が丘 1-5-12",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    493,
+    207,
+    505,
+    258
+   ],
+   "text": "S2025-0203",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    486,
+    277,
+    513,
+    294
+   ],
+   "text": "上",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    485,
+    302,
+    498,
+    335
+   ],
+   "text": "上野 蓮",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    502,
+    302,
+    513,
+    336
+   ],
+   "text": "うえの れん",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    493,
+    393,
+    505,
+    434
+   ],
+   "text": "上野 智子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    493,
+    496,
+    505,
+    558
+   ],
+   "text": "090-0000-3309",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    493,
+    597,
+    505,
+    720
+   ],
+   "text": "東京都桜ヶ丘市中央本町 4-8-20",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    493,
+    761,
+    506,
+    800
+   ],
+   "text": "卵・乳製品",
+   "class": "personal",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "生徒個人に紐づくアレルギー・医療情報であるため"
+  },
+  {
+   "box_2d": [
+    546,
+    207,
+    558,
+    258
+   ],
+   "text": "S2025-0204",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    539,
+    277,
+    566,
+    294
+   ],
+   "text": "遠",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    537,
+    302,
+    551,
+    335
+   ],
+   "text": "遠藤 凛",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    554,
+    302,
+    566,
+    345
+   ],
+   "text": "えんどう りん",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    546,
+    393,
+    558,
+    434
+   ],
+   "text": "遠藤 健一",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    546,
+    496,
+    558,
+    553
+   ],
+   "text": "03-0000-4412",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    546,
+    597,
+    558,
+    703
+   ],
+   "text": "東京都桜ヶ丘市南台 3-11-2",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    599,
+    207,
+    611,
+    258
+   ],
+   "text": "S2025-0205",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    592,
+    277,
+    619,
+    294
+   ],
+   "text": "岡",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    590,
+    302,
+    603,
+    344
+   ],
+   "text": "岡田 悠真",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    607,
+    302,
+    619,
+    345
+   ],
+   "text": "おかだ ゆうま",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    599,
+    393,
+    611,
+    434
+   ],
+   "text": "岡田 恵理",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    599,
+    496,
+    611,
+    558
+   ],
+   "text": "090-0000-5518",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    599,
+    597,
+    611,
+    720
+   ],
+   "text": "東京都桜ヶ丘市富士見町 5-2-19",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    599,
+    761,
+    611,
+    847
+   ],
+   "text": "花粉症 (スギ・ヒノキ)",
+   "class": "personal",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "生徒個人に紐づくアレルギー・医療情報であるため"
+  },
+  {
+   "box_2d": [
+    651,
+    207,
+    663,
+    258
+   ],
+   "text": "S2025-0206",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    645,
+    277,
+    672,
+    294
+   ],
+   "text": "川",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    643,
+    302,
+    656,
+    335
+   ],
+   "text": "川口 葵",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    660,
+    302,
+    672,
+    354
+   ],
+   "text": "かわぐち あおい",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    651,
+    393,
+    664,
+    434
+   ],
+   "text": "川口 浩二",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    651,
+    496,
+    663,
+    558
+   ],
+   "text": "080-0000-6621",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    651,
+    597,
+    664,
+    699
+   ],
+   "text": "東京都桜ヶ丘市旭町 2-9-4",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    704,
+    207,
+    716,
+    258
+   ],
+   "text": "S2025-0207",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    698,
+    277,
+    724,
+    294
+   ],
+   "text": "木",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    696,
+    302,
+    709,
+    335
+   ],
+   "text": "木村 湊",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    713,
+    302,
+    724,
+    346
+   ],
+   "text": "きむら みなと",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    704,
+    393,
+    716,
+    434
+   ],
+   "text": "木村 由紀",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    704,
+    496,
+    716,
+    558
+   ],
+   "text": "090-0000-7735",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    704,
+    597,
+    717,
+    712
+   ],
+   "text": "東京都桜ヶ丘市東が丘 1-18-6",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    704,
+    761,
+    717,
+    839
+   ],
+   "text": "甲殻類 (エビ・カニ)",
+   "class": "personal",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "生徒個人に紐づくアレルギー・医療情報であるため"
+  },
+  {
+   "box_2d": [
+    757,
+    207,
+    769,
+    258
+   ],
+   "text": "S2025-0208",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    750,
+    277,
+    777,
+    294
+   ],
+   "text": "小",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    749,
+    302,
+    762,
+    344
+   ],
+   "text": "小林 芽依",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    766,
+    302,
+    777,
+    345
+   ],
+   "text": "こばやし めい",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    757,
+    393,
+    769,
+    425
+   ],
+   "text": "小林 隆",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    757,
+    496,
+    769,
+    553
+   ],
+   "text": "03-0000-8840",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    757,
+    597,
+    769,
+    712
+   ],
+   "text": "東京都桜ヶ丘市桜並木 3-7-15",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    810,
+    207,
+    822,
+    258
+   ],
+   "text": "S2025-0209",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    803,
+    277,
+    830,
+    294
+   ],
+   "text": "斎",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    802,
+    302,
+    814,
+    335
+   ],
+   "text": "斎藤 樹",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    819,
+    302,
+    830,
+    353
+   ],
+   "text": "さいとう いつき",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    810,
+    393,
+    822,
+    443
+   ],
+   "text": "斎藤 真理子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    810,
+    496,
+    822,
+    558
+   ],
+   "text": "090-0000-9942",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    810,
+    597,
+    822,
+    703
+   ],
+   "text": "東京都桜ヶ丘市西町 6-1-10",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    810,
+    761,
+    822,
+    860
+   ],
+   "text": "ピーナッツ (重度・エピペン)",
+   "class": "personal",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "生徒個人に紐づくアレルギー・医療情報であるため"
+  },
+  {
+   "box_2d": [
+    863,
+    207,
+    875,
+    258
+   ],
+   "text": "S2025-0210",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "生徒を識別する学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    856,
+    277,
+    882,
+    294
+   ],
+   "text": "清",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    855,
+    302,
+    868,
+    344
+   ],
+   "text": "清水 咲良",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    871,
+    302,
+    883,
+    345
+   ],
+   "text": "しみず さくら",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "生徒の氏名のふりがなであるため"
+  },
+  {
+   "box_2d": [
+    863,
+    393,
+    875,
+    434
+   ],
+   "text": "清水 大輔",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    863,
+    496,
+    875,
+    558
+   ],
+   "text": "080-0000-1055",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    863,
+    597,
+    875,
+    712
+   ],
+   "text": "東京都桜ヶ丘市若葉町 4-12-3",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    913,
+    207,
+    918,
+    258
+   ],
+   "text": "S2025-0211",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "medium",
+   "note_ja": "下端で見切れている生徒の学籍番号であるため"
+  },
+  {
+   "box_2d": [
+    908,
+    277,
+    918,
+    294
+   ],
+   "text": "高",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "下端で見切れている生徒の苗字の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    907,
+    302,
+    918,
+    335
+   ],
+   "text": "高橋 陸",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "下端で見切れている生徒の氏名であるため"
+  },
+  {
+   "box_2d": [
+    914,
+    393,
+    918,
+    434
+   ],
+   "text": "高橋 直人",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "low",
+   "note_ja": "下端で見切れている保護者の氏名であるため"
+  },
+  {
+   "box_2d": [
+    914,
+    496,
+    918,
+    558
+   ],
+   "text": "090-0000-2166",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "low",
+   "note_ja": "下端で見切れている保護者の電話番号であるため"
+  },
+  {
+   "box_2d": [
+    914,
+    597,
+    918,
+    711
+   ],
+   "text": "東京都桜ヶ丘市緑が丘 2-3-8",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "low",
+   "note_ja": "下端で見切れている生徒・保護者の住所であるため"
+  },
+  {
+   "box_2d": [
+    911,
+    756,
+    918,
+    828
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "other",
+   "confidence": "low",
+   "note_ja": "下端で見切れている生徒のアレルギー情報であるため"
+  },
+  {
+   "box_2d": [
+    948,
+    179,
+    962,
+    267
+   ],
+   "text": "全42件中 1~12件を表示",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "登録生徒総数と表示件数であるため"
+  },
+  {
+   "box_2d": [
+    950,
+    46,
+    962,
+    114
+   ],
+   "text": "2026/05/14 08:42",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "最終同期の日時情報であるため"
+  },
+  {
+   "box_2d": [
+    969,
+    42,
+    981,
+    79
+   ],
+   "text": "192.0.2.10",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "接続先サーバーのIPアドレスであるため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    14,
+    44,
+    30
+   ],
+   "what": "graduation cap application logo icon in header"
+  },
+  {
+   "box_2d": [
+    19,
+    197,
+    38,
+    221
+   ],
+   "what": "software version badge v4.2"
+  },
+  {
+   "box_2d": [
+    21,
+    398,
+    37,
+    408
+   ],
+   "what": "calendar icon in term selector"
+  },
+  {
+   "box_2d": [
+    22,
+    661,
+    37,
+    670
+   ],
+   "what": "magnifying glass search icon in header"
+  },
+  {
+   "box_2d": [
+    21,
+    868,
+    37,
+    878
+   ],
+   "what": "notification bell icon in header"
+  },
+  {
+   "box_2d": [
+    117,
+    15,
+    134,
+    24
+   ],
+   "what": "dashboard grid icon in sidebar"
+  },
+  {
+   "box_2d": [
+    160,
+    14,
+    177,
+    25
+   ],
+   "what": "users icon for student roster menu"
+  },
+  {
+   "box_2d": [
+    286,
+    126,
+    305,
+    138
+   ],
+   "what": "red notification count badge 3 in sidebar"
+  },
+  {
+   "box_2d": [
+    180,
+    329,
+    211,
+    349
+   ],
+   "what": "blue person icon in summary card"
+  },
+  {
+   "box_2d": [
+    180,
+    531,
+    211,
+    552
+   ],
+   "what": "red warning triangle icon in allergy card"
+  },
+  {
+   "box_2d": [
+    180,
+    734,
+    211,
+    754
+   ],
+   "what": "green checkmark icon in confirmation card"
+  },
+  {
+   "box_2d": [
+    180,
+    936,
+    211,
+    956
+   ],
+   "what": "yellow clock icon in attendance card"
+  },
+  {
+   "box_2d": [
+    94,
+    725,
+    132,
+    822
+   ],
+   "what": "CSV export button with download icon"
+  },
+  {
+   "box_2d": [
+    94,
+    830,
+    132,
+    895
+   ],
+   "what": "print roster button with printer icon"
+  },
+  {
+   "box_2d": [
+    94,
+    902,
+    132,
+    984
+   ],
+   "what": "add new student primary action button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012432-EpbXykx5vOCdprjC5AKg",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 14980,
+   "total_tokens": 18015,
+   "cost": 0.1169025,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1169025,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.11235
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5082,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 50.2,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

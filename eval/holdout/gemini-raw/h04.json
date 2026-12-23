@@ -1,0 +1,1242 @@
+{
+ "screen_type": "team chat application channel view",
+ "language": "en",
+ "summary_ja": "企業向けチャットツールの画面であり、開発者の氏名・メールアドレス・電話番号に加え、ステージング環境のデータベース接続文字列（パスワード含む）、APIキー、内部IPアドレス・ポート番号などの機密情報が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    338,
+    29,
+    401
+   ],
+   "text": "Kestrel Systems",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "組織・ワークスペース名が含まれているためマスクが必要"
+  },
+  {
+   "box_2d": [
+    9,
+    973,
+    35,
+    991
+   ],
+   "text": "MV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログインユーザーのイニシャルアバターであるため"
+  },
+  {
+   "box_2d": [
+    63,
+    49,
+    82,
+    134
+   ],
+   "text": "Kestrel Systems",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "組織・ワークスペース名が表示されているため"
+  },
+  {
+   "box_2d": [
+    293,
+    49,
+    310,
+    121
+   ],
+   "text": "# engineering",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内のチャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    325,
+    49,
+    340,
+    132
+   ],
+   "text": "# backend-infra",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内の内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    358,
+    49,
+    373,
+    109
+   ],
+   "text": "# incidents",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内の内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    391,
+    49,
+    408,
+    125
+   ],
+   "text": "# deployments",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内の内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    424,
+    49,
+    441,
+    126
+   ],
+   "text": "# product-sync",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内の内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    528,
+    50,
+    549,
+    63
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    531,
+    69,
+    546,
+    121
+   ],
+   "text": "Sarah Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名が表示されているため"
+  },
+  {
+   "box_2d": [
+    560,
+    50,
+    581,
+    63
+   ],
+   "text": "MV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    564,
+    69,
+    579,
+    132
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名が表示されているため"
+  },
+  {
+   "box_2d": [
+    593,
+    50,
+    614,
+    63
+   ],
+   "text": "PP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    597,
+    69,
+    614,
+    121
+   ],
+   "text": "Priya Patel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名が表示されているため"
+  },
+  {
+   "box_2d": [
+    626,
+    50,
+    647,
+    63
+   ],
+   "text": "DK",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    630,
+    69,
+    645,
+    117
+   ],
+   "text": "David Kim",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名が表示されているため"
+  },
+  {
+   "box_2d": [
+    659,
+    50,
+    680,
+    63
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    663,
+    69,
+    678,
+    133
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名が表示されているため"
+  },
+  {
+   "box_2d": [
+    691,
+    50,
+    712,
+    63
+   ],
+   "text": "AR",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    695,
+    69,
+    710,
+    120
+   ],
+   "text": "Alex Rivera",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名が表示されているため"
+  },
+  {
+   "box_2d": [
+    63,
+    232,
+    81,
+    312
+   ],
+   "text": "# backend-infra",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内の内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    64,
+    331,
+    80,
+    581
+   ],
+   "text": "Staging DB migrations, API gateways & telemetry | On-call: ...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "内部の運用内容を示すチャンネルトピック"
+  },
+  {
+   "box_2d": [
+    128,
+    466,
+    143,
+    534
+   ],
+   "text": "Today, October 24",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "会話の日付を示す情報"
+  },
+  {
+   "box_2d": [
+    174,
+    224,
+    211,
+    248
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    175,
+    259,
+    191,
+    317
+   ],
+   "text": "Sarah Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の氏名"
+  },
+  {
+   "box_2d": [
+    175,
+    323,
+    194,
+    360
+   ],
+   "text": "Staff Infra",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "投稿者の役職・肩書き"
+  },
+  {
+   "box_2d": [
+    178,
+    366,
+    191,
+    401
+   ],
+   "text": "10:14 AM",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "投稿時刻"
+  },
+  {
+   "box_2d": [
+    200,
+    259,
+    216,
+    694
+   ],
+   "text": "Morning team — the staging Postgres cluster finished upgrading to 16.4. PgBouncer is routing traffic on",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "内部インフラ構成に言及したユーザー投稿本文"
+  },
+  {
+   "box_2d": [
+    222,
+    260,
+    243,
+    344
+   ],
+   "text": "10.42.8.19:5432",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "内部IPアドレスとポート番号"
+  },
+  {
+   "box_2d": [
+    225,
+    345,
+    240,
+    586
+   ],
+   "text": ". Let me know if the worker pods reconnect cleanly.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    268,
+    224,
+    306,
+    248
+   ],
+   "text": "MV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    269,
+    259,
+    285,
+    329
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の氏名"
+  },
+  {
+   "box_2d": [
+    272,
+    334,
+    285,
+    369
+   ],
+   "text": "10:16 AM",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "投稿時刻"
+  },
+  {
+   "box_2d": [
+    294,
+    259,
+    311,
+    320
+   ],
+   "text": "@Sarah Chen",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "個人のメンション名"
+  },
+  {
+   "box_2d": [
+    294,
+    321,
+    311,
+    740
+   ],
+   "text": "I'm testing the billing-sync worker locally against staging right now. Can you drop the updated",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "内部サービス名を含むユーザー投稿本文"
+  },
+  {
+   "box_2d": [
+    319,
+    259,
+    335,
+    622
+   ],
+   "text": "staging DB connection string and the telemetry ingest API key?",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    363,
+    224,
+    401,
+    248
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    363,
+    259,
+    380,
+    317
+   ],
+   "text": "Sarah Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の氏名"
+  },
+  {
+   "box_2d": [
+    363,
+    323,
+    383,
+    360
+   ],
+   "text": "Staff Infra",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "投稿者の役職・肩書き"
+  },
+  {
+   "box_2d": [
+    366,
+    366,
+    379,
+    401
+   ],
+   "text": "10:18 AM",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "投稿時刻"
+  },
+  {
+   "box_2d": [
+    389,
+    259,
+    405,
+    743
+   ],
+   "text": "Sure, here are the temporary staging credentials. Please rotate the API key in Vault once you finish the migration",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    413,
+    259,
+    427,
+    281
+   ],
+   "text": "test:",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    451,
+    344,
+    466,
+    718
+   ],
+   "text": "postgres://kestrel_svc:x9K2mP8qL4vR7nW1@10.42.8.19:5432/kestrel_staging?",
+   "class": "secret",
+   "kind": "credential_url",
+   "confidence": "high",
+   "note_ja": "ユーザー名・パスワード・内部IPを含むデータベース接続URL"
+  },
+  {
+   "box_2d": [
+    472,
+    267,
+    487,
+    355
+   ],
+   "text": "sslmode=require",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "データベース接続設定パラメータ"
+  },
+  {
+   "box_2d": [
+    492,
+    376,
+    507,
+    578
+   ],
+   "text": "kst_live_8849a1c3f02b7e91d4402a99c1e7b304",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "テレメトリAPIキーの秘密値"
+  },
+  {
+   "box_2d": [
+    580,
+    224,
+    617,
+    248
+   ],
+   "text": "PP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    580,
+    259,
+    597,
+    314
+   ],
+   "text": "Priya Patel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の氏名"
+  },
+  {
+   "box_2d": [
+    580,
+    321,
+    599,
+    357
+   ],
+   "text": "Security",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "投稿者の部署・役職"
+  },
+  {
+   "box_2d": [
+    583,
+    363,
+    596,
+    398
+   ],
+   "text": "10:21 AM",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "投稿時刻"
+  },
+  {
+   "box_2d": [
+    606,
+    259,
+    622,
+    767
+   ],
+   "text": "Friendly reminder not to paste raw connection strings or keys in public channels even for staging. You can pull",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    630,
+    259,
+    646,
+    480
+   ],
+   "text": "them directly from our internal Vault endpoint at",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    627,
+    483,
+    649,
+    687
+   ],
+   "text": "http://192.0.2.45:8200/v1/secret/staging",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "内部VaultサーバーのIPアドレス・ポート番号・パス"
+  },
+  {
+   "box_2d": [
+    674,
+    224,
+    712,
+    248
+   ],
+   "text": "MV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    675,
+    259,
+    691,
+    329
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の氏名"
+  },
+  {
+   "box_2d": [
+    678,
+    334,
+    691,
+    369
+   ],
+   "text": "10:23 AM",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "投稿時刻"
+  },
+  {
+   "box_2d": [
+    700,
+    259,
+    716,
+    313
+   ],
+   "text": "Good catch",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    700,
+    315,
+    716,
+    376
+   ],
+   "text": "@Priya Patel",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "個人のメンション名"
+  },
+  {
+   "box_2d": [
+    700,
+    378,
+    716,
+    540
+   ],
+   "text": "— worker migration passed. Rotating",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    698,
+    541,
+    719,
+    630
+   ],
+   "text": "kst_live_8849...",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "APIキーの一部（プレフィックス）が含まれているため"
+  },
+  {
+   "box_2d": [
+    700,
+    632,
+    716,
+    755
+   ],
+   "text": "in Vault now and deleting the",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    724,
+    259,
+    738,
+    281
+   ],
+   "text": "local",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    722,
+    284,
+    744,
+    314
+   ],
+   "text": ".env",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "環境変数ファイル名"
+  },
+  {
+   "box_2d": [
+    724,
+    317,
+    740,
+    344
+   ],
+   "text": "copy.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる投稿本文"
+  },
+  {
+   "box_2d": [
+    144,
+    803,
+    159,
+    874
+   ],
+   "text": "Coordination for",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "チャンネル詳細の説明文"
+  },
+  {
+   "box_2d": [
+    144,
+    876,
+    159,
+    938
+   ],
+   "text": "Kestrel Systems",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "組織・会社名が含まれているため"
+  },
+  {
+   "box_2d": [
+    144,
+    940,
+    159,
+    974
+   ],
+   "text": "backend",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "チャンネル詳細の説明文"
+  },
+  {
+   "box_2d": [
+    164,
+    803,
+    179,
+    956
+   ],
+   "text": "services, Postgres clusters, and Vault",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "チャンネル詳細の説明文"
+  },
+  {
+   "box_2d": [
+    184,
+    803,
+    198,
+    836
+   ],
+   "text": "secrets.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "チャンネル詳細の説明文"
+  },
+  {
+   "box_2d": [
+    216,
+    840,
+    231,
+    936
+   ],
+   "text": "marcus@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "オンコール担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    234,
+    835,
+    249,
+    899
+   ],
+   "text": "+1 (555) 014-0000",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "オンコール担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    331,
+    811,
+    346,
+    916
+   ],
+   "text": "Staging Vault Endpoint",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ピン留めメッセージのタイトル"
+  },
+  {
+   "box_2d": [
+    354,
+    811,
+    369,
+    902
+   ],
+   "text": "http://192.0.2.45:8200",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "内部VaultサーバーのIPアドレスとポート番号"
+  },
+  {
+   "box_2d": [
+    398,
+    811,
+    413,
+    895
+   ],
+   "text": "DB Rotation Policy",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ピン留めメッセージのタイトル"
+  },
+  {
+   "box_2d": [
+    421,
+    811,
+    435,
+    941
+   ],
+   "text": "Rotate staging tokens every 24h",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "運用ポリシーに関する説明文"
+  },
+  {
+   "box_2d": [
+    519,
+    803,
+    541,
+    817
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    524,
+    822,
+    537,
+    874
+   ],
+   "text": "Sarah Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メンバーの氏名"
+  },
+  {
+   "box_2d": [
+    551,
+    803,
+    573,
+    817
+   ],
+   "text": "MV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    556,
+    822,
+    569,
+    885
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メンバーの氏名"
+  },
+  {
+   "box_2d": [
+    583,
+    803,
+    605,
+    817
+   ],
+   "text": "PP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    588,
+    822,
+    603,
+    873
+   ],
+   "text": "Priya Patel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メンバーの氏名"
+  },
+  {
+   "box_2d": [
+    616,
+    803,
+    637,
+    817
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名に基づくイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    620,
+    822,
+    633,
+    886
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メンバーの氏名"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    12,
+    14,
+    30,
+    64
+   ],
+   "what": "Top-left navigation back, forward, and history clock icons"
+  },
+  {
+   "box_2d": [
+    13,
+    948,
+    30,
+    960
+   ],
+   "what": "Top-right help question mark icon"
+  },
+  {
+   "box_2d": [
+    56,
+    5,
+    100,
+    33
+   ],
+   "what": "Workspace switcher icon KS"
+  },
+  {
+   "box_2d": [
+    113,
+    7,
+    150,
+    31
+   ],
+   "what": "Workspace switcher icon QA"
+  },
+  {
+   "box_2d": [
+    166,
+    7,
+    203,
+    31
+   ],
+   "what": "Workspace switcher icon OP"
+  },
+  {
+   "box_2d": [
+    220,
+    7,
+    256,
+    31
+   ],
+   "what": "Add workspace plus button"
+  },
+  {
+   "box_2d": [
+    55,
+    180,
+    88,
+    201
+   ],
+   "what": "Compose new message icon button"
+  },
+  {
+   "box_2d": [
+    119,
+    49,
+    202,
+    61
+   ],
+   "what": "Sidebar menu icons for Threads, Mentions, and Saved items"
+  },
+  {
+   "box_2d": [
+    152,
+    188,
+    169,
+    201
+   ],
+   "what": "Unread notification count badge 3"
+  },
+  {
+   "box_2d": [
+    290,
+    188,
+    308,
+    201
+   ],
+   "what": "Unread notification count badge 5"
+  },
+  {
+   "box_2d": [
+    355,
+    188,
+    374,
+    201
+   ],
+   "what": "Unread notification count badge 1"
+  },
+  {
+   "box_2d": [
+    58,
+    717,
+    86,
+    777
+   ],
+   "what": "Channel member count icon and info button"
+  },
+  {
+   "box_2d": [
+    528,
+    259,
+    554,
+    321
+   ],
+   "what": "Emoji reaction badges"
+  },
+  {
+   "box_2d": [
+    865,
+    232,
+    889,
+    297
+   ],
+   "what": "Message composer text formatting toolbar icons"
+  },
+  {
+   "box_2d": [
+    947,
+    725,
+    975,
+    771
+   ],
+   "what": "Send button with paper-plane icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798011949-XBK4UJ2l1Gl4FkkCccGw",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 16516,
+   "total_tokens": 19551,
+   "cost": 0.1284225,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1284225,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.12387
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 8643,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 80.8,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

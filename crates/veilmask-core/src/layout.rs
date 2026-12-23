@@ -45,6 +45,9 @@ const NAME_RULES: &[&str] = &[
     "name_with_honorific",
     "name_common_surname",
     "name_spaced_line",
+    "name_western",
+    "name_after_greeting",
+    "name_after_role",
 ];
 const HONORIFICS: &[&str] = &["さま", "さん", "くん", "様", "樣", "殿", "氏", "君"];
 
@@ -91,7 +94,75 @@ pub fn layout_hits(
         let n = names(lines, &so_far);
         so_far.extend(n.iter().cloned());
         out.extend(n);
-        out.extend(split_names(lines, &so_far));
+        let s = split_names(lines, &so_far);
+        so_far.extend(s.iter().cloned());
+        out.extend(s);
+    }
+    if scanner.masks_class(Class::Context) {
+        out.extend(message_blocks(lines, &geo, &so_far));
+    }
+    out
+}
+
+/// Rules whose findings say who wrote something.
+fn is_sender(x: &LineHit) -> bool {
+    x.class == Class::Personal
+        && !ADDRESS_RULES.contains(&x.rule_id.as_ref())
+        && !matches!(
+            x.rule_id.as_ref(),
+            "phone_jp"
+                | "phone_intl"
+                | "credit_card"
+                | "card_last4"
+                | "card_masked"
+                | "bank_account_jp"
+        )
+}
+
+fn is_when(x: &LineHit) -> bool {
+    matches!(x.rule_id.as_ref(), "time" | "date")
+}
+
+/// Messages under a "who and when" header: in chats, mail lists and comment
+/// threads a line with a name and a time heads the text that person wrote.
+/// The text below it, up to the next header, is masked.
+fn message_blocks(lines: &[OcrLine], geo: &Geo, hits: &[LineHit]) -> Vec<LineHit> {
+    let n = lines.len();
+    let mut sender = vec![false; n];
+    let mut when = vec![false; n];
+    for x in hits {
+        sender[x.line] |= is_sender(x);
+        when[x.line] |= is_when(x);
+    }
+    // A header: a sender with a time on the same line or on the same row
+    // close to its right.
+    let header: Vec<bool> = (0..n)
+        .map(|i| {
+            sender[i]
+                && (when[i]
+                    || (0..n).any(|j| {
+                        j != i
+                            && when[j]
+                            && same_row(&lines[i], &lines[j])
+                            && lines[j].bbox.x >= lines[i].bbox.x
+                            && lines[j].bbox.x - lines[i].bbox.right() <= h(&lines[i]) * 40
+                    }))
+        })
+        .collect();
+    let mut out = Vec::new();
+    for i in (0..n).filter(|&i| header[i]) {
+        for j in walk_block(lines, geo, i, 30) {
+            if header[j] {
+                break;
+            }
+            out.push(LineHit::whole(
+                j,
+                lines,
+                Class::Context,
+                "message_text",
+                "名前と時刻の下のメッセージ",
+            ));
+        }
     }
     out
 }
@@ -242,6 +313,35 @@ fn walk_tight(lines: &[OcrLine], geo: &Geo, start: usize, down: bool, max: usize
     out
 }
 
+/// Lines of a block of text below `start`: left-aligned with it and with
+/// gaps of up to about one line, so paragraphs of one message stay together.
+fn walk_block(lines: &[OcrLine], geo: &Geo, start: usize, max: usize) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut cur = start;
+    while out.len() < max {
+        let c = &lines[cur];
+        let next = geo
+            .by_y
+            .iter()
+            .copied()
+            .filter(|&j| j != cur && j != start && !out.contains(&j))
+            .filter(|&j| {
+                let b = &lines[j];
+                let g = gap_below(c, b);
+                g >= -h(c) / 2 && g <= h(c).max(h(b)) * 6 / 5 && left_aligned(&lines[start], b)
+            })
+            .min_by_key(|&j| gap_below(c, &lines[j]));
+        match next {
+            Some(j) => {
+                out.push(j);
+                cur = j;
+            }
+            None => break,
+        }
+    }
+    out
+}
+
 /// Labels whose value is sensitive, with the class of the value.
 const LABELS: &[(&str, Class)] = &[
     ("氏名", Class::Personal),
@@ -293,6 +393,28 @@ const LABELS: &[(&str, Class)] = &[
     ("key", Class::System),
     ("key name", Class::System),
     ("キー名", Class::System),
+    ("担当", Class::Personal),
+    ("作成者", Class::Personal),
+    ("申請者", Class::Personal),
+    ("報告者", Class::Personal),
+    ("差出人", Class::Personal),
+    ("送信者", Class::Personal),
+    ("会社名", Class::System),
+    ("企業名", Class::System),
+    ("法人名", Class::System),
+    ("勤務先", Class::System),
+    ("取引先", Class::System),
+    ("顧客名", Class::System),
+    ("所属", Class::System),
+    ("部署", Class::System),
+    ("ログインid", Class::System),
+    ("件名", Class::Context),
+    ("from", Class::Personal),
+    ("to", Class::Personal),
+    ("cc", Class::Personal),
+    ("sender", Class::Personal),
+    ("recipient", Class::Personal),
+    ("subject", Class::Context),
     ("パスワード", Class::Secret),
     ("暗証番号", Class::Secret),
     ("apiキー", Class::Secret),
@@ -302,6 +424,46 @@ const LABELS: &[(&str, Class)] = &[
     ("password", Class::Secret),
     ("pin", Class::Secret),
 ];
+
+/// Labels that are also ordinary words or menu items ("To", "User",
+/// "Server"): they only count as labels when followed by a colon.
+const COLON_LABELS: &[(&str, Class)] = &[
+    ("assignee", Class::Personal),
+    ("reporter", Class::Personal),
+    ("owner", Class::Personal),
+    ("author", Class::Personal),
+    ("contact", Class::Personal),
+    ("company", Class::System),
+    ("organization", Class::System),
+    ("organisation", Class::System),
+    ("user", Class::System),
+    ("ユーザ", Class::System),
+    ("ユーザー", Class::System),
+    ("server", Class::Infra),
+    ("host", Class::Infra),
+    ("hostname", Class::Infra),
+    ("host name", Class::Infra),
+    ("サーバ", Class::Infra),
+    ("サーバー", Class::Infra),
+    ("サーバ名", Class::Infra),
+    ("サーバー名", Class::Infra),
+    ("ホスト", Class::Infra),
+    ("ホスト名", Class::Infra),
+    ("database", Class::Infra),
+    ("データベース", Class::Infra),
+];
+
+/// A label from `COLON_LABELS` at the start of `text`, followed by a colon:
+/// its class and the byte length up to and including the colon.
+fn colon_label(text: &str) -> Option<(Class, usize)> {
+    let t = text.trim_start();
+    let lead = text.len() - t.len();
+    let colon = t.find([':', '：'])?;
+    let n = normalize_label(&t[..colon]);
+    let (_, c) = COLON_LABELS.iter().find(|(l, _)| *l == n)?;
+    let after = colon + t[colon..].chars().next()?.len_utf8();
+    Some((*c, lead + after))
+}
 
 /// Section headings that introduce personal details.
 const SECTION_PREFIXES: &[&str] = &[
@@ -315,7 +477,20 @@ const SECTION_PREFIXES: &[&str] = &[
 ];
 
 fn normalize_label(s: &str) -> String {
-    s.trim()
+    // The OCR often reads the long vowel mark "ー" as a hyphen or "一".
+    let mut fixed = String::with_capacity(s.len());
+    let mut prev = ' ';
+    for c in s.chars() {
+        let c = if matches!(c, '-' | '－' | '一' | 'ｰ' | '—' | '―') && is_kana(prev) {
+            'ー'
+        } else {
+            c
+        };
+        fixed.push(c);
+        prev = c;
+    }
+    fixed
+        .trim()
         .trim_end_matches(|c: char| {
             matches!(c, ':' | '：' | '*' | '＊' | '※' | ' ' | '　') || c == '必' || c == '須'
         })
@@ -332,6 +507,10 @@ fn label_class(text: &str) -> Option<(Class, usize)> {
     let chars = n.chars().count();
     if let Some((_, c)) = LABELS.iter().find(|(l, _)| *l == n) {
         return Some((*c, text.len()));
+    }
+    if let Some((c, len)) = colon_label(text) {
+        let rest = text[len..].trim();
+        return Some((c, if rest.is_empty() { text.len() } else { len }));
     }
     if chars <= 10
         && (n.ends_with("番号")
@@ -363,6 +542,13 @@ fn label_class(text: &str) -> Option<(Class, usize)> {
     None
 }
 
+/// Text that is itself a form label: it ends with a colon or is a known
+/// label on its own.
+fn looks_like_label(text: &str) -> bool {
+    let t = text.trim();
+    t.ends_with(':') || t.ends_with('：') || label_class(t).is_some_and(|(_, len)| len >= t.len())
+}
+
 /// Values of form labels: to the right of the label, or, when the label
 /// heads a column or block, below it.
 fn label_values(scanner: &Scanner, lines: &[OcrLine], geo: &Geo) -> Vec<LineHit> {
@@ -388,12 +574,16 @@ fn label_values(scanner: &Scanner, lines: &[OcrLine], geo: &Geo) -> Vec<LineHit>
             continue;
         }
         let in_column = |a: &OcrLine, b: &OcrLine| x_overlap(a, b, h(a));
-        let below = if class == Class::Personal {
+        let mut below = if class == Class::Personal {
             walk_tight(lines, geo, i, true, 8)
         } else {
             // Column headers ("取引番号", "Key"): table rows are spaced wider.
             walk_rows(lines, geo, i, true, &in_column)
         };
+        // In a form, the next label ("Retype password:") ends the values.
+        if let Some(k) = below.iter().position(|&j| looks_like_label(&lines[j].text)) {
+            below.truncate(k);
+        }
         if !below.is_empty() {
             out.extend(
                 below
@@ -435,7 +625,11 @@ fn label_values(scanner: &Scanner, lines: &[OcrLine], geo: &Geo) -> Vec<LineHit>
             .map(|(j, _)| j);
         let Some(a) = anchor else { continue };
         for (j, b) in lines.iter().enumerate() {
-            if j != i && in_band(b) && b.bbox.x >= l.bbox.right() - 2 && left_aligned(&lines[a], b)
+            if j != i
+                && in_band(b)
+                && b.bbox.x >= l.bbox.right() - 2
+                && left_aligned(&lines[a], b)
+                && !looks_like_label(&b.text)
             {
                 out.push(LineHit::whole(j, lines, class, id, name));
             }
@@ -637,7 +831,28 @@ fn names(lines: &[OcrLine], hits: &[LineHit]) -> Vec<LineHit> {
     }
     found.sort();
     found.dedup();
+    let latin = latin_names(lines, hits);
     let mut out = Vec::new();
+    for (i, l) in lines.iter().enumerate() {
+        for w in &latin {
+            for (s, _) in l.text.match_indices(w.as_str()) {
+                let e = s + w.len();
+                let before = l.text[..s].chars().next_back();
+                let after = l.text[e..].chars().next();
+                let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric());
+                if !word(before) && !word(after) {
+                    out.push(LineHit {
+                        line: i,
+                        start: s,
+                        end: e,
+                        class: Class::Personal,
+                        rule_id: "same_name".into(),
+                        rule_name: "同じ氏名".into(),
+                    });
+                }
+            }
+        }
+    }
     if found.is_empty() {
         return out;
     }
@@ -676,6 +891,36 @@ fn names(lines: &[OcrLine], hits: &[LineHit]) -> Vec<LineHit> {
             ));
         }
     }
+    out
+}
+
+/// Parts of names in Latin script found by the name rules ("Anna Weber" →
+/// "Anna Weber", "Weber"): the surname alone elsewhere is the same person.
+fn latin_names(lines: &[OcrLine], hits: &[LineHit]) -> Vec<String> {
+    let mut out = Vec::new();
+    for x in hits {
+        if !NAME_RULES.contains(&x.rule_id.as_ref()) {
+            continue;
+        }
+        let v = lines[x.line].text[x.start..x.end].trim();
+        if !v.chars().any(|c| c.is_ascii_alphabetic()) || v.chars().any(|c| is_han(c) || is_kana(c))
+        {
+            continue;
+        }
+        out.push(v.to_string());
+        let parts: Vec<&str> = v.split_whitespace().collect();
+        if parts.len() >= 2 {
+            // Surnames are distinctive; given names alone ("Anna") are not
+            // searched for, as they are often ordinary words.
+            if let Some(last) = parts.last()
+                && last.chars().count() >= 4
+            {
+                out.push(last.to_string());
+            }
+        }
+    }
+    out.sort();
+    out.dedup();
     out
 }
 

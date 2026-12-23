@@ -1,0 +1,1354 @@
+{
+ "screen_type": "webmail client inbox and message view",
+ "language": "en",
+ "summary_ja": "Webメールクライアントの受信トレイとメール詳細画面。デプロイトークンやSSH鍵フィンガープリントなどの機密情報に加え、送信者・受信者の氏名やメールアドレス、電話番号、住所、内部IPアドレス、ホスト名、プロジェクト名などが表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    21,
+    307,
+    35,
+    362
+   ],
+   "text": "project-helix",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "検索クエリに含まれる内部プロジェクト名"
+  },
+  {
+   "box_2d": [
+    13,
+    862,
+    43,
+    882
+   ],
+   "text": "AM",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ユーザーの氏名に由来するイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    21,
+    885,
+    37,
+    980
+   ],
+   "text": "a.mercer@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーのメールアドレス"
+  },
+  {
+   "box_2d": [
+    75,
+    365,
+    88,
+    412
+   ],
+   "text": "1-25 of 142",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "個人メールボックスの総件数"
+  },
+  {
+   "box_2d": [
+    490,
+    26,
+    505,
+    83
+   ],
+   "text": "Project Helix",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部プロジェクトを示すラベル名"
+  },
+  {
+   "box_2d": [
+    529,
+    26,
+    543,
+    99
+   ],
+   "text": "Finance & Billing",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "業務区分を示すカスタムラベル名"
+  },
+  {
+   "box_2d": [
+    566,
+    26,
+    580,
+    96
+   ],
+   "text": "Security & Audit",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "業務区分を示すカスタムラベル名"
+  },
+  {
+   "box_2d": [
+    605,
+    26,
+    619,
+    75
+   ],
+   "text": "Vendor Ops",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "業務区分を示すカスタムラベル名"
+  },
+  {
+   "box_2d": [
+    930,
+    13,
+    941,
+    90
+   ],
+   "text": "14.2 GB of 50 GB used",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "アカウント固有のストレージ使用量"
+  },
+  {
+   "box_2d": [
+    166,
+    162,
+    178,
+    226
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    166,
+    374,
+    178,
+    409
+   ],
+   "text": "10:42 AM",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "メール受信時刻"
+  },
+  {
+   "box_2d": [
+    188,
+    162,
+    203,
+    366
+   ],
+   "text": "Re: Q3 Infrastructure Migration & Security Audit",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "社内作業内容を特定できるメール件名"
+  },
+  {
+   "box_2d": [
+    210,
+    173,
+    223,
+    190
+   ],
+   "text": "Alex",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "プレビュー内の受信者の名前"
+  },
+  {
+   "box_2d": [
+    210,
+    193,
+    224,
+    352
+   ],
+   "text": "we completed the final penetration test on",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したメール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    210,
+    353,
+    223,
+    405
+   ],
+   "text": "192.0.2.4...",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "プレビュー内に含まれるIPアドレス"
+  },
+  {
+   "box_2d": [
+    233,
+    166,
+    248,
+    212
+   ],
+   "text": "Project Helix",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部プロジェクト名タグ"
+  },
+  {
+   "box_2d": [
+    233,
+    221,
+    248,
+    249
+   ],
+   "text": "Urgent",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "メールに付与された優先度ラベル"
+  },
+  {
+   "box_2d": [
+    279,
+    162,
+    291,
+    224
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    279,
+    379,
+    291,
+    409
+   ],
+   "text": "9:18 AM",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "メール受信時刻"
+  },
+  {
+   "box_2d": [
+    300,
+    162,
+    315,
+    336
+   ],
+   "text": "Updated API Gateway Rate Limits (v2.4)",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "システム仕様に関わるメール件名"
+  },
+  {
+   "box_2d": [
+    319,
+    162,
+    334,
+    405
+   ],
+   "text": "Please review the new throttling thresholds before Friday...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    355,
+    179,
+    368,
+    238
+   ],
+   "text": "Kaito Tanaka",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    355,
+    244,
+    370,
+    292
+   ],
+   "text": "Example.jp",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "送信者の所属組織名"
+  },
+  {
+   "box_2d": [
+    355,
+    373,
+    368,
+    409
+   ],
+   "text": "Yesterday",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日の相対表記"
+  },
+  {
+   "box_2d": [
+    379,
+    179,
+    394,
+    336
+   ],
+   "text": "Tokyo Data Center Rack Allocation",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "データセンター作業に関する件名"
+  },
+  {
+   "box_2d": [
+    400,
+    225,
+    413,
+    263
+   ],
+   "text": "Cage B-14",
+   "class": "infra",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "データセンター内の物理ケージ識別子"
+  },
+  {
+   "box_2d": [
+    400,
+    265,
+    415,
+    404
+   ],
+   "text": "is ready for hardware delivery nex...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    425,
+    183,
+    439,
+    226
+   ],
+   "text": "Vendor Ops",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "メールに付与された業務ラベル"
+  },
+  {
+   "box_2d": [
+    474,
+    217,
+    487,
+    292
+   ],
+   "text": "Northstar Cloud",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "請求元ベンダーの組織名"
+  },
+  {
+   "box_2d": [
+    474,
+    384,
+    485,
+    409
+   ],
+   "text": "Oct 23",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日"
+  },
+  {
+   "box_2d": [
+    494,
+    218,
+    507,
+    292
+   ],
+   "text": "INV-2024-0891",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書番号"
+  },
+  {
+   "box_2d": [
+    514,
+    179,
+    528,
+    289
+   ],
+   "text": "Your monthly statement for",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    514,
+    290,
+    527,
+    331
+   ],
+   "text": "$4,280.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    514,
+    332,
+    528,
+    395
+   ],
+   "text": "is ready for do...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    538,
+    183,
+    550,
+    212
+   ],
+   "text": "Finance",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "メールに付与された業務ラベル"
+  },
+  {
+   "box_2d": [
+    572,
+    183,
+    585,
+    244
+   ],
+   "text": "Sarah Jenkins",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    572,
+    384,
+    583,
+    409
+   ],
+   "text": "Oct 23",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日"
+  },
+  {
+   "box_2d": [
+    593,
+    183,
+    608,
+    370
+   ],
+   "text": "Design Review: Customer Portal Dashboard",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "プロジェクトのレビューに関する件名"
+  },
+  {
+   "box_2d": [
+    613,
+    183,
+    628,
+    393
+   ],
+   "text": "Hey team, I've uploaded the revised Figma fram...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    647,
+    193,
+    661,
+    249
+   ],
+   "text": "SecOps Alert",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "社内セキュリティ運用チーム名"
+  },
+  {
+   "box_2d": [
+    647,
+    384,
+    658,
+    409
+   ],
+   "text": "Oct 22",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日"
+  },
+  {
+   "box_2d": [
+    668,
+    193,
+    682,
+    325
+   ],
+   "text": "[Notice] New SSH Key Added to",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "SSH鍵追加通知の件名"
+  },
+  {
+   "box_2d": [
+    668,
+    326,
+    681,
+    376
+   ],
+   "text": "Bastion-02",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "踏み台サーバーの内部ホスト名"
+  },
+  {
+   "box_2d": [
+    689,
+    241,
+    703,
+    376
+   ],
+   "text": "SHA256:xK9mP2vL8qR4tY7wZ...",
+   "class": "secret",
+   "kind": "ssh_fingerprint",
+   "confidence": "high",
+   "note_ja": "SSH公開鍵のフィンガープリント"
+  },
+  {
+   "box_2d": [
+    726,
+    199,
+    738,
+    250
+   ],
+   "text": "David Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    726,
+    384,
+    736,
+    409
+   ],
+   "text": "Oct 22",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日"
+  },
+  {
+   "box_2d": [
+    747,
+    199,
+    761,
+    355
+   ],
+   "text": "Lunch & Learn: Rust Async Patterns",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "社内勉強会のメール件名"
+  },
+  {
+   "box_2d": [
+    767,
+    199,
+    782,
+    371
+   ],
+   "text": "Slides and recording from today's engi...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    803,
+    211,
+    816,
+    274
+   ],
+   "text": "HR Operations",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "社内の人事部門名"
+  },
+  {
+   "box_2d": [
+    803,
+    384,
+    814,
+    408
+   ],
+   "text": "Oct 21",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日"
+  },
+  {
+   "box_2d": [
+    824,
+    211,
+    839,
+    360
+   ],
+   "text": "2025 Benefits Open Enrollment ...",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "社内福利厚生に関するメール件名"
+  },
+  {
+   "box_2d": [
+    845,
+    211,
+    859,
+    363
+   ],
+   "text": "Open enrollment closes on Nove...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    880,
+    222,
+    895,
+    267
+   ],
+   "text": "Priya Nair",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    880,
+    384,
+    891,
+    409
+   ],
+   "text": "Oct 20",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日"
+  },
+  {
+   "box_2d": [
+    902,
+    222,
+    916,
+    355
+   ],
+   "text": "Re: Database Sharding Strat...",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "システム設計議論のメール件名"
+  },
+  {
+   "box_2d": [
+    922,
+    222,
+    936,
+    360
+   ],
+   "text": "Agreed, let's stick with consi...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文プレビュー"
+  },
+  {
+   "box_2d": [
+    958,
+    232,
+    972,
+    310
+   ],
+   "text": "GitForge Notific...",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "利用中のGitホスティングサービス通知名"
+  },
+  {
+   "box_2d": [
+    958,
+    384,
+    969,
+    409
+   ],
+   "text": "Oct 19",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メール受信日"
+  },
+  {
+   "box_2d": [
+    979,
+    235,
+    992,
+    282
+   ],
+   "text": "helix-core",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部リポジトリまたはプロジェクト名"
+  },
+  {
+   "box_2d": [
+    979,
+    285,
+    992,
+    336
+   ],
+   "text": "PR #412 m...",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "プルリクエスト番号を含む件名"
+  },
+  {
+   "box_2d": [
+    138,
+    435,
+    161,
+    738
+   ],
+   "text": "Re: Q3 Infrastructure Migration & Security Audit",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メール詳細画面の件名"
+  },
+  {
+   "box_2d": [
+    138,
+    745,
+    159,
+    800
+   ],
+   "text": "Project Helix",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部プロジェクト名タグ"
+  },
+  {
+   "box_2d": [
+    138,
+    806,
+    159,
+    839
+   ],
+   "text": "Urgent",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "メールの優先度タグ"
+  },
+  {
+   "box_2d": [
+    179,
+    435,
+    222,
+    463
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "送信者のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    182,
+    471,
+    196,
+    538
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    184,
+    545,
+    198,
+    639
+   ],
+   "text": "e.rostova@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "送信者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    193,
+    895,
+    206,
+    981
+   ],
+   "text": "Oct 24, 2024, 10:42 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "メールの送信日時"
+  },
+  {
+   "box_2d": [
+    204,
+    497,
+    217,
+    557
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "受信者の氏名"
+  },
+  {
+   "box_2d": [
+    204,
+    563,
+    218,
+    653
+   ],
+   "text": "m.vance@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "受信者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    204,
+    661,
+    217,
+    701
+   ],
+   "text": "+2 others",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "他の受信者人数を示す表記"
+  },
+  {
+   "box_2d": [
+    268,
+    449,
+    283,
+    469
+   ],
+   "text": "Alex",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "本文冒頭の宛先名"
+  },
+  {
+   "box_2d": [
+    303,
+    435,
+    319,
+    713
+   ],
+   "text": "We completed the final penetration test on the staging cluster (",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したメール本文"
+  },
+  {
+   "box_2d": [
+    305,
+    719,
+    318,
+    770
+   ],
+   "text": "192.0.2.44",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "ステージングクラスタのIPアドレス"
+  },
+  {
+   "box_2d": [
+    303,
+    775,
+    319,
+    932
+   ],
+   "text": ") and the secondary failover node",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したメール本文"
+  },
+  {
+   "box_2d": [
+    333,
+    442,
+    346,
+    507
+   ],
+   "text": "198.51.100.12",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "フェイルオーバーノードのIPアドレス"
+  },
+  {
+   "box_2d": [
+    331,
+    512,
+    347,
+    962
+   ],
+   "text": ") earlier this morning. All critical and high-severity findings from the previous cycle have been remediated.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したメール本文"
+  },
+  {
+   "box_2d": [
+    374,
+    435,
+    390,
+    916
+   ],
+   "text": "Before we proceed with the production cutover scheduled for Saturday at 02:00 UTC, please confirm the following items:",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "本番切替時刻を含むメール本文"
+  },
+  {
+   "box_2d": [
+    412,
+    452,
+    428,
+    639
+   ],
+   "text": "Rotate the temporary deployment token (",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したメール本文"
+  },
+  {
+   "box_2d": [
+    413,
+    646,
+    428,
+    748
+   ],
+   "text": "tk_stg_99482a1f00c3",
+   "class": "secret",
+   "kind": "access_token",
+   "confidence": "high",
+   "note_ja": "一時デプロイトークン（秘匿情報）"
+  },
+  {
+   "box_2d": [
+    412,
+    755,
+    428,
+    938
+   ],
+   "text": ") immediately after the DNS propagation check.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したメール本文"
+  },
+  {
+   "box_2d": [
+    442,
+    452,
+    458,
+    845
+   ],
+   "text": "Verify that the updated TLS 1.3 cipher suite policy is active on all edge load balancers.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "構成内容を含むメール本文"
+  },
+  {
+   "box_2d": [
+    472,
+    452,
+    488,
+    888
+   ],
+   "text": "Approve the attached sign-off document and return a countersigned copy by 5:00 PM PDT today.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "承認期限を含むメール本文"
+  },
+  {
+   "box_2d": [
+    528,
+    488,
+    544,
+    626
+   ],
+   "text": "Q3_Security_Audit_Signoff_v4.pdf",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "添付PDFファイルの名称"
+  },
+  {
+   "box_2d": [
+    551,
+    488,
+    563,
+    589
+   ],
+   "text": "2.4 MB · Scanned & verified",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "添付ファイルのサイズと状態情報"
+  },
+  {
+   "box_2d": [
+    621,
+    435,
+    635,
+    497
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "署名欄の氏名"
+  },
+  {
+   "box_2d": [
+    643,
+    435,
+    658,
+    558
+   ],
+   "text": "Principal Security Architect",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "署名欄の役職名"
+  },
+  {
+   "box_2d": [
+    643,
+    566,
+    658,
+    675
+   ],
+   "text": "Vanguard Cloud Systems",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "署名欄の組織名"
+  },
+  {
+   "box_2d": [
+    667,
+    464,
+    682,
+    545
+   ],
+   "text": "+1 (555) 014-8820",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "署名欄の直通電話番号"
+  },
+  {
+   "box_2d": [
+    667,
+    586,
+    682,
+    667
+   ],
+   "text": "+1 (555) 019-0000",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "署名欄の携帯電話番号"
+  },
+  {
+   "box_2d": [
+    690,
+    435,
+    704,
+    667
+   ],
+   "text": "4200 Northshore Blvd, Suite 300, Seattle, WA 98109",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "署名欄の所在地・郵便番号"
+  },
+  {
+   "box_2d": [
+    713,
+    435,
+    728,
+    561
+   ],
+   "text": "https://vanguard.example.org",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "組織を特定できる署名欄のURL"
+  },
+  {
+   "box_2d": [
+    900,
+    580,
+    913,
+    636
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "返信欄に表示された宛先氏名"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    12,
+    12,
+    43,
+    31
+   ],
+   "what": "AetherMail envelope logo icon"
+  },
+  {
+   "box_2d": [
+    18,
+    36,
+    36,
+    98
+   ],
+   "what": "AetherMail application product name"
+  },
+  {
+   "box_2d": [
+    19,
+    170,
+    36,
+    181
+   ],
+   "what": "Magnifying glass icon in search bar"
+  },
+  {
+   "box_2d": [
+    18,
+    804,
+    38,
+    845
+   ],
+   "what": "Help and settings gear icons in top right toolbar"
+  },
+  {
+   "box_2d": [
+    72,
+    7,
+    118,
+    146
+   ],
+   "what": "Compose button with plus icon"
+  },
+  {
+   "box_2d": [
+    144,
+    14,
+    428,
+    25
+   ],
+   "what": "Mail folder navigation icons in left sidebar"
+  },
+  {
+   "box_2d": [
+    74,
+    161,
+    90,
+    195
+   ],
+   "what": "Select-all checkbox and refresh icon"
+  },
+  {
+   "box_2d": [
+    118,
+    179,
+    134,
+    397
+   ],
+   "what": "Primary, Updates, and Promotions category tab labels"
+  },
+  {
+   "box_2d": [
+    73,
+    437,
+    91,
+    563
+   ],
+   "what": "Email action toolbar icons (archive, snooze, delete, unread, schedule)"
+  },
+  {
+   "box_2d": [
+    73,
+    969,
+    91,
+    980
+   ],
+   "what": "Print icon in right pane toolbar"
+  },
+  {
+   "box_2d": [
+    526,
+    446,
+    564,
+    471
+   ],
+   "what": "Generic PDF file type badge icon"
+  },
+  {
+   "box_2d": [
+    928,
+    446,
+    959,
+    603
+   ],
+   "what": "Reply, Reply All, and Forward UI buttons"
+  },
+  {
+   "box_2d": [
+    966,
+    8,
+    979,
+    71
+   ],
+   "what": "Manage storage static UI link"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798011853-4HQSWm6L0NqqeJcdSVC5",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 19554,
+   "total_tokens": 22589,
+   "cost": 0.1512075,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1512075,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.146655
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 10818,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 96.1,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

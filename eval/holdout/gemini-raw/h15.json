@@ -1,0 +1,1710 @@
+{
+ "screen_type": "CRM contacts list and contact detail drawer",
+ "language": "fr",
+ "summary_ja": "CRMの連絡先一覧画面と顧客詳細ドロワーが表示されており、氏名、メールアドレス、電話番号、所在地、所属企業名、担当者名、やり取り履歴などの個人情報や顧客情報が含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    10,
+    900,
+    42,
+    920
+   ],
+   "text": "CL",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログインユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    10,
+    925,
+    25,
+    991
+   ],
+   "text": "Camille Laurent",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログインユーザーの氏名"
+  },
+  {
+   "box_2d": [
+    26,
+    925,
+    40,
+    987
+   ],
+   "text": "Dir. Commerciale",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "ログインユーザーの役職"
+  },
+  {
+   "box_2d": [
+    162,
+    69,
+    195,
+    89
+   ],
+   "text": "ÉM",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    163,
+    94,
+    178,
+    155
+   ],
+   "text": "Élodie Moreau",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    183,
+    94,
+    196,
+    159
+   ],
+   "text": "Directrice Achats",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    173,
+    190,
+    187,
+    271
+   ],
+   "text": "Atelier Lumière SAS",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    173,
+    297,
+    188,
+    391
+   ],
+   "text": "e.moreau@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    174,
+    406,
+    186,
+    464
+   ],
+   "text": "+33 4 555-0101",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    174,
+    483,
+    188,
+    502
+   ],
+   "text": "Lyon",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    220,
+    69,
+    253,
+    89
+   ],
+   "text": "ML",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    222,
+    94,
+    234,
+    182
+   ],
+   "text": "Marc-Antoine Lefèvre",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    241,
+    94,
+    252,
+    108
+   ],
+   "text": "DSI",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    231,
+    190,
+    245,
+    274
+   ],
+   "text": "Hexagone Logistique",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    231,
+    297,
+    245,
+    396
+   ],
+   "text": "ma.lefevre@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    232,
+    406,
+    243,
+    466
+   ],
+   "text": "+33 1 555-0142",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    231,
+    483,
+    244,
+    503
+   ],
+   "text": "Paris",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    277,
+    69,
+    310,
+    89
+   ],
+   "text": "SD",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    279,
+    94,
+    294,
+    155
+   ],
+   "text": "Sophie Dubois",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    298,
+    94,
+    311,
+    155
+   ],
+   "text": "Resp. Marketing",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    289,
+    190,
+    300,
+    253
+   ],
+   "text": "Maison Verrière",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    288,
+    297,
+    303,
+    390
+   ],
+   "text": "s.dubois@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    289,
+    406,
+    301,
+    466
+   ],
+   "text": "+33 5 555-0188",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    288,
+    483,
+    301,
+    521
+   ],
+   "text": "Bordeaux",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    335,
+    69,
+    367,
+    89
+   ],
+   "text": "TB",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    337,
+    94,
+    350,
+    165
+   ],
+   "text": "Thomas Bernard",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    355,
+    94,
+    368,
+    121
+   ],
+   "text": "Gérant",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    345,
+    190,
+    358,
+    260
+   ],
+   "text": "Bâtiment Sud-Est",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    346,
+    297,
+    360,
+    393
+   ],
+   "text": "t.bernard@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    346,
+    406,
+    358,
+    474
+   ],
+   "text": "+33 4 00 00 12 34",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    346,
+    483,
+    358,
+    519
+   ],
+   "text": "Marseille",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    392,
+    69,
+    425,
+    89
+   ],
+   "text": "CP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    394,
+    94,
+    407,
+    142
+   ],
+   "text": "Claire Petit",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    413,
+    94,
+    425,
+    148
+   ],
+   "text": "Dir. Financière",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    403,
+    190,
+    415,
+    272
+   ],
+   "text": "NovaTech Solutions",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    403,
+    297,
+    418,
+    381
+   ],
+   "text": "c.petit@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    404,
+    406,
+    415,
+    465
+   ],
+   "text": "+33 2 555-0119",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    403,
+    483,
+    415,
+    512
+   ],
+   "text": "Nantes",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    449,
+    69,
+    482,
+    89
+   ],
+   "text": "JR",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    452,
+    94,
+    464,
+    144
+   ],
+   "text": "Julien Roux",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    470,
+    94,
+    483,
+    146
+   ],
+   "text": "Chef de Projet",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    461,
+    190,
+    474,
+    269
+   ],
+   "text": "Nordic Import SARL",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    461,
+    297,
+    475,
+    380
+   ],
+   "text": "j.roux@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    461,
+    406,
+    473,
+    466
+   ],
+   "text": "+33 3 555-0164",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    460,
+    483,
+    473,
+    498
+   ],
+   "text": "Lille",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    506,
+    69,
+    539,
+    89
+   ],
+   "text": "AG",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    509,
+    94,
+    521,
+    158
+   ],
+   "text": "Amélie Garnier",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    527,
+    94,
+    539,
+    111
+   ],
+   "text": "DRH",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    518,
+    190,
+    531,
+    266
+   ],
+   "text": "Clinique des Alpes",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    518,
+    297,
+    532,
+    392
+   ],
+   "text": "a.garnier@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    518,
+    406,
+    530,
+    467
+   ],
+   "text": "+33 4 555-0190",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    518,
+    483,
+    530,
+    520
+   ],
+   "text": "Grenoble",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    564,
+    69,
+    597,
+    89
+   ],
+   "text": "NF",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    566,
+    94,
+    579,
+    152
+   ],
+   "text": "Nicolas Faure",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    584,
+    94,
+    598,
+    147
+   ],
+   "text": "Dir. Technique",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    575,
+    190,
+    588,
+    275
+   ],
+   "text": "AéroMéca Toulouse",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    575,
+    297,
+    590,
+    385
+   ],
+   "text": "n.faure@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    576,
+    406,
+    588,
+    474
+   ],
+   "text": "+33 5 00 00 45 67",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    575,
+    483,
+    588,
+    519
+   ],
+   "text": "Toulouse",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    621,
+    69,
+    654,
+    89
+   ],
+   "text": "PM",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    623,
+    94,
+    636,
+    160
+   ],
+   "text": "Pauline Mercier",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    642,
+    94,
+    653,
+    159
+   ],
+   "text": "Acheteuse Senior",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    632,
+    190,
+    646,
+    250
+   ],
+   "text": "Groupe Riviera",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    632,
+    297,
+    647,
+    393
+   ],
+   "text": "p.mercier@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    633,
+    406,
+    645,
+    465
+   ],
+   "text": "+33 4 555-0123",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    632,
+    483,
+    645,
+    500
+   ],
+   "text": "Nice",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    679,
+    69,
+    711,
+    89
+   ],
+   "text": "DG",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    681,
+    94,
+    693,
+    148
+   ],
+   "text": "David Girard",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    699,
+    94,
+    711,
+    134
+   ],
+   "text": "Fondateur",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    688,
+    190,
+    702,
+    238
+   ],
+   "text": "Studio Élan",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    690,
+    297,
+    704,
+    388
+   ],
+   "text": "d.girard@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    691,
+    406,
+    702,
+    465
+   ],
+   "text": "+33 3 555-0177",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    690,
+    483,
+    704,
+    526
+   ],
+   "text": "Strasbourg",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    736,
+    69,
+    769,
+    89
+   ],
+   "text": "HB",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    738,
+    94,
+    751,
+    156
+   ],
+   "text": "Hélène Bonnet",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    757,
+    94,
+    770,
+    158
+   ],
+   "text": "Resp. Opérations",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    745,
+    190,
+    761,
+    260
+   ],
+   "text": "Bretagne Énergie",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    747,
+    297,
+    761,
+    392
+   ],
+   "text": "h.bonnet@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    748,
+    406,
+    759,
+    474
+   ],
+   "text": "+33 2 00 00 89 10",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    748,
+    483,
+    759,
+    512
+   ],
+   "text": "Rennes",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    793,
+    69,
+    826,
+    89
+   ],
+   "text": "VD",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    795,
+    94,
+    809,
+    157
+   ],
+   "text": "Vincent Dupuis",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    814,
+    94,
+    825,
+    136
+   ],
+   "text": "Consultant",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    804,
+    190,
+    816,
+    268
+   ],
+   "text": "Val de Loire Conseil",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    805,
+    297,
+    819,
+    389
+   ],
+   "text": "v.dupuis@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    805,
+    406,
+    817,
+    466
+   ],
+   "text": "+33 2 555-0155",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    805,
+    483,
+    817,
+    505
+   ],
+   "text": "Tours",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    851,
+    69,
+    883,
+    89
+   ],
+   "text": "LC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "連絡先のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    853,
+    94,
+    865,
+    159
+   ],
+   "text": "Laura Chevalier",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者の氏名"
+  },
+  {
+   "box_2d": [
+    871,
+    94,
+    883,
+    157
+   ],
+   "text": "Dir. Commerciale",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客担当者の役職"
+  },
+  {
+   "box_2d": [
+    861,
+    190,
+    875,
+    253
+   ],
+   "text": "Montpellier Bio",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の企業名"
+  },
+  {
+   "box_2d": [
+    862,
+    297,
+    876,
+    395
+   ],
+   "text": "l.chevalier@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    862,
+    406,
+    874,
+    463
+   ],
+   "text": "+33 4 555-0131",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客担当者の電話番号"
+  },
+  {
+   "box_2d": [
+    862,
+    483,
+    876,
+    530
+   ],
+   "text": "Montpellier",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "顧客の所在地（都市名）"
+  },
+  {
+   "box_2d": [
+    129,
+    581,
+    182,
+    614
+   ],
+   "text": "ÉM",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "詳細ドロワー上の連絡先イニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    133,
+    623,
+    154,
+    706
+   ],
+   "text": "Élodie Moreau",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "詳細ドロワー上の顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    164,
+    624,
+    177,
+    691
+   ],
+   "text": "Directrice Achats",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "詳細ドロワー上の顧客担当者役職"
+  },
+  {
+   "box_2d": [
+    164,
+    699,
+    177,
+    783
+   ],
+   "text": "Atelier Lumière SAS",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "詳細ドロワー上の顧客企業名"
+  },
+  {
+   "box_2d": [
+    231,
+    589,
+    246,
+    689
+   ],
+   "text": "e.moreau@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "詳細ドロワー上のメールアドレス"
+  },
+  {
+   "box_2d": [
+    231,
+    722,
+    244,
+    783
+   ],
+   "text": "+33 4 555-0101",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "詳細ドロワー上の電話番号"
+  },
+  {
+   "box_2d": [
+    231,
+    855,
+    246,
+    909
+   ],
+   "text": "Lyon (69002)",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "詳細ドロワー上の都市名および郵便番号"
+  },
+  {
+   "box_2d": [
+    279,
+    589,
+    291,
+    656
+   ],
+   "text": "Camille Laurent",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当営業の氏名"
+  },
+  {
+   "box_2d": [
+    278,
+    721,
+    294,
+    800
+   ],
+   "text": "Aujourd'hui, 10:42",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "最終やり取り日時"
+  },
+  {
+   "box_2d": [
+    573,
+    701,
+    589,
+    899
+   ],
+   "text": "Proposition commerciale T3 - Renouvellement",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "送信済みメールの件名"
+  },
+  {
+   "box_2d": [
+    576,
+    956,
+    587,
+    976
+   ],
+   "text": "10:42",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "メール送信時刻"
+  },
+  {
+   "box_2d": [
+    599,
+    621,
+    613,
+    973
+   ],
+   "text": "Bonjour Élodie, veuillez trouver ci-joint l'avenant pour l'extension de 25 licences sur le site",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客宛メール本文（個人名や契約情報を含む）"
+  },
+  {
+   "box_2d": [
+    618,
+    621,
+    633,
+    661
+   ],
+   "text": "de Lyon...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客宛メール本文の続き"
+  },
+  {
+   "box_2d": [
+    643,
+    636,
+    655,
+    694
+   ],
+   "text": "Camille Laurent",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メール送信者の氏名"
+  },
+  {
+   "box_2d": [
+    731,
+    750,
+    747,
+    868
+   ],
+   "text": "Point sur le déploiement",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "発信通話の件名"
+  },
+  {
+   "box_2d": [
+    733,
+    956,
+    744,
+    976
+   ],
+   "text": "16:15",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "通話時刻"
+  },
+  {
+   "box_2d": [
+    757,
+    621,
+    771,
+    973
+   ],
+   "text": "Élodie confirme que l'équipe achats est prête pour la migration prévue le 15 du mois.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "通話メモ本文（顧客名や移行予定を含む）"
+  },
+  {
+   "box_2d": [
+    777,
+    621,
+    791,
+    821
+   ],
+   "text": "Demande un devis séparé pour la formation.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "通話メモ本文の続き"
+  },
+  {
+   "box_2d": [
+    802,
+    636,
+    813,
+    694
+   ],
+   "text": "Camille Laurent",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "通話メモ作成者の氏名"
+  },
+  {
+   "box_2d": [
+    856,
+    700,
+    872,
+    797
+   ],
+   "text": "Validation budgétaire",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "社内メモの件名"
+  },
+  {
+   "box_2d": [
+    859,
+    956,
+    870,
+    976
+   ],
+   "text": "11:05",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "社内メモ作成時刻"
+  },
+  {
+   "box_2d": [
+    882,
+    621,
+    897,
+    971
+   ],
+   "text": "Le budget annuel de 42 000 € HT a été validé par leur direction financière. Priorité haute",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客の予算金額を含む社内メモ本文"
+  },
+  {
+   "box_2d": [
+    902,
+    621,
+    917,
+    725
+   ],
+   "text": "pour clôture fin de mois.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "社内メモ本文の続き"
+  },
+  {
+   "box_2d": [
+    927,
+    636,
+    938,
+    683
+   ],
+   "text": "Marc-Antoine",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "社内メモ作成者の氏名"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    13,
+    8,
+    43,
+    29
+   ],
+   "what": "Kinetik CRM brand logo icon"
+  },
+  {
+   "box_2d": [
+    77,
+    13,
+    98,
+    25
+   ],
+   "what": "Left sidebar dashboard grid icon"
+  },
+  {
+   "box_2d": [
+    122,
+    6,
+    159,
+    32
+   ],
+   "what": "Left sidebar active contacts icon"
+  },
+  {
+   "box_2d": [
+    185,
+    13,
+    205,
+    25
+   ],
+   "what": "Left sidebar analytics icon"
+  },
+  {
+   "box_2d": [
+    239,
+    13,
+    259,
+    25
+   ],
+   "what": "Left sidebar target icon"
+  },
+  {
+   "box_2d": [
+    293,
+    13,
+    313,
+    25
+   ],
+   "what": "Left sidebar tasks checkbox icon"
+  },
+  {
+   "box_2d": [
+    347,
+    14,
+    365,
+    24
+   ],
+   "what": "Left sidebar bar chart icon"
+  },
+  {
+   "box_2d": [
+    957,
+    13,
+    978,
+    26
+   ],
+   "what": "Left sidebar settings gear icon"
+  },
+  {
+   "box_2d": [
+    8,
+    108,
+    48,
+    375
+   ],
+   "what": "Search bar magnifying glass icon, placeholder text, and Ctrl+K badge"
+  },
+  {
+   "box_2d": [
+    18,
+    865,
+    36,
+    876
+   ],
+   "what": "Notification bell icon with red dot"
+  },
+  {
+   "box_2d": [
+    12,
+    787,
+    43,
+    853
+   ],
+   "what": "Blue + Nouveau action button"
+  },
+  {
+   "box_2d": [
+    67,
+    800,
+    99,
+    880
+   ],
+   "what": "Exporter CSV button with download icon"
+  },
+  {
+   "box_2d": [
+    67,
+    888,
+    99,
+    986
+   ],
+   "what": "Ajouter un contact button"
+  },
+  {
+   "box_2d": [
+    573,
+    588,
+    608,
+    609
+   ],
+   "what": "Blue envelope activity icon"
+  },
+  {
+   "box_2d": [
+    730,
+    588,
+    765,
+    609
+   ],
+   "what": "Green phone activity icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012542-ErbYS8urhjS04VcM52jx",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 14609,
+   "total_tokens": 17644,
+   "cost": 0.11412,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.11412,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.1095675
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6098,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 82.6,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

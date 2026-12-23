@@ -307,7 +307,9 @@ mod tests {
             },
         ];
         let d = detect_in_lines(&s, &lines, MapOptions::default());
-        assert_eq!(d.len(), 2, "{d:?}");
+        // Both parts of the wrapped key are masked.
+        assert!(d.iter().any(|x| x.rect.y < 20), "{d:?}");
+        assert!(d.iter().any(|x| x.rect.y > 20), "{d:?}");
         assert!(d.iter().all(|x| x.class == Class::Secret));
     }
 }
