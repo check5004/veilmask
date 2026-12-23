@@ -195,7 +195,21 @@ pub fn refine_shifts(prev: &RgbImage, cur: &RgbImage, coarse: &[Shift], radius: 
         }
         let exact = match_ratio(prev, cur, &samples, (cx, cy));
         let mut best: Option<(Shift, f32)> = Some(((cx, cy), exact));
-        if exact < 0.9 {
+        // A shift off by a pixel can still explain most samples of
+        // blocky content, so the direct neighbours are always compared.
+        for dy in -1..=1 {
+            for dx in -1..=1 {
+                let s = (cx + dx, cy + dy);
+                if s == (0, 0) || (dx, dy) == (0, 0) {
+                    continue;
+                }
+                let score = match_ratio(prev, cur, &samples, s);
+                if best.is_none_or(|(_, b)| score > b) {
+                    best = Some((s, score));
+                }
+            }
+        }
+        if best.is_some_and(|(_, b)| b < 0.9) {
             for dy in -radius..=radius {
                 for dx in -radius..=radius {
                     let s = (cx + dx, cy + dy);
@@ -527,13 +541,22 @@ pub fn region_matches(
     prev: &RgbImage,
     cur: &RgbImage,
     rect: Rect,
-    (dx, dy): Shift,
+    shift: Shift,
     max_bad: f32,
 ) -> bool {
     let (w, h) = (cur.width(), cur.height());
     let Some(r) = rect.clip(w, h) else {
         return true;
     };
+    let (total, bad) = region_mismatch(prev, cur, r, shift);
+    total == 0 || (bad as f32 / total as f32) <= max_bad
+}
+
+/// Pixels of `r` (inside the frame) compared with `prev` moved by the shift,
+/// and how many of them differ. Pixels whose source lies outside the frame
+/// are not counted.
+pub fn region_mismatch(prev: &RgbImage, cur: &RgbImage, r: Rect, (dx, dy): Shift) -> (u64, u64) {
+    let (w, h) = (cur.width(), cur.height());
     let (p, c) = (prev.as_raw(), cur.as_raw());
     let (wi, hi) = (w as i32, h as i32);
     let mut bad = 0u64;
@@ -553,7 +576,7 @@ pub fn region_matches(
             }
         }
     }
-    total == 0 || (bad as f32 / total as f32) <= max_bad
+    (total, bad)
 }
 
 #[cfg(test)]

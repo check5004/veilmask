@@ -1,0 +1,345 @@
+{
+ "screen_type": "e-commerce admin dashboard",
+ "language": "ja",
+ "summary_ja": "ECショップ管理画面のダッシュボード。ログイン中の担当者名（佐々木 美咲）および頭文字アバター、本日の売上金額や注文件数、直近7日間の売上グラフの日付が含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    11,
+    906,
+    46,
+    927
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の頭文字を含むアバター"
+  },
+  {
+   "box_2d": [
+    21,
+    936,
+    37,
+    987
+   ],
+   "text": "佐々木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中の担当者の氏名"
+  },
+  {
+   "box_2d": [
+    123,
+    210,
+    146,
+    253
+   ],
+   "text": "142件",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "本日の注文件数（業務実績データ）"
+  },
+  {
+   "box_2d": [
+    123,
+    419,
+    148,
+    503
+   ],
+   "text": "¥1,284,300",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "本日の売上金額"
+  },
+  {
+   "box_2d": [
+    123,
+    629,
+    146,
+    664
+   ],
+   "text": "38人",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "新規会員数（業務実績データ）"
+  },
+  {
+   "box_2d": [
+    123,
+    838,
+    146,
+    873
+   ],
+   "text": "27件",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "未発送件数（業務実績データ）"
+  },
+  {
+   "box_2d": [
+    513,
+    199,
+    524,
+    213
+   ],
+   "text": "12/3",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "売上グラフの日付"
+  },
+  {
+   "box_2d": [
+    513,
+    274,
+    524,
+    288
+   ],
+   "text": "12/4",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "売上グラフの日付"
+  },
+  {
+   "box_2d": [
+    513,
+    349,
+    524,
+    364
+   ],
+   "text": "12/5",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "売上グラフの日付"
+  },
+  {
+   "box_2d": [
+    513,
+    424,
+    524,
+    439
+   ],
+   "text": "12/6",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "売上グラフの日付"
+  },
+  {
+   "box_2d": [
+    513,
+    500,
+    524,
+    514
+   ],
+   "text": "12/7",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "売上グラフの日付"
+  },
+  {
+   "box_2d": [
+    513,
+    575,
+    524,
+    589
+   ],
+   "text": "12/8",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "売上グラフの日付"
+  },
+  {
+   "box_2d": [
+    513,
+    650,
+    524,
+    664
+   ],
+   "text": "12/9",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "売上グラフの日付"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    23,
+    14,
+    46,
+    29
+   ],
+   "what": "shopping cart logo icon in sidebar header"
+  },
+  {
+   "box_2d": [
+    18,
+    862,
+    38,
+    874
+   ],
+   "what": "search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    18,
+    884,
+    38,
+    896
+   ],
+   "what": "notification bell icon"
+  },
+  {
+   "box_2d": [
+    98,
+    171,
+    147,
+    200
+   ],
+   "what": "shopping cart KPI icon"
+  },
+  {
+   "box_2d": [
+    98,
+    381,
+    147,
+    410
+   ],
+   "what": "yen currency symbol KPI icon"
+  },
+  {
+   "box_2d": [
+    98,
+    590,
+    147,
+    620
+   ],
+   "what": "users KPI icon"
+  },
+  {
+   "box_2d": [
+    98,
+    800,
+    147,
+    830
+   ],
+   "what": "delivery truck KPI icon"
+  },
+  {
+   "box_2d": [
+    253,
+    748,
+    278,
+    764
+   ],
+   "what": "plus icon for adding product"
+  },
+  {
+   "box_2d": [
+    253,
+    811,
+    278,
+    826
+   ],
+   "what": "download arrow icon for CSV import"
+  },
+  {
+   "box_2d": [
+    253,
+    875,
+    278,
+    891
+   ],
+   "what": "printer icon for delivery slip printing"
+  },
+  {
+   "box_2d": [
+    254,
+    938,
+    278,
+    954
+   ],
+   "what": "envelope icon for email distribution"
+  },
+  {
+   "box_2d": [
+    364,
+    748,
+    388,
+    764
+   ],
+   "what": "bar chart icon for analytics"
+  },
+  {
+   "box_2d": [
+    363,
+    811,
+    389,
+    826
+   ],
+   "what": "shield icon for permissions"
+  },
+  {
+   "box_2d": [
+    364,
+    874,
+    386,
+    892
+   ],
+   "what": "cloud icon for backup"
+  },
+  {
+   "box_2d": [
+    362,
+    937,
+    389,
+    954
+   ],
+   "what": "gear/sun icon for settings"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856460-VS8HTtZfOmJ3gd4EiGzy",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 3097,
+   "total_tokens": 6105,
+   "cost": 0.0277395,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0277395,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.0232275
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1633,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 22.0,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

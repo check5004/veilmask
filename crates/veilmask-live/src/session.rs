@@ -6,7 +6,7 @@ use image::{Rgb, RgbImage};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
-use veilmask_core::ocr::TextLocator;
+use veilmask_core::ocr::{MapOptions, TextLocator};
 use veilmask_core::{Profile, Rect, Scanner};
 
 /// The last safe frame is taken down when the target could not be captured
@@ -59,7 +59,7 @@ pub struct Snapshot {
 
 struct Control {
     /// New rules to use.
-    profile: Option<(Scanner, Profile)>,
+    rules: Option<(Scanner, Profile, MapOptions)>,
     /// Areas that are always covered, as fractions of the frame at the time
     /// they were drawn, with that frame's size.
     fixed: Vec<FixedMask>,
@@ -147,7 +147,7 @@ impl LiveSession {
                 pass: None,
             }),
             control: Mutex::new(Control {
-                profile: None,
+                rules: None,
                 fixed: Vec::new(),
                 hide: None,
             }),
@@ -189,12 +189,12 @@ impl LiveSession {
         lock(&self.shared.snapshot).clone()
     }
 
-    /// Switch to other rules. Frames masked with the old rules are taken
+    /// Switch to other rules or another margin around the text. Frames masked with the old rules are taken
     /// down at once.
-    pub fn set_profile(&self, scanner: Scanner, profile: Profile) {
+    pub fn set_rules(&self, scanner: Scanner, profile: Profile, map: MapOptions) {
         // Same lock order as in `run`: control first, then snapshot.
         let mut control = lock(&self.shared.control);
-        control.profile = Some((scanner, profile));
+        control.rules = Some((scanner, profile, map));
         self.take_down();
     }
 
@@ -278,8 +278,8 @@ fn run(
         let (w, h) = image.dimensions();
         let (fixed, hide) = {
             let mut control = lock(&shared.control);
-            if let Some((scanner, profile)) = control.profile.take() {
-                masker.set_profile(scanner, profile);
+            if let Some((scanner, profile, map)) = control.rules.take() {
+                masker.set_rules(scanner, profile, map);
             }
             let fixed: Vec<Rect> = control.fixed.iter().map(|f| f.on(w, h)).collect();
             (fixed, control.hide)
@@ -292,7 +292,7 @@ fn run(
         // Settings may have changed while the frame was being read: a frame
         // masked with the old ones must not be shown any more.
         let control = lock(&shared.control);
-        let outdated = control.profile.is_some()
+        let outdated = control.rules.is_some()
             || control.fixed.len() != fixed.len()
             || control
                 .fixed
@@ -428,7 +428,7 @@ mod tests {
 
         // New rules: the old picture must be gone at once.
         let p = e.profile("ai_upload").unwrap().clone();
-        s.set_profile(e.scanner(&p), p);
+        s.set_rules(e.scanner(&p), p, MapOptions::default());
         if let Some(f) = s.snapshot().frame {
             assert_eq!(read(&f), ["bottom"]);
         }

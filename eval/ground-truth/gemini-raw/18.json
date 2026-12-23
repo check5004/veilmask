@@ -1,0 +1,699 @@
+{
+ "screen_type": "CRM contacts list",
+ "language": "en",
+ "summary_ja": "ONLYOFFICEのCRM連絡先一覧画面で、顧客の企業名、個人名、顔写真、電話番号、メールアドレス、および商談や連絡の予定履歴が表示されている。画面右上にはログインユーザー名も表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    22,
+    906,
+    42,
+    957
+   ],
+   "text": "Kate Cage",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中のユーザー名"
+  },
+  {
+   "box_2d": [
+    237,
+    326,
+    255,
+    396
+   ],
+   "text": "LidArcom, LLC",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    293,
+    285,
+    349,
+    310
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "個人の顔写真"
+  },
+  {
+   "box_2d": [
+    290,
+    326,
+    308,
+    384
+   ],
+   "text": "Jerry Brown",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名"
+  },
+  {
+   "box_2d": [
+    340,
+    326,
+    356,
+    390
+   ],
+   "text": "LidArcom, LLC",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "所属企業名"
+  },
+  {
+   "box_2d": [
+    312,
+    446,
+    329,
+    524
+   ],
+   "text": "8945 679 84 305",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    312,
+    601,
+    331,
+    672
+   ],
+   "text": "jerry.b@lid.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    312,
+    766,
+    329,
+    845
+   ],
+   "text": "Email 4/13/2013",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "連絡履歴および日付"
+  },
+  {
+   "box_2d": [
+    387,
+    326,
+    406,
+    412
+   ],
+   "text": "Web Design Inc.",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    388,
+    602,
+    405,
+    676
+   ],
+   "text": "info@webd.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "企業のメールアドレス"
+  },
+  {
+   "box_2d": [
+    445,
+    285,
+    501,
+    310
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "個人の顔写真"
+  },
+  {
+   "box_2d": [
+    441,
+    326,
+    457,
+    411
+   ],
+   "text": "Rebecca Gardner",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名"
+  },
+  {
+   "box_2d": [
+    491,
+    326,
+    508,
+    400
+   ],
+   "text": "Web Design Inc.",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "所属企業名"
+  },
+  {
+   "box_2d": [
+    463,
+    602,
+    481,
+    734
+   ],
+   "text": "Rebecca.Gardner@mail.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    463,
+    766,
+    481,
+    842
+   ],
+   "text": "Lunch 9/6/2013",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "予定内容および日付"
+  },
+  {
+   "box_2d": [
+    543,
+    285,
+    600,
+    310
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "個人の顔写真"
+  },
+  {
+   "box_2d": [
+    528,
+    326,
+    544,
+    407
+   ],
+   "text": "Vanessa Garden",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名"
+  },
+  {
+   "box_2d": [
+    578,
+    326,
+    619,
+    416
+   ],
+   "text": "Bernard Garrison & Co.",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "所属企業名"
+  },
+  {
+   "box_2d": [
+    562,
+    446,
+    578,
+    536
+   ],
+   "text": "+43 48 697 93 38",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    563,
+    602,
+    581,
+    757
+   ],
+   "text": "vanessa.garden@bernardgarris...",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    639,
+    285,
+    696,
+    310
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "個人の顔写真"
+  },
+  {
+   "box_2d": [
+    636,
+    326,
+    653,
+    376
+   ],
+   "text": "John Soto",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名"
+  },
+  {
+   "box_2d": [
+    687,
+    326,
+    705,
+    427
+   ],
+   "text": "ABC Family Insurance",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "所属企業名"
+  },
+  {
+   "box_2d": [
+    659,
+    446,
+    677,
+    517
+   ],
+   "text": "(209) 549-2386",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    659,
+    601,
+    677,
+    694
+   ],
+   "text": "JohnSoto@abc.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    659,
+    766,
+    676,
+    848
+   ],
+   "text": "Lunch 4/19/2014",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "予定内容および日付"
+  },
+  {
+   "box_2d": [
+    723,
+    326,
+    764,
+    384
+   ],
+   "text": "ABC Family Insurance",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    735,
+    446,
+    752,
+    517
+   ],
+   "text": "(209) 549-2385",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    735,
+    602,
+    752,
+    668
+   ],
+   "text": "info@abc.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "企業のメールアドレス"
+  },
+  {
+   "box_2d": [
+    735,
+    766,
+    752,
+    848
+   ],
+   "text": "Demo 4/28/2014",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "予定内容および日付"
+  },
+  {
+   "box_2d": [
+    788,
+    326,
+    830,
+    389
+   ],
+   "text": "Bradshaw Corporation",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    800,
+    446,
+    816,
+    510
+   ],
+   "text": "444-888-5623",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    800,
+    602,
+    817,
+    699
+   ],
+   "text": "bradshaw@mail.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "企業のメールアドレス"
+  },
+  {
+   "box_2d": [
+    856,
+    285,
+    913,
+    310
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "個人の顔写真"
+  },
+  {
+   "box_2d": [
+    854,
+    326,
+    872,
+    411
+   ],
+   "text": "Jeffrey Bradshaw",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名"
+  },
+  {
+   "box_2d": [
+    904,
+    326,
+    922,
+    430
+   ],
+   "text": "Bradshaw Corporation",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "所属企業名"
+  },
+  {
+   "box_2d": [
+    876,
+    602,
+    893,
+    699
+   ],
+   "text": "bradshaw@mail.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    876,
+    766,
+    893,
+    868
+   ],
+   "text": "Phone call 4/13/2013",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "連絡履歴および日付"
+  },
+  {
+   "box_2d": [
+    944,
+    285,
+    1000,
+    310
+   ],
+   "text": "",
+   "class": "personal",
+   "kind": "face_photo",
+   "confidence": "high",
+   "note_ja": "個人の顔写真"
+  },
+  {
+   "box_2d": [
+    941,
+    326,
+    957,
+    387
+   ],
+   "text": "Helen Evans",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人の氏名"
+  },
+  {
+   "box_2d": [
+    990,
+    326,
+    1000,
+    428
+   ],
+   "text": "Bradshaw Corporation",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "所属企業名（一部見切れ）"
+  },
+  {
+   "box_2d": [
+    963,
+    602,
+    981,
+    718
+   ],
+   "text": "Helen.Evans@gmail.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    963,
+    766,
+    980,
+    908
+   ],
+   "text": "Phone call 6:00 AM 4/16/2013",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "連絡履歴および日時"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    19,
+    50,
+    138
+   ],
+   "what": "ONLYOFFICE product logo"
+  },
+  {
+   "box_2d": [
+    11,
+    623,
+    52,
+    880
+   ],
+   "what": "Top navigation toolbar icons with notification badges"
+  },
+  {
+   "box_2d": [
+    96,
+    19,
+    140,
+    168
+   ],
+   "what": "Green Create New action button"
+  },
+  {
+   "box_2d": [
+    97,
+    301,
+    132,
+    806
+   ],
+   "what": "Search bar with placeholder text enter your query"
+  },
+  {
+   "box_2d": [
+    172,
+    255,
+    203,
+    563
+   ],
+   "what": "Toolbar buttons (Send Email, Add Tag, Create New Task, Delete) with dropdown arrows"
+  },
+  {
+   "box_2d": [
+    224,
+    284,
+    271,
+    320
+   ],
+   "what": "Company logo thumbnail with tiny graphic"
+  },
+  {
+   "box_2d": [
+    376,
+    284,
+    423,
+    320
+   ],
+   "what": "Company logo graphic with decorative text"
+  },
+  {
+   "box_2d": [
+    719,
+    284,
+    766,
+    320
+   ],
+   "what": "Company illustration logo"
+  },
+  {
+   "box_2d": [
+    785,
+    285,
+    830,
+    320
+   ],
+   "what": "Rainbow company logo icon"
+  },
+  {
+   "box_2d": [
+    231,
+    941,
+    261,
+    957
+   ],
+   "what": "Row action dropdown circle icon"
+  },
+  {
+   "box_2d": [
+    959,
+    22,
+    983,
+    60
+   ],
+   "what": "Bottom-left chat and expand UI icons"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829981-76QpZcO27zQt6rQGrBXI",
+  "usage": {
+   "prompt_tokens": 3007,
+   "completion_tokens": 8108,
+   "total_tokens": 11115,
+   "cost": 0.0653205,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0653205,
+    "upstream_inference_prompt_cost": 0.0045105,
+    "upstream_inference_completions_cost": 0.06081
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4792,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 41.2,
+  "input_size": [
+   960,
+   590
+  ]
+ }
+}

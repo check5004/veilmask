@@ -1,0 +1,326 @@
+{
+ "screen_type": "code editor showing .env.production file",
+ "language": "ja",
+ "summary_ja": "コードエディタ上に本番環境用の.env.productionファイルが開かれており、DBパスワード、Stripeシークレットキー、SMTP認証情報、JWT署名キー、Sentry DSNなどの機密情報や、担当者名・メールアドレス・内部ホスト名が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    43,
+    39,
+    60,
+    93
+   ],
+   "text": "ORDER-API",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "組織やシステムを特定できる内部プロジェクト名"
+  },
+  {
+   "box_2d": [
+    106,
+    275,
+    126,
+    424
+   ],
+   "text": "https://shop.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "アプリケーションの本番URL・ドメイン名"
+  },
+  {
+   "box_2d": [
+    132,
+    378,
+    154,
+    404
+   ],
+   "text": "岡本",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "コメント内に記載された担当者の苗字"
+  },
+  {
+   "box_2d": [
+    159,
+    275,
+    179,
+    500
+   ],
+   "text": "prd-db-primary.internal.corp.example",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部データベースサーバーのホスト名"
+  },
+  {
+   "box_2d": [
+    186,
+    275,
+    206,
+    301
+   ],
+   "text": "5432",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "内部DBホストに紐づくポート番号"
+  },
+  {
+   "box_2d": [
+    213,
+    275,
+    233,
+    338
+   ],
+   "text": "shop_admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "データベースの接続ユーザー名"
+  },
+  {
+   "box_2d": [
+    239,
+    300,
+    259,
+    400
+   ],
+   "text": "Tq7!vN2@pXe9#Lw4",
+   "class": "secret",
+   "kind": "password",
+   "confidence": "high",
+   "note_ja": "本番データベースのパスワード"
+  },
+  {
+   "box_2d": [
+    292,
+    337,
+    312,
+    654
+   ],
+   "text": "sk_test_51QzX8kLmN3pR7tV2wY6aB9cD4eF0gH5jK1mN8pQ3rS",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "StripeのAPIシークレットキー"
+  },
+  {
+   "box_2d": [
+    319,
+    362,
+    339,
+    586
+   ],
+   "text": "whsec_9Fk2Lm7Qp4Rt8Vx1Zb6Nc3Hd5Js0Wa",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "Stripe Webhookの署名シークレット"
+  },
+  {
+   "box_2d": [
+    372,
+    288,
+    392,
+    395
+   ],
+   "text": "smtp.corp.example",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部SMTPサーバーのホスト名"
+  },
+  {
+   "box_2d": [
+    399,
+    288,
+    419,
+    438
+   ],
+   "text": "noreply@shop.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "SMTP送信用のメールアドレス"
+  },
+  {
+   "box_2d": [
+    425,
+    288,
+    445,
+    420
+   ],
+   "text": "mail-Pass-2026-Winter",
+   "class": "secret",
+   "kind": "password",
+   "confidence": "high",
+   "note_ja": "SMTPサーバーの認証パスワード"
+  },
+  {
+   "box_2d": [
+    479,
+    300,
+    499,
+    487
+   ],
+   "text": "sasaki.misaki@corp.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人名を含む管理者メールアドレス"
+  },
+  {
+   "box_2d": [
+    505,
+    325,
+    525,
+    716
+   ],
+   "text": "3b9f1d7a5c2e8f4b6a0d9c3e7f1b5a8d2c6e0f4a9b3d7c1e5f8a2b6d0c4e9f3",
+   "class": "secret",
+   "kind": "private_key",
+   "confidence": "high",
+   "note_ja": "JWTの署名に使用される秘密鍵"
+  },
+  {
+   "box_2d": [
+    532,
+    294,
+    552,
+    790
+   ],
+   "text": "https://8f2c4a6e1b3d5f7a9c0e2b4d6f8a1c3e@o123456.ingest.sentry.example/4508812",
+   "class": "secret",
+   "kind": "credential_url",
+   "confidence": "high",
+   "note_ja": "認証トークンと組織・プロジェクトIDを含むSentry DSN"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    12,
+    7,
+    41,
+    26
+   ],
+   "what": "Explorer icon in activity bar"
+  },
+  {
+   "box_2d": [
+    61,
+    7,
+    89,
+    26
+   ],
+   "what": "Search magnifying glass icon in activity bar"
+  },
+  {
+   "box_2d": [
+    110,
+    7,
+    139,
+    26
+   ],
+   "what": "Source control git branch icon in activity bar"
+  },
+  {
+   "box_2d": [
+    160,
+    7,
+    189,
+    26
+   ],
+   "what": "Run and debug bug icon in activity bar"
+  },
+  {
+   "box_2d": [
+    209,
+    7,
+    238,
+    26
+   ],
+   "what": "Extensions cube icon in activity bar"
+  },
+  {
+   "box_2d": [
+    926,
+    7,
+    955,
+    26
+   ],
+   "what": "Accounts user silhouette icon in activity bar"
+  },
+  {
+   "box_2d": [
+    968,
+    7,
+    996,
+    26
+   ],
+   "what": "Settings gear icon in activity bar"
+  },
+  {
+   "box_2d": [
+    12,
+    270,
+    26,
+    281
+   ],
+   "what": "Close tab X icon"
+  },
+  {
+   "box_2d": [
+    73,
+    40,
+    285,
+    52
+   ],
+   "what": "Folder and file type icons in explorer tree"
+  },
+  {
+   "box_2d": [
+    978,
+    198,
+    994,
+    211
+   ],
+   "what": "Git branch icon in bottom status bar"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856351-ATYuXvrtrhGNQh6Ip8GQ",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 8766,
+   "total_tokens": 11774,
+   "cost": 0.070257,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.070257,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.065745
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7107,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 39.7,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

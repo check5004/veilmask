@@ -46,7 +46,7 @@ pub struct Detection {
 }
 
 /// Options for turning text findings into pixel regions.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct MapOptions {
     /// Extra margin around each region, as a fraction of the line height.
     pub pad_ratio: f32,
@@ -72,11 +72,60 @@ impl Default for MapOptions {
     }
 }
 
-/// Scan OCR lines and return the pixel regions to mask.
+/// Default margin around detected text, in percent of the line height.
+pub const DEFAULT_PADDING_PERCENT: u32 = 25;
+/// Largest margin that can be chosen.
+pub const MAX_PADDING_PERCENT: u32 = 150;
+
+impl MapOptions {
+    /// Set the margin around detected text, in percent of the line height.
+    /// Below the default, the minimum in pixels shrinks along with it, so
+    /// that 0 means no margin at all.
+    pub fn with_padding_percent(mut self, percent: u32) -> MapOptions {
+        let percent = percent.min(MAX_PADDING_PERCENT);
+        let default = MapOptions::default();
+        self.pad_ratio = percent as f32 / 100.0;
+        self.min_pad = (default.min_pad * percent as i32 / DEFAULT_PADDING_PERCENT as i32)
+            .min(default.min_pad);
+        self
+    }
+
+    /// Grow the box of a text on a line of height `line_h` by the margin.
+    pub fn pad(&self, r: Rect, line_h: u32) -> Rect {
+        let p = ((line_h as f32 * self.pad_ratio).ceil() as i32).max(self.min_pad);
+        r.pad(p)
+    }
+}
+
+/// A detection before the margin is added, so that the margin can be changed
+/// later without scanning again.
+#[derive(Debug, Clone, PartialEq)]
+pub struct TextDetection {
+    /// `rect` is the box of the text itself.
+    pub detection: Detection,
+    pub line_h: u32,
+}
+
+/// Scan OCR lines and return the pixel regions to mask, margin included.
+pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<Detection> {
+    detect_text_in_lines(scanner, lines, opt)
+        .into_iter()
+        .map(|t| Detection {
+            rect: opt.pad(t.detection.rect, t.line_h),
+            ..t.detection
+        })
+        .collect()
+}
+
+/// Scan OCR lines and return the boxes of the text to mask, without margin.
 ///
 /// Rules run on each line; layout heuristics (form labels, address blocks,
 /// table columns, repeated names) then add what the rules alone miss.
-pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<Detection> {
+pub fn detect_text_in_lines(
+    scanner: &Scanner,
+    lines: &[OcrLine],
+    opt: MapOptions,
+) -> Vec<TextDetection> {
     let mut hits = Vec::new();
     for (i, line) in lines.iter().enumerate() {
         for f in scanner.scan(&line.text) {
@@ -91,7 +140,7 @@ pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) ->
         }
     }
     let extra = layout::layout_hits(scanner, lines, &hits, opt.layout);
-    let mut out: Vec<Detection> = hits
+    let mut out: Vec<TextDetection> = hits
         .into_iter()
         .chain(extra)
         .filter(|x| x.end > x.start || lines[x.line].text.is_empty())
@@ -102,16 +151,19 @@ pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) ->
             } else {
                 span_rect(line, x.start, x.end)
             };
-            Detection {
-                rect: pad(rect, line.bbox.h, opt),
-                class: x.class,
-                rule_id: x.rule_id,
-                rule_name: x.rule_name,
+            TextDetection {
+                detection: Detection {
+                    rect,
+                    class: x.class,
+                    rule_id: x.rule_id,
+                    rule_name: x.rule_name,
+                },
+                line_h: line.bbox.h,
             }
         })
         .collect();
     if opt.join_adjacent_lines {
-        out.extend(detect_wrapped(scanner, lines, opt));
+        out.extend(detect_wrapped(scanner, lines));
     }
     out
 }
@@ -119,7 +171,7 @@ pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) ->
 /// Secrets that wrap: join each line with the line just below it (same left
 /// edge, close vertically) and mask both parts of any finding that crosses
 /// the join.
-fn detect_wrapped(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<Detection> {
+fn detect_wrapped(scanner: &Scanner, lines: &[OcrLine]) -> Vec<TextDetection> {
     let mut out = Vec::new();
     for (i, a) in lines.iter().enumerate() {
         let Some(b) = lines.iter().enumerate().find_map(|(j, b)| {
@@ -138,12 +190,15 @@ fn detect_wrapped(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<
             if f.start < cut && f.end > cut && !f.fallback {
                 let ra = span_rect(a, f.start, cut);
                 let rb = span_rect(b, 0, f.end - cut);
-                for (r, h) in [(ra, a.bbox.h), (rb, b.bbox.h)] {
-                    out.push(Detection {
-                        rect: pad(r, h, opt),
-                        class: f.class,
-                        rule_id: f.rule_id.clone(),
-                        rule_name: f.rule_name.clone(),
+                for (rect, line_h) in [(ra, a.bbox.h), (rb, b.bbox.h)] {
+                    out.push(TextDetection {
+                        detection: Detection {
+                            rect,
+                            class: f.class,
+                            rule_id: f.rule_id.clone(),
+                            rule_name: f.rule_name.clone(),
+                        },
+                        line_h,
                     });
                 }
             }
@@ -160,11 +215,6 @@ impl BottomPlus for OcrLine {
     fn bottom_plus(&self, extra: i32) -> i32 {
         self.bbox.bottom() + extra
     }
-}
-
-fn pad(r: Rect, line_h: u32, opt: MapOptions) -> Rect {
-    let p = ((line_h as f32 * opt.pad_ratio).ceil() as i32).max(opt.min_pad);
-    r.pad(p)
 }
 
 /// Pixel rectangle of the byte range `start..end` of a line's text.
@@ -218,6 +268,23 @@ mod tests {
         };
         let r = span_rect(&line, 4, line.text.len());
         assert_eq!(r, Rect::new(40, 0, 200, 20));
+    }
+
+    #[test]
+    fn padding_percent() {
+        let r = Rect::new(100, 100, 50, 20);
+        let at = |p| MapOptions::default().with_padding_percent(p).pad(r, 20);
+        assert_eq!(at(0), r);
+        assert_eq!(
+            at(DEFAULT_PADDING_PERCENT),
+            MapOptions::default().pad(r, 20)
+        );
+        assert_eq!(at(100), r.pad(20));
+        assert_eq!(at(1000), at(MAX_PADDING_PERCENT));
+        // Small text keeps the minimum margin from the default upwards.
+        let small = |p| MapOptions::default().with_padding_percent(p).pad(r, 4);
+        assert_eq!(small(DEFAULT_PADDING_PERCENT), r.pad(3));
+        assert_eq!(small(50), r.pad(3));
     }
 
     #[test]

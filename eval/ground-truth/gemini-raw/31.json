@@ -1,0 +1,475 @@
+{
+ "screen_type": "e-commerce order detail admin page",
+ "language": "ja",
+ "summary_ja": "ECサイト管理画面の注文詳細ページであり、購入者の氏名・メールアドレス・電話番号・住所などの個人情報、注文番号・会員ID・取引IDなどのシステム識別子、およびクレジットカード情報や社内メモが含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    12,
+    907,
+    46,
+    928
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン中の担当者の姓の頭文字を含むアバターアイコン"
+  },
+  {
+   "box_2d": [
+    21,
+    935,
+    38,
+    987
+   ],
+   "text": "佐々木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中の管理者の氏名"
+  },
+  {
+   "box_2d": [
+    99,
+    217,
+    115,
+    320
+   ],
+   "text": "ORD-20261207-003958",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "注文を一意に識別する注文番号"
+  },
+  {
+   "box_2d": [
+    130,
+    211,
+    146,
+    305
+   ],
+   "text": "2026年12月7日 22:41",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文が行われた日時"
+  },
+  {
+   "box_2d": [
+    216,
+    569,
+    232,
+    600
+   ],
+   "text": "¥2,592",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "購入商品の小計金額"
+  },
+  {
+   "box_2d": [
+    258,
+    569,
+    274,
+    600
+   ],
+   "text": "¥4,840",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "購入商品の小計金額"
+  },
+  {
+   "box_2d": [
+    298,
+    578,
+    314,
+    600
+   ],
+   "text": "¥660",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文の送料"
+  },
+  {
+   "box_2d": [
+    339,
+    565,
+    356,
+    600
+   ],
+   "text": "¥8,092",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文の合計金額"
+  },
+  {
+   "box_2d": [
+    421,
+    171,
+    436,
+    276
+   ],
+   "text": "VISA **** **** **** 4242",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカードブランドおよび下4桁のカード番号"
+  },
+  {
+   "box_2d": [
+    421,
+    323,
+    436,
+    349
+   ],
+   "text": "08/29",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカードの有効期限"
+  },
+  {
+   "box_2d": [
+    446,
+    211,
+    461,
+    256
+   ],
+   "text": "A7731920",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "クレジットカード決済の承認番号"
+  },
+  {
+   "box_2d": [
+    446,
+    298,
+    462,
+    447
+   ],
+   "text": "ch_3QfZ8aJx2Ko9LmPq0R1sT4uV",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "決済システム上の取引ID"
+  },
+  {
+   "box_2d": [
+    130,
+    643,
+    147,
+    756
+   ],
+   "text": "森田 千尋（モリタ チヒロ）",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名とフリガナ"
+  },
+  {
+   "box_2d": [
+    156,
+    675,
+    172,
+    730
+   ],
+   "text": "M-00482917",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "購入者の会員ID"
+  },
+  {
+   "box_2d": [
+    183,
+    657,
+    199,
+    789
+   ],
+   "text": "chihiro.morita@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "購入者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    209,
+    657,
+    223,
+    722
+   ],
+   "text": "090-0000-4471",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    320,
+    644,
+    336,
+    695
+   ],
+   "text": "〒231-0023",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "お届け先の郵便番号"
+  },
+  {
+   "box_2d": [
+    345,
+    643,
+    362,
+    882
+   ],
+   "text": "神奈川県横浜市中区山下町25-1 ベイサイドコート1104",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    371,
+    643,
+    387,
+    687
+   ],
+   "text": "森田 千尋",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の受取人氏名"
+  },
+  {
+   "box_2d": [
+    396,
+    687,
+    412,
+    741
+   ],
+   "text": "12/10 午前中",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "顧客が指定した配送希望日時"
+  },
+  {
+   "box_2d": [
+    397,
+    793,
+    412,
+    864
+   ],
+   "text": "4389-0012-7765",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "配送業者の伝票番号"
+  },
+  {
+   "box_2d": [
+    509,
+    643,
+    526,
+    886
+   ],
+   "text": "前回配送時に不在。お客様より携帯への連絡希望あり",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客に関する自由記述の社内メモ"
+  },
+  {
+   "box_2d": [
+    509,
+    913,
+    526,
+    939
+   ],
+   "text": "佐々木",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "社内メモに記載された担当者の姓"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    23,
+    14,
+    46,
+    30
+   ],
+   "what": "shopping cart brand logo icon"
+  },
+  {
+   "box_2d": [
+    79,
+    14,
+    97,
+    27
+   ],
+   "what": "dashboard home icon"
+  },
+  {
+   "box_2d": [
+    124,
+    14,
+    142,
+    27
+   ],
+   "what": "orders cart icon"
+  },
+  {
+   "box_2d": [
+    169,
+    14,
+    187,
+    27
+   ],
+   "what": "products cube icon"
+  },
+  {
+   "box_2d": [
+    215,
+    14,
+    232,
+    27
+   ],
+   "what": "customers users icon"
+  },
+  {
+   "box_2d": [
+    260,
+    14,
+    276,
+    27
+   ],
+   "what": "shipping truck icon"
+  },
+  {
+   "box_2d": [
+    303,
+    14,
+    321,
+    25
+   ],
+   "what": "yen currency sales icon"
+  },
+  {
+   "box_2d": [
+    349,
+    14,
+    366,
+    27
+   ],
+   "what": "reports bar chart icon"
+  },
+  {
+   "box_2d": [
+    392,
+    14,
+    411,
+    27
+   ],
+   "what": "settings gear icon"
+  },
+  {
+   "box_2d": [
+    19,
+    862,
+    37,
+    874
+   ],
+   "what": "header search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    19,
+    884,
+    37,
+    895
+   ],
+   "what": "header notification bell icon"
+  },
+  {
+   "box_2d": [
+    214,
+    177,
+    232,
+    190
+   ],
+   "what": "product package box icon"
+  },
+  {
+   "box_2d": [
+    257,
+    177,
+    275,
+    190
+   ],
+   "what": "product package box icon"
+  },
+  {
+   "box_2d": [
+    185,
+    644,
+    196,
+    653
+   ],
+   "what": "email envelope icon"
+  },
+  {
+   "box_2d": [
+    210,
+    644,
+    222,
+    653
+   ],
+   "what": "telephone handset icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856137-Gfnd2cylBlS9zp7LZWd0",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 7621,
+   "total_tokens": 10629,
+   "cost": 0.0616695,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0616695,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.0571575
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5388,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 38.9,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

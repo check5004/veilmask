@@ -1,0 +1,175 @@
+{
+ "screen_type": "government registration web form (empty)",
+ "language": "en",
+ "summary_ja": "グジャラート州政府（OJAS）のオンライン登録フォームの画面です。すべての入力欄は未入力の状態であり、個人を特定できる情報や機密情報は含まれていません。",
+ "regions": [],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    10,
+    10,
+    38,
+    68
+   ],
+   "what": "browser navigation icons (back, forward, reload)"
+  },
+  {
+   "box_2d": [
+    12,
+    78,
+    38,
+    96
+   ],
+   "what": "browser address bar site settings icon"
+  },
+  {
+   "box_2d": [
+    12,
+    801,
+    38,
+    820
+   ],
+   "what": "browser bookmark star icon"
+  },
+  {
+   "box_2d": [
+    10,
+    833,
+    40,
+    912
+   ],
+   "what": "browser toolbar extension and sidebar icons"
+  },
+  {
+   "box_2d": [
+    5,
+    917,
+    45,
+    976
+   ],
+   "what": "browser profile status pill ('Paused') with generic icon"
+  },
+  {
+   "box_2d": [
+    10,
+    980,
+    40,
+    994
+   ],
+   "what": "browser three-dot menu icon"
+  },
+  {
+   "box_2d": [
+    268,
+    34,
+    329,
+    46
+   ],
+   "what": "radio button UI controls under Gender"
+  },
+  {
+   "box_2d": [
+    268,
+    173,
+    329,
+    185
+   ],
+   "what": "radio button UI controls under ReSelect Gender"
+  },
+  {
+   "box_2d": [
+    268,
+    504,
+    293,
+    515
+   ],
+   "what": "selected radio button icon for Married"
+  },
+  {
+   "box_2d": [
+    268,
+    586,
+    293,
+    597
+   ],
+   "what": "unselected radio button icon for Unmarried"
+  },
+  {
+   "box_2d": [
+    268,
+    697,
+    293,
+    708
+   ],
+   "what": "unselected radio button icon for Separated"
+  },
+  {
+   "box_2d": [
+    172,
+    82,
+    192,
+    92
+   ],
+   "what": "dropdown chevron icon in Title field"
+  },
+  {
+   "box_2d": [
+    275,
+    951,
+    295,
+    961
+   ],
+   "what": "dropdown chevron icon in Category field"
+  },
+  {
+   "box_2d": [
+    564,
+    385,
+    583,
+    396
+   ],
+   "what": "textarea resize handle icon for Present Address"
+  },
+  {
+   "box_2d": [
+    564,
+    943,
+    583,
+    953
+   ],
+   "what": "textarea resize handle icon for Permanent Address"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829749-0U4qtqvYxBUIsv2zhaW2",
+  "usage": {
+   "prompt_tokens": 2996,
+   "completion_tokens": 2483,
+   "total_tokens": 5479,
+   "cost": 0.0231165,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0231165,
+    "upstream_inference_prompt_cost": 0.004494,
+    "upstream_inference_completions_cost": 0.0186225
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1680,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 16.6,
+  "input_size": [
+   960,
+   483
+  ]
+ }
+}

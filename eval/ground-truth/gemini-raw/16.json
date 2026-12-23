@@ -1,0 +1,577 @@
+{
+ "screen_type": "Element (Matrix) chat client",
+ "language": "en",
+ "summary_ja": "Matrixクライアント（Element）のチャット画面で、参加しているルーム名、ユーザーの表示名やユーザー名、イニシャルアバター、メッセージ本文および送信時刻が含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    98,
+    152,
+    151,
+    178
+   ],
+   "text": "K",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "上部のルーム・ユーザー一覧にあるイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    347,
+    92,
+    375,
+    206
+   ],
+   "text": "Plasma Development",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    415,
+    92,
+    444,
+    179
+   ],
+   "text": "Anime & Manga",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    483,
+    92,
+    511,
+    160
+   ],
+   "text": "Haiku - Main",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    552,
+    92,
+    579,
+    212
+   ],
+   "text": "Element Web/Desktop",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "左側のルーム一覧にあるチャットルーム名"
+  },
+  {
+   "box_2d": [
+    619,
+    92,
+    646,
+    149
+   ],
+   "text": "Arch Linux",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    688,
+    92,
+    713,
+    125
+   ],
+   "text": "Otaku",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    755,
+    92,
+    783,
+    177
+   ],
+   "text": "openSUSE Bar",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    823,
+    92,
+    850,
+    149
+   ],
+   "text": "Matrix HQ",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    890,
+    92,
+    918,
+    195
+   ],
+   "text": "Open Build Service",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが参加しているチャットルーム名"
+  },
+  {
+   "box_2d": [
+    36,
+    372,
+    65,
+    512
+   ],
+   "text": "Element Web/Desktop",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ヘッダーに表示されている現在のチャットルーム名"
+  },
+  {
+   "box_2d": [
+    29,
+    943,
+    66,
+    962
+   ],
+   "text": "N",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "medium",
+   "note_ja": "参加メンバーのイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    113,
+    396,
+    135,
+    428
+   ],
+   "text": "jgrete",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "ルームに参加したユーザー名"
+  },
+  {
+   "box_2d": [
+    161,
+    338,
+    208,
+    362
+   ],
+   "text": "B",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "Britain Taylorのイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    170,
+    381,
+    198,
+    456
+   ],
+   "text": "Britain Taylor",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の氏名・表示名"
+  },
+  {
+   "box_2d": [
+    214,
+    381,
+    242,
+    831
+   ],
+   "text": "is there a way to access previous history messages? I finallly verified my sessions and now all",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが送信したチャットメッセージ本文（1行目）"
+  },
+  {
+   "box_2d": [
+    248,
+    381,
+    276,
+    684
+   ],
+   "text": "communication is showing, \"unable to decrypt message\"",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが送信したチャットメッセージ本文（2行目）"
+  },
+  {
+   "box_2d": [
+    300,
+    381,
+    323,
+    393
+   ],
+   "text": "A",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "antidanik001の小さいイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    302,
+    396,
+    322,
+    464
+   ],
+   "text": "antidanik001",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "ルームに参加したユーザー名"
+  },
+  {
+   "box_2d": [
+    352,
+    338,
+    400,
+    362
+   ],
+   "text": "A",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "antidanik001のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    361,
+    381,
+    385,
+    454
+   ],
+   "text": "antidanik001",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "メッセージ送信者のユーザー名"
+  },
+  {
+   "box_2d": [
+    404,
+    381,
+    429,
+    412
+   ],
+   "text": "Я тут",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが送信したチャットメッセージ本文"
+  },
+  {
+   "box_2d": [
+    471,
+    381,
+    498,
+    483
+   ],
+   "text": "Michael (t3chguy)",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メッセージ送信者の名前とハンドル名"
+  },
+  {
+   "box_2d": [
+    514,
+    392,
+    537,
+    403
+   ],
+   "text": "B",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "引用元のBritain Taylorのイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    516,
+    406,
+    540,
+    479
+   ],
+   "text": "Britain Taylor",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "返信で引用されたユーザーの氏名・表示名"
+  },
+  {
+   "box_2d": [
+    556,
+    392,
+    583,
+    840
+   ],
+   "text": "is there a way to access previous history messages? I finallly verified my sessions and now all",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信で引用されたメッセージ本文（1行目）"
+  },
+  {
+   "box_2d": [
+    589,
+    392,
+    617,
+    695
+   ],
+   "text": "communication is showing, \"unable to decrypt message\"",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信で引用されたメッセージ本文（2行目）"
+  },
+  {
+   "box_2d": [
+    638,
+    381,
+    666,
+    734
+   ],
+   "text": "sounds like your other sessions didn't back up keys to your server",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが送信した返信メッセージ本文"
+  },
+  {
+   "box_2d": [
+    682,
+    392,
+    706,
+    403
+   ],
+   "text": "A",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "引用元のantidanik001のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    684,
+    405,
+    707,
+    477
+   ],
+   "text": "antidanik001",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "返信で引用されたユーザー名"
+  },
+  {
+   "box_2d": [
+    724,
+    392,
+    749,
+    422
+   ],
+   "text": "Я тут",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信で引用されたメッセージ本文"
+  },
+  {
+   "box_2d": [
+    771,
+    381,
+    798,
+    566
+   ],
+   "text": "this room is English speaking only",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが送信した返信メッセージ本文"
+  },
+  {
+   "box_2d": [
+    825,
+    396,
+    846,
+    544
+   ],
+   "text": "VulcanSphere in the Matrix.org",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "ルームに参加したユーザーの表示名"
+  },
+  {
+   "box_2d": [
+    857,
+    339,
+    878,
+    363
+   ],
+   "text": "22:27",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "イベント発生時刻"
+  },
+  {
+   "box_2d": [
+    858,
+    396,
+    880,
+    544
+   ],
+   "text": "VulcanSphere in the Matrix.org",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "プロフィール画像を変更したユーザーの表示名"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    15,
+    12,
+    66,
+    38
+   ],
+   "what": "Anime-style user avatar in top-left corner"
+  },
+  {
+   "box_2d": [
+    15,
+    59,
+    67,
+    281
+   ],
+   "what": "Search input box with magnifying glass icon and Ctrl K shortcut badge"
+  },
+  {
+   "box_2d": [
+    96,
+    9,
+    164,
+    42
+   ],
+   "what": "Home icon with unread notification badge 1"
+  },
+  {
+   "box_2d": [
+    401,
+    13,
+    452,
+    39
+   ],
+   "what": "Green letter D space icon in left navigation bar"
+  },
+  {
+   "box_2d": [
+    98,
+    60,
+    151,
+    87
+   ],
+   "what": "Element logo icon in top quick-access strip"
+  },
+  {
+   "box_2d": [
+    98,
+    90,
+    151,
+    117
+   ],
+   "what": "Matrix HQ icon with letter m in top quick-access strip"
+  },
+  {
+   "box_2d": [
+    18,
+    333,
+    81,
+    364
+   ],
+   "what": "Element Web/Desktop room logo icon in header"
+  },
+  {
+   "box_2d": [
+    31,
+    825,
+    67,
+    908
+   ],
+   "what": "Header toolbar icons for call, room info, and threads"
+  },
+  {
+   "box_2d": [
+    939,
+    919,
+    977,
+    985
+   ],
+   "what": "Message composer toolbar icons (emoji, attachment, more options)"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829828-44upJAbBZB6ezUJvJk5X",
+  "usage": {
+   "prompt_tokens": 2996,
+   "completion_tokens": 7839,
+   "total_tokens": 10835,
+   "cost": 0.0632865,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0632865,
+    "upstream_inference_prompt_cost": 0.004494,
+    "upstream_inference_completions_cost": 0.0587925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4246,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 38.8,
+  "input_size": [
+   960,
+   475
+  ]
+ }
+}

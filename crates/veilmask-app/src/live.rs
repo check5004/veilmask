@@ -7,11 +7,11 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::sync::{Arc, Mutex, Weak};
 use std::time::Duration;
-use veilmask_core::ocr::TextLocator;
+use veilmask_core::ocr::{MapOptions, TextLocator};
 use veilmask_core::{Engine, Profile, Rect};
 use veilmask_live::{
-    CaptureTarget, DesktopRect, FixedMask, LiveOptions, LiveSession, Snapshot, State, TargetId,
-    list_targets, source,
+    CaptureTarget, DesktopRect, FixedMask, LiveOptions, LiveSession, MaskerOptions, Snapshot,
+    State, TargetId, list_targets, source,
 };
 
 const SHARE_TITLE: &str = "veilmask 共有用";
@@ -40,6 +40,7 @@ struct Running {
     size: Vec2,
     /// The settings the session works with.
     profile: Profile,
+    map: MapOptions,
 }
 
 pub struct LiveView {
@@ -50,6 +51,8 @@ pub struct LiveView {
     selected: Option<TargetId>,
     running: Option<Running>,
     fixed: Vec<FixedMask>,
+    /// The chosen margin around the text, as of the last `update`.
+    map: MapOptions,
     show_pointer: bool,
     preview: Option<(u64, egui::TextureHandle)>,
     /// What the page shows of the session.
@@ -67,6 +70,7 @@ impl LiveView {
             selected: None,
             running: None,
             fixed: Vec::new(),
+            map: MapOptions::default(),
             show_pointer: true,
             preview: None,
             shown: None,
@@ -79,25 +83,33 @@ impl LiveView {
     }
 
     /// The rules themselves changed (word list, config file).
-    pub fn rules_changed(&mut self, engine: &Engine, profile: &Profile) {
+    pub fn rules_changed(&mut self, engine: &Engine, profile: &Profile, map: MapOptions) {
         if let Some(r) = &mut self.running {
             r.profile = profile.clone();
+            r.map = map;
             r.share
                 .session
-                .set_profile(engine.scanner(profile), profile.clone());
+                .set_rules(engine.scanner(profile), profile.clone(), map);
         }
     }
 
     /// Keep the share window alive; call in every pass, whatever is shown in
     /// the main window.
-    pub fn update(&mut self, ctx: &egui::Context, engine: &Engine, profile: &Profile) {
+    pub fn update(
+        &mut self,
+        ctx: &egui::Context,
+        engine: &Engine,
+        profile: &Profile,
+        map: MapOptions,
+    ) {
+        self.map = map;
         let Some(r) = &self.running else { return };
         if r.share.closed.load(Ordering::Relaxed) {
             self.stop();
             return;
         }
-        if r.profile != *profile {
-            self.rules_changed(engine, profile);
+        if r.profile != *profile || r.map != map {
+            self.rules_changed(engine, profile, map);
         }
         let Some(r) = &self.running else { return };
         let builder = ViewportBuilder::default()
@@ -136,7 +148,10 @@ impl LiveView {
         };
         let options = LiveOptions {
             fps,
-            ..Default::default()
+            masker: MaskerOptions {
+                map: self.map,
+                ..Default::default()
+            },
         };
         let c = ctx.clone();
         let session = LiveSession::start(
@@ -180,6 +195,7 @@ impl LiveView {
             share,
             size: Vec2::new(w * fit, h * fit),
             profile: profile.clone(),
+            map: self.map,
         });
     }
 

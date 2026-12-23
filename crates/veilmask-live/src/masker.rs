@@ -131,7 +131,8 @@ impl LiveMasker {
 
     /// Use other rules from the next frame on. The text already read is kept
     /// and scanned again, so this needs no OCR.
-    pub fn set_profile(&mut self, scanner: Scanner, profile: Profile) {
+    pub fn set_rules(&mut self, scanner: Scanner, profile: Profile, map: MapOptions) {
+        self.opt.map = map;
         self.scanner = scanner;
         self.profile = profile;
         self.stale = true;
@@ -718,9 +719,24 @@ mod tests {
 
         let e = Engine::builtin();
         let p = e.profile("ai_upload").unwrap().clone();
-        m.set_profile(e.scanner(&p), p);
+        m.set_rules(e.scanner(&p), p.clone(), MapOptions::default());
         let out = m.process(&ocr, img.clone(), &[]).unwrap();
         assert!(read(&out.image).is_empty());
+        assert_eq!(ocr.calls.load(Ordering::Relaxed), 1);
+
+        // So does a wider margin.
+        let covered = |out: &MaskedFrame| {
+            let mut changed = 0;
+            for (a, b) in out.image.pixels().zip(img.pixels()) {
+                changed += u32::from(a != b);
+            }
+            changed
+        };
+        let before = covered(&out);
+        let map = MapOptions::default().with_padding_percent(150);
+        m.set_rules(e.scanner(&p), p, map);
+        let out = m.process(&ocr, img.clone(), &[]).unwrap();
+        assert!(covered(&out) > before);
         assert_eq!(ocr.calls.load(Ordering::Relaxed), 1);
 
         // A new fixed mask is drawn at once, too.

@@ -1,0 +1,339 @@
+{
+ "screen_type": "desktop file explorer window",
+ "language": "ja",
+ "summary_ja": "日本語版Windowsのエクスプローラー風の画面で、営業資料フォルダ内のファイル一覧が表示されている。ユーザー名や組織名を含むファイルパス、顧客名・個人名・請求書番号・ステージング環境情報を含むファイル名、更新日時が機密情報として含まれる。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    27,
+    33,
+    66
+   ],
+   "text": "営業資料",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "medium",
+   "note_ja": "ユーザーが作成したフォルダ名であり、作業内容を推測できる情報"
+  },
+  {
+   "box_2d": [
+    57,
+    76,
+    77,
+    361
+   ],
+   "text": "C:\\Users\\r.fujita\\OneDrive - アオバ開発\\営業資料\\2026下期",
+   "class": "personal",
+   "kind": "file_path",
+   "confidence": "high",
+   "note_ja": "ユーザー名（r.fujita）および組織名（アオバ開発）を含むローカルファイルパス"
+  },
+  {
+   "box_2d": [
+    57,
+    840,
+    76,
+    914
+   ],
+   "text": "2026下期の検索",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "現在のフォルダ名（2026下期）が検索欄に表示されている"
+  },
+  {
+   "box_2d": [
+    268,
+    27,
+    287,
+    133
+   ],
+   "text": "OneDrive - アオバ開発",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "組織名（アオバ開発）を含むOneDrive表示名"
+  },
+  {
+   "box_2d": [
+    186,
+    189,
+    206,
+    404
+   ],
+   "text": "見積書_ミナトロジスティクス_Q-2026-1187.pdf",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名（ミナトロジスティクス）および見積番号を含むファイル名"
+  },
+  {
+   "box_2d": [
+    186,
+    613,
+    206,
+    709
+   ],
+   "text": "2026/12/05 18:02",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ファイルの更新日時"
+  },
+  {
+   "box_2d": [
+    229,
+    189,
+    250,
+    317
+   ],
+   "text": "顧客リスト_2026下期.xlsx",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "業務内容が分かるユーザー作成ファイル名"
+  },
+  {
+   "box_2d": [
+    229,
+    613,
+    249,
+    708
+   ],
+   "text": "2026/12/06 09:41",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ファイルの更新日時"
+  },
+  {
+   "box_2d": [
+    272,
+    189,
+    293,
+    308
+   ],
+   "text": "議事録_1209_西村様.docx",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人名（西村様）を含むファイル名"
+  },
+  {
+   "box_2d": [
+    272,
+    613,
+    292,
+    709
+   ],
+   "text": "2026/12/09 17:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ファイルの更新日時"
+  },
+  {
+   "box_2d": [
+    316,
+    189,
+    336,
+    310
+   ],
+   "text": "本人確認書類_近藤悠斗.jpg",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人名（近藤悠斗）および本人確認書類であることを示すファイル名"
+  },
+  {
+   "box_2d": [
+    316,
+    613,
+    335,
+    708
+   ],
+   "text": "2026/12/03 11:12",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ファイルの更新日時"
+  },
+  {
+   "box_2d": [
+    358,
+    189,
+    378,
+    266
+   ],
+   "text": "stg接続情報.txt",
+   "class": "infra",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ステージング環境（stg）の接続情報を示すファイル名"
+  },
+  {
+   "box_2d": [
+    358,
+    613,
+    378,
+    708
+   ],
+   "text": "2026/12/08 14:05",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ファイルの更新日時"
+  },
+  {
+   "box_2d": [
+    401,
+    189,
+    421,
+    345
+   ],
+   "text": "請求書_INV-2026-1209-07.pdf",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書番号（INV-2026-1209-07）を含むファイル名"
+  },
+  {
+   "box_2d": [
+    401,
+    613,
+    421,
+    709
+   ],
+   "text": "2026/12/09 10:42",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "ファイルの更新日時"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    9,
+    32,
+    23
+   ],
+   "what": "title bar folder icon"
+  },
+  {
+   "box_2d": [
+    10,
+    940,
+    32,
+    991
+   ],
+   "what": "window minimize maximize close buttons"
+  },
+  {
+   "box_2d": [
+    56,
+    8,
+    76,
+    65
+   ],
+   "what": "navigation back forward up refresh icons"
+  },
+  {
+   "box_2d": [
+    56,
+    822,
+    76,
+    836
+   ],
+   "what": "search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    95,
+    7,
+    118,
+    333
+   ],
+   "what": "explorer toolbar icons and fixed Japanese action labels"
+  },
+  {
+   "box_2d": [
+    141,
+    10,
+    258,
+    100
+   ],
+   "what": "sidebar icons and generic Windows folder labels"
+  },
+  {
+   "box_2d": [
+    299,
+    10,
+    351,
+    80
+   ],
+   "what": "sidebar PC and Network icons and labels"
+  },
+  {
+   "box_2d": [
+    140,
+    169,
+    169,
+    825
+   ],
+   "what": "file list column headers"
+  },
+  {
+   "box_2d": [
+    186,
+    174,
+    422,
+    187
+   ],
+   "what": "document file icons in the file list"
+  },
+  {
+   "box_2d": [
+    974,
+    7,
+    995,
+    59
+   ],
+   "what": "bottom status bar item count text"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442875-xQLUozEqcHuZxy0rrMpo",
+  "usage": {
+   "prompt_tokens": 3043,
+   "completion_tokens": 5842,
+   "total_tokens": 8885,
+   "cost": 0.0483795,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0483795,
+    "upstream_inference_prompt_cost": 0.0045645,
+    "upstream_inference_completions_cost": 0.043815
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3695,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 67.6,
+  "input_size": [
+   1366,
+   768
+  ]
+ }
+}

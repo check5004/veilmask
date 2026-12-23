@@ -1,0 +1,258 @@
+{
+ "screen_type": "internal engineering wiki page (payment incident runbook)",
+ "language": "ja",
+ "summary_ja": "開発チームのWiki上の決済障害対応手順ページ。担当者の氏名・電話番号・メールアドレス、加盟店ID、管理画面のログインIDとパスワード、決済APIの認証キーや注文IDなどが記載されている。",
+ "regions": [
+  {
+   "box_2d": [
+    32,
+    385,
+    48,
+    426
+   ],
+   "text": "大西 早苗",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "最終更新者の個人氏名"
+  },
+  {
+   "box_2d": [
+    32,
+    433,
+    48,
+    480
+   ],
+   "text": "2026/12/09",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "個人名と紐づく最終更新日"
+  },
+  {
+   "box_2d": [
+    242,
+    338,
+    259,
+    379
+   ],
+   "text": "大西 早苗",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "一次対応担当者の個人氏名"
+  },
+  {
+   "box_2d": [
+    242,
+    588,
+    259,
+    656
+   ],
+   "text": "080-0000-6624",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "一次対応担当者の携帯電話番号"
+  },
+  {
+   "box_2d": [
+    242,
+    667,
+    259,
+    811
+   ],
+   "text": "s.onishi@aoba-dev.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "一次対応担当者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    289,
+    338,
+    306,
+    370
+   ],
+   "text": "藤田 亮",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "二次対応担当者の個人氏名"
+  },
+  {
+   "box_2d": [
+    289,
+    588,
+    306,
+    656
+   ],
+   "text": "090-0000-1450",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "二次対応担当者の携帯電話番号"
+  },
+  {
+   "box_2d": [
+    335,
+    338,
+    353,
+    475
+   ],
+   "text": "ペイステーション 技術サポート",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "利用している決済代行会社の名称"
+  },
+  {
+   "box_2d": [
+    336,
+    588,
+    352,
+    650
+   ],
+   "text": "0120-000-881",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "決済代行窓口の電話番号"
+  },
+  {
+   "box_2d": [
+    336,
+    703,
+    352,
+    738
+   ],
+   "text": "3120045",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "決済代行サービス上の加盟店ID"
+  },
+  {
+   "box_2d": [
+    441,
+    228,
+    459,
+    429
+   ],
+   "text": "https://merchant.paystation.example/login",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "管理画面のログインURL（利用サービス・ホスト名）"
+  },
+  {
+   "box_2d": [
+    471,
+    219,
+    488,
+    278
+   ],
+   "text": "aoba_admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "管理画面のログインユーザーID"
+  },
+  {
+   "box_2d": [
+    471,
+    346,
+    489,
+    417
+   ],
+   "text": "Ps#7mQ2xL9vR",
+   "class": "secret",
+   "kind": "password",
+   "confidence": "high",
+   "note_ja": "平文で記載された管理画面ログインパスワード"
+  },
+  {
+   "box_2d": [
+    581,
+    275,
+    598,
+    526
+   ],
+   "text": "https://api.paystation.example/v1/callbacks/resend",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "決済APIのエンドポイントURL"
+  },
+  {
+   "box_2d": [
+    607,
+    232,
+    624,
+    463
+   ],
+   "text": "pk_merchant_3120045:sk_merchant_8Jd3Kf9Lq2Wx7Zp4",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "API認証用の公開キーおよびシークレットキーの組"
+  },
+  {
+   "box_2d": [
+    633,
+    287,
+    649,
+    392
+   ],
+   "text": "ORD-20261208-004090",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "サンプルまたは実データの注文ID"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    16,
+    11,
+    35,
+    22
+   ],
+   "what": "blue document icon next to wiki title in sidebar"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442799-yIwj5KhwJOGZQuN7m2Um",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 4130,
+   "total_tokens": 7165,
+   "cost": 0.0355275,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0355275,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.030975
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2495,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 27.3,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

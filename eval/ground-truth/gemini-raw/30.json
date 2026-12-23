@@ -1,0 +1,930 @@
+{
+ "screen_type": "e-commerce order management dashboard",
+ "language": "ja",
+ "summary_ja": "ECショップ管理画面の注文一覧ページです。ログイン中の担当者名やアバター、注文番号、購入者の氏名・住所・電話番号、注文日時および金額などの個人情報・業務情報が表示されています。",
+ "regions": [
+  {
+   "box_2d": [
+    12,
+    906,
+    46,
+    927
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーの苗字の頭文字を含むアバター"
+  },
+  {
+   "box_2d": [
+    20,
+    936,
+    37,
+    987
+   ],
+   "text": "佐々木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーの氏名"
+  },
+  {
+   "box_2d": [
+    88,
+    256,
+    102,
+    302
+   ],
+   "text": "2026/12/08",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "絞り込みに指定されている日付"
+  },
+  {
+   "box_2d": [
+    179,
+    198,
+    195,
+    300
+   ],
+   "text": "ORD-20261208-004127",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    179,
+    333,
+    195,
+    412
+   ],
+   "text": "2026/12/08 21:14",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    179,
+    444,
+    195,
+    487
+   ],
+   "text": "高橋 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    179,
+    519,
+    195,
+    637
+   ],
+   "text": "東京都世田谷区桜新町2-14-7",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    179,
+    738,
+    195,
+    804
+   ],
+   "text": "090-0000-3381",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    179,
+    836,
+    195,
+    872
+   ],
+   "text": "¥12,980",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    221,
+    198,
+    237,
+    300
+   ],
+   "text": "ORD-20261208-004126",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    221,
+    333,
+    237,
+    412
+   ],
+   "text": "2026/12/08 20:51",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    221,
+    444,
+    237,
+    495
+   ],
+   "text": "中村 さやか",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    221,
+    519,
+    237,
+    694
+   ],
+   "text": "大阪府吹田市江坂町1-23-5 江坂ハイツ302",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    221,
+    738,
+    237,
+    804
+   ],
+   "text": "080-0000-7124",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    221,
+    841,
+    237,
+    872
+   ],
+   "text": "¥4,320",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    263,
+    198,
+    279,
+    300
+   ],
+   "text": "ORD-20261208-004125",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    263,
+    333,
+    279,
+    412
+   ],
+   "text": "2026/12/08 19:02",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    263,
+    444,
+    279,
+    487
+   ],
+   "text": "小林 大輔",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    263,
+    519,
+    279,
+    637
+   ],
+   "text": "愛知県名古屋市中区栄3-8-12",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    263,
+    738,
+    279,
+    804
+   ],
+   "text": "070-0000-5590",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    263,
+    836,
+    279,
+    872
+   ],
+   "text": "¥28,600",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    306,
+    198,
+    322,
+    300
+   ],
+   "text": "ORD-20261208-004124",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    306,
+    333,
+    322,
+    412
+   ],
+   "text": "2026/12/08 17:45",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    306,
+    444,
+    322,
+    495
+   ],
+   "text": "伊藤 由美子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    306,
+    519,
+    322,
+    642
+   ],
+   "text": "福岡県福岡市中央区天神4-6-8",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    306,
+    738,
+    322,
+    804
+   ],
+   "text": "090-0000-2047",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    306,
+    841,
+    322,
+    872
+   ],
+   "text": "¥7,150",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    348,
+    198,
+    364,
+    300
+   ],
+   "text": "ORD-20261208-004123",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    348,
+    333,
+    364,
+    412
+   ],
+   "text": "2026/12/08 16:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    348,
+    444,
+    364,
+    479
+   ],
+   "text": "渡辺 翔",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    348,
+    519,
+    364,
+    645
+   ],
+   "text": "北海道札幌市北区北7条西5-1-3",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    348,
+    738,
+    364,
+    804
+   ],
+   "text": "080-0000-9836",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    348,
+    841,
+    364,
+    872
+   ],
+   "text": "¥3,980",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    391,
+    198,
+    407,
+    300
+   ],
+   "text": "ORD-20261208-004122",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    391,
+    333,
+    407,
+    412
+   ],
+   "text": "2026/12/08 15:08",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    391,
+    444,
+    407,
+    479
+   ],
+   "text": "山本 恵",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    391,
+    519,
+    407,
+    672
+   ],
+   "text": "神奈川県横浜市港北区日吉本町1-4-20",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    391,
+    738,
+    407,
+    804
+   ],
+   "text": "090-0000-6612",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    391,
+    836,
+    407,
+    872
+   ],
+   "text": "¥15,400",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    433,
+    198,
+    449,
+    300
+   ],
+   "text": "ORD-20261208-004121",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    433,
+    333,
+    449,
+    412
+   ],
+   "text": "2026/12/08 13:22",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    433,
+    444,
+    449,
+    487
+   ],
+   "text": "加藤 隆之",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    433,
+    519,
+    449,
+    651
+   ],
+   "text": "京都府京都市左京区下鴨松原町31",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    433,
+    738,
+    449,
+    804
+   ],
+   "text": "070-0000-1458",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    433,
+    841,
+    449,
+    872
+   ],
+   "text": "¥9,900",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    476,
+    198,
+    492,
+    300
+   ],
+   "text": "ORD-20261208-004120",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    476,
+    333,
+    492,
+    412
+   ],
+   "text": "2026/12/08 11:57",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    476,
+    444,
+    492,
+    495
+   ],
+   "text": "吉田 真理子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    476,
+    519,
+    492,
+    646
+   ],
+   "text": "宮城県仙台市青葉区一番町2-2-11",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    476,
+    738,
+    492,
+    804
+   ],
+   "text": "080-0000-3307",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    476,
+    836,
+    492,
+    872
+   ],
+   "text": "¥21,780",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    518,
+    198,
+    534,
+    300
+   ],
+   "text": "ORD-20261208-004119",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "システム固有の注文番号"
+  },
+  {
+   "box_2d": [
+    518,
+    333,
+    534,
+    412
+   ],
+   "text": "2026/12/08 10:03",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "注文日時"
+  },
+  {
+   "box_2d": [
+    518,
+    444,
+    534,
+    487
+   ],
+   "text": "松本 拓海",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "購入者の氏名"
+  },
+  {
+   "box_2d": [
+    518,
+    519,
+    534,
+    628
+   ],
+   "text": "広島県広島市南区段原1-9-6",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "購入者の配送先住所"
+  },
+  {
+   "box_2d": [
+    518,
+    738,
+    534,
+    804
+   ],
+   "text": "090-0000-8851",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "購入者の電話番号"
+  },
+  {
+   "box_2d": [
+    518,
+    841,
+    534,
+    872
+   ],
+   "text": "¥5,500",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "注文金額"
+  },
+  {
+   "box_2d": [
+    562,
+    169,
+    577,
+    192
+   ],
+   "text": "1,284",
+   "class": "context",
+   "kind": "other",
+   "confidence": "low",
+   "note_ja": "ショップの総注文件数を示す数値"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    23,
+    14,
+    45,
+    29
+   ],
+   "what": "shopping cart logo icon in sidebar"
+  },
+  {
+   "box_2d": [
+    79,
+    14,
+    99,
+    27
+   ],
+   "what": "dashboard home icon in sidebar"
+  },
+  {
+   "box_2d": [
+    123,
+    14,
+    143,
+    27
+   ],
+   "what": "orders cart icon in sidebar"
+  },
+  {
+   "box_2d": [
+    168,
+    14,
+    188,
+    27
+   ],
+   "what": "products box icon in sidebar"
+  },
+  {
+   "box_2d": [
+    213,
+    14,
+    232,
+    27
+   ],
+   "what": "members users icon in sidebar"
+  },
+  {
+   "box_2d": [
+    258,
+    14,
+    276,
+    27
+   ],
+   "what": "shipping truck icon in sidebar"
+  },
+  {
+   "box_2d": [
+    303,
+    14,
+    321,
+    27
+   ],
+   "what": "yen currency symbol icon in sidebar"
+  },
+  {
+   "box_2d": [
+    348,
+    14,
+    366,
+    27
+   ],
+   "what": "report bar chart icon in sidebar"
+  },
+  {
+   "box_2d": [
+    391,
+    14,
+    411,
+    27
+   ],
+   "what": "settings gear icon in sidebar"
+  },
+  {
+   "box_2d": [
+    19,
+    862,
+    38,
+    874
+   ],
+   "what": "search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    19,
+    884,
+    38,
+    896
+   ],
+   "what": "notification bell icon"
+  },
+  {
+   "box_2d": [
+    87,
+    166,
+    102,
+    177
+   ],
+   "what": "filter funnel icon"
+  },
+  {
+   "box_2d": [
+    88,
+    241,
+    102,
+    251
+   ],
+   "what": "calendar icon"
+  },
+  {
+   "box_2d": [
+    88,
+    327,
+    102,
+    336
+   ],
+   "what": "CSV download icon"
+  },
+  {
+   "box_2d": [
+    88,
+    929,
+    102,
+    940
+   ],
+   "what": "bulk shipping truck icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856102-xIEmgMWDq8wnEEHCoMLV",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 7542,
+   "total_tokens": 10550,
+   "cost": 0.061077,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.061077,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.056565
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2812,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 35.4,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

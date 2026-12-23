@@ -1,0 +1,777 @@
+{
+ "screen_type": "webmail client inbox and message view",
+ "language": "en",
+ "summary_ja": "Webメールクライアント（AfterLogic）の画面。ブラウザのタブ・アドレスバー・ヘッダーにユーザーのメールアドレスやメッセージIDを含むURLが表示され、メール一覧および本文中に複数の送信者名・メールアドレス・件名・日時・本文テキストが含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    29,
+    39,
+    46,
+    177
+   ],
+   "text": "jsmith@afterlogic.com - M",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ブラウザのタブに表示されたユーザーのメールアドレス"
+  },
+  {
+   "box_2d": [
+    66,
+    121,
+    88,
+    395
+   ],
+   "text": "lite.afterlogic.com/#mailbox/INBOX/msg12",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "メールサーバーのホスト名とメッセージIDを含むURL"
+  },
+  {
+   "box_2d": [
+    138,
+    17,
+    158,
+    171
+   ],
+   "text": "jsmith@afterlogic.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーのメールアドレス"
+  },
+  {
+   "box_2d": [
+    264,
+    122,
+    291,
+    146
+   ],
+   "text": "2",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "受信トレイの未読件数"
+  },
+  {
+   "box_2d": [
+    330,
+    191,
+    346,
+    209
+   ],
+   "text": "Bill",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    333,
+    430,
+    349,
+    464
+   ],
+   "text": "May 16",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    363,
+    191,
+    381,
+    358
+   ],
+   "text": "Partnership program explained",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    423,
+    191,
+    439,
+    219
+   ],
+   "text": "John",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "送信者の個人名"
+  },
+  {
+   "box_2d": [
+    425,
+    430,
+    441,
+    464
+   ],
+   "text": "May 16",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    455,
+    191,
+    472,
+    345
+   ],
+   "text": "What's so special about ACS",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    515,
+    191,
+    531,
+    305
+   ],
+   "text": "Collaboration Demo",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "medium",
+   "note_ja": "送信者の表示名"
+  },
+  {
+   "box_2d": [
+    518,
+    430,
+    534,
+    464
+   ],
+   "text": "May 16",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    548,
+    191,
+    563,
+    240
+   ],
+   "text": "Hi there!",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    608,
+    191,
+    625,
+    287
+   ],
+   "text": "AfterLogic Team",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "送信元の組織・チーム名"
+  },
+  {
+   "box_2d": [
+    610,
+    430,
+    626,
+    464
+   ],
+   "text": "May 16",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    640,
+    191,
+    657,
+    384
+   ],
+   "text": "Re: Collaboration features at glance",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    699,
+    191,
+    718,
+    346
+   ],
+   "text": "demo59483@afterlogic.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "送信者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    703,
+    437,
+    718,
+    464
+   ],
+   "text": "Jan 7",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    733,
+    191,
+    750,
+    377
+   ],
+   "text": "Prototype presentation: Accepted",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    792,
+    191,
+    811,
+    346
+   ],
+   "text": "demo50312@afterlogic.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "送信者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    795,
+    404,
+    811,
+    464
+   ],
+   "text": "Oct 23, 2012",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    825,
+    191,
+    842,
+    373
+   ],
+   "text": "Prototype presentation: Declined",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    884,
+    191,
+    903,
+    346
+   ],
+   "text": "demo50312@afterlogic.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "送信者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    888,
+    404,
+    903,
+    464
+   ],
+   "text": "Oct 23, 2012",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "メールの受信日付"
+  },
+  {
+   "box_2d": [
+    917,
+    191,
+    935,
+    373
+   ],
+   "text": "Prototype presentation: Declined",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "メールの件名"
+  },
+  {
+   "box_2d": [
+    215,
+    518,
+    234,
+    622
+   ],
+   "text": "AfterLogic Team",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "メール本文ヘッダーの送信者名"
+  },
+  {
+   "box_2d": [
+    215,
+    657,
+    234,
+    782
+   ],
+   "text": "demo@afterlogic.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "宛先のメールアドレス"
+  },
+  {
+   "box_2d": [
+    257,
+    500,
+    275,
+    748
+   ],
+   "text": "Re: Collaboration features at glance",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "閲覧中メールの件名"
+  },
+  {
+   "box_2d": [
+    256,
+    892,
+    272,
+    976
+   ],
+   "text": "May 16, 04:30 PM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "閲覧中メールの受信日時"
+  },
+  {
+   "box_2d": [
+    326,
+    498,
+    347,
+    616
+   ],
+   "text": "Hi, Fellow User!",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の挨拶文"
+  },
+  {
+   "box_2d": [
+    380,
+    498,
+    400,
+    987
+   ],
+   "text": "Let me tell you more on collaboration features AfterLogic Collaborati",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    407,
+    498,
+    428,
+    987
+   ],
+   "text": "Server supports. As you are already in a demo account, you can che",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    433,
+    498,
+    456,
+    667
+   ],
+   "text": "this out just in place!",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    533,
+    519,
+    571,
+    786
+   ],
+   "text": "So, what makes",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出しテキスト"
+  },
+  {
+   "box_2d": [
+    581,
+    518,
+    619,
+    988
+   ],
+   "text": "ACS corporate-grade email platforn",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文の見出しテキスト"
+  },
+  {
+   "box_2d": [
+    747,
+    890,
+    769,
+    986
+   ],
+   "text": "The ability to",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    774,
+    890,
+    797,
+    988
+   ],
+   "text": "organize meet",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    801,
+    890,
+    821,
+    988
+   ],
+   "text": "and send invita",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    828,
+    890,
+    848,
+    972
+   ],
+   "text": "in Outlook-",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    856,
+    890,
+    875,
+    988
+   ],
+   "text": "compatible for",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "メール本文テキスト"
+  },
+  {
+   "box_2d": [
+    819,
+    537,
+    829,
+    594
+   ],
+   "text": "Email migration plan",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内のイベント件名"
+  },
+  {
+   "box_2d": [
+    832,
+    697,
+    840,
+    745
+   ],
+   "text": "bill@mydomain.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の参加者メールアドレス"
+  },
+  {
+   "box_2d": [
+    856,
+    537,
+    865,
+    555
+   ],
+   "text": "09:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の開始時刻"
+  },
+  {
+   "box_2d": [
+    856,
+    559,
+    865,
+    594
+   ],
+   "text": "30/08/2012",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の開始日付"
+  },
+  {
+   "box_2d": [
+    856,
+    622,
+    865,
+    641
+   ],
+   "text": "09:30",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の終了時刻"
+  },
+  {
+   "box_2d": [
+    856,
+    645,
+    865,
+    678
+   ],
+   "text": "30/08/2012",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の終了日付"
+  },
+  {
+   "box_2d": [
+    862,
+    697,
+    870,
+    746
+   ],
+   "text": "john@company.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の参加者メールアドレス"
+  },
+  {
+   "box_2d": [
+    871,
+    536,
+    878,
+    570
+   ],
+   "text": "Showroom A",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の会議場所"
+  },
+  {
+   "box_2d": [
+    871,
+    697,
+    878,
+    742
+   ],
+   "text": "ann@company.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "medium",
+   "note_ja": "埋め込み画像内の参加者メールアドレス"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    2,
+    904,
+    24,
+    991
+   ],
+   "what": "browser window control buttons (minimize, maximize, close)"
+  },
+  {
+   "box_2d": [
+    59,
+    11,
+    89,
+    89
+   ],
+   "what": "browser navigation icons (back, forward, reload)"
+  },
+  {
+   "box_2d": [
+    60,
+    908,
+    89,
+    987
+   ],
+   "what": "browser bookmark star, extension, and menu icons"
+  },
+  {
+   "box_2d": [
+    28,
+    20,
+    48,
+    37
+   ],
+   "what": "browser tab mail favicon"
+  },
+  {
+   "box_2d": [
+    203,
+    169,
+    243,
+    472
+   ],
+   "what": "mail toolbar icons (mark, move, delete, spam, refresh)"
+  },
+  {
+   "box_2d": [
+    268,
+    17,
+    442,
+    34
+   ],
+   "what": "sidebar folder icons (Inbox, Sent, Drafts, Spam, Trash)"
+  },
+  {
+   "box_2d": [
+    272,
+    200,
+    291,
+    214
+   ],
+   "what": "search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    214,
+    818,
+    234,
+    969
+   ],
+   "what": "message action icons (reply, reply all, forward, print, download, popout)"
+  },
+  {
+   "box_2d": [
+    216,
+    625,
+    233,
+    637
+   ],
+   "what": "blue add contact plus icon"
+  },
+  {
+   "box_2d": [
+    332,
+    411,
+    350,
+    424
+   ],
+   "what": "paperclip attachment icon"
+  },
+  {
+   "box_2d": [
+    455,
+    169,
+    472,
+    183
+   ],
+   "what": "yellow star icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829641-UCF3FGFw8jdaVraC53xR",
+  "usage": {
+   "prompt_tokens": 2979,
+   "completion_tokens": 6145,
+   "total_tokens": 9124,
+   "cost": 0.050556,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.050556,
+    "upstream_inference_prompt_cost": 0.0044685,
+    "upstream_inference_completions_cost": 0.0460875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2307,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 33.2,
+  "input_size": [
+   960,
+   720
+  ]
+ }
+}
