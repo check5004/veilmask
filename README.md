@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/banner.png" alt="veilmask — Mask secrets and personal data in text, images and video. 100% offline." width="100%"></p>
+
 # veilmask
 
 **テキスト・画像・動画に写り込んだシークレットや個人情報を、完全ローカルで自動マスクするデスクトップアプリ**（Windows / macOS / Linux、Rust 製）
@@ -77,11 +79,21 @@ veilmask-cli spec                       # マシン性能と有効な機能
 
 ### 動画について
 
-- 動画には FFmpeg を使います。Windows / Linux 版には LGPL 版 FFmpeg を同梱しています。macOS は `brew install ffmpeg` でインストールしてください。
+- 動画には FFmpeg を使います。どの OS 版にも LGPL 版 FFmpeg を同梱しています（macOS 版は公式ソースから GPL 部分なしでビルドしたもので、ソース一式もリリースに添付しています）。
 - 解析・書き出し・検証（マスク後のフレームをもう一度 OCR）は同時に進み、検証で見つかった取りこぼしは自動で修正して再書き出しします。仕組みは [docs/DESIGN.md](docs/DESIGN.md) を参照してください。
 - 解析の速さを選べます（アプリでは既定が「標準 (2フレームおき)」）。間引いたフレームは前後のマスクを引き継いで広めに隠し、書き出し後の検証で全フレームを確認します。
 - 急ぐときは「書き出し後に再検証」を切って書き出し、あとで書き出した動画を追加して **🔍 検証だけ実行** すると、隠すべき文字が見えているフレームの一覧が出ます（クリックでそのフレームへ移動）。
 - マスクは不透明な塗りつぶしです。シークレットはモザイク設定でも必ず塗りつぶします（モザイクやぼかしは復元される恐れがあるため）。
+
+### Linux でアプリメニューに登録する（任意）
+
+展開したフォルダで次を実行すると、アプリ一覧にアイコン付きで表示されます。
+
+```sh
+mkdir -p ~/.local/share/applications ~/.local/share/icons/hicolor/512x512/apps
+sed "s|^Exec=veilmask|Exec=$PWD/veilmask|" veilmask.desktop > ~/.local/share/applications/veilmask.desktop
+cp veilmask.png ~/.local/share/icons/hicolor/512x512/apps/veilmask.png
+```
 
 ### macOS / Windows の初回起動
 
@@ -113,4 +125,4 @@ scripts/e2e.sh target/release/veilmask-cli   # 動画の E2E テスト (ffmpeg, 
 
 ## ライセンス
 
-MIT OR Apache-2.0。同梱物のライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+MIT OR Apache-2.0。アイコン・ロゴなどの素材とその出典は [assets/README.md](assets/README.md)、同梱物のライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。

@@ -266,10 +266,43 @@ pub fn pick_encoder(ffmpeg: &Path, output: &Path) -> Result<EncoderChoice, Ffmpe
         .extension()
         .and_then(|e| e.to_str())
         .is_some_and(|e| e.eq_ignore_ascii_case("webm"));
-    Ok(choose_encoder(&list, webm))
+    // Hardware encoders are listed even where the hardware or driver is
+    // missing (virtual machines, some PCs); try one frame before using them.
+    let candidates = encoder_candidates(&list, webm);
+    for c in &candidates {
+        let hardware = c.name.ends_with("_videotoolbox") || c.name.ends_with("_mf");
+        if !hardware || encoder_works(ffmpeg, c) {
+            return Ok(c.clone());
+        }
+        log::warn!("encoder {} is listed but does not work here", c.name);
+    }
+    Ok(candidates
+        .last()
+        .cloned()
+        .expect("mpeg4 is always a candidate"))
+}
+
+fn encoder_works(ffmpeg: &Path, enc: &EncoderChoice) -> bool {
+    command(ffmpeg)
+        .args(["-hide_banner", "-v", "error", "-f", "lavfi", "-i"])
+        .arg("color=c=gray:s=256x256:r=30:d=0.2")
+        .args(&enc.args)
+        .args(["-pix_fmt", "yuv420p", "-f", "null", "-"])
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success())
 }
 
 pub fn choose_encoder(encoders: &str, webm: bool) -> EncoderChoice {
+    encoder_candidates(encoders, webm).remove(0)
+}
+
+/// Usable encoders in order of preference, ending with `mpeg4` (built into
+/// every FFmpeg).
+fn encoder_candidates(encoders: &str, webm: bool) -> Vec<EncoderChoice> {
+    let mut out = Vec::new();
     let has = |n: &str| {
         encoders
             .lines()
@@ -281,7 +314,7 @@ pub fn choose_encoder(encoders: &str, webm: bool) -> EncoderChoice {
     };
     if webm {
         if has("libvpx-vp9") {
-            return e(
+            out.push(e(
                 "libvpx-vp9",
                 &[
                     "-c:v",
@@ -293,13 +326,13 @@ pub fn choose_encoder(encoders: &str, webm: bool) -> EncoderChoice {
                     "-row-mt",
                     "1",
                 ],
-            );
+            ));
         }
         if has("libaom-av1") {
-            return e(
+            out.push(e(
                 "libaom-av1",
                 &["-c:v", "libaom-av1", "-crf", "30", "-cpu-used", "6"],
-            );
+            ));
         }
     }
     let candidates: [(&str, &[&str]); 6] = [
@@ -320,11 +353,12 @@ pub fn choose_encoder(encoders: &str, webm: bool) -> EncoderChoice {
         ("mpeg4", &["-c:v", "mpeg4", "-q:v", "2"]),
     ];
     for (name, args) in candidates {
-        if has(name) {
-            return e(name, args);
+        if has(name) && name != "mpeg4" {
+            out.push(e(name, args));
         }
     }
-    e("mpeg4", &["-c:v", "mpeg4", "-q:v", "2"])
+    out.push(e("mpeg4", &["-c:v", "mpeg4", "-q:v", "2"]));
+    out
 }
 
 #[derive(Debug, Clone)]

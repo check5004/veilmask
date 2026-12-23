@@ -50,6 +50,12 @@ jobs:
           echo "version=$TAG" >> "$GITHUB_OUTPUT"
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }} -p veilmask-app -p veilmask-cli
+      - name: Cache the macOS FFmpeg build
+        if: matrix.platform == 'macos'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/veilmask-ffmpeg
+          key: ffmpeg-macos-${{ hashFiles('scripts/build-ffmpeg-macos.sh') }}
       - name: Package
         shell: bash
         run: scripts/package.sh ${{ matrix.platform }} ${{ matrix.target }} ${{ steps.ver.outputs.version }} "$PWD/dist"
@@ -60,6 +66,18 @@ jobs:
           mkdir smoke && tar -xzf dist/*.tar.gz -C smoke
           smoke/veilmask/ffmpeg -hide_banner -encoders | grep -E "264|av1|vp9|mpeg4" || true
           smoke/veilmask/veilmask-cli spec
+      - name: Smoke test (macOS bundled ffmpeg)
+        if: matrix.platform == 'macos'
+        shell: bash
+        run: |
+          mkdir smoke && (cd smoke && unzip -q ../dist/veilmask-*-macos-arm64.zip)
+          B=smoke/veilmask.app/Contents/MacOS
+          $B/ffmpeg -hide_banner -L | grep "Lesser General Public License"
+          $B/ffmpeg -hide_banner -encoders | grep -E "videotoolbox|mpeg4"
+          $B/veilmask-cli spec
+          $B/ffmpeg -hide_banner -v error -f lavfi -i testsrc=s=320x240:r=30:d=1 -c:v mpeg4 smoke/in.mp4
+          $B/veilmask-cli video smoke/in.mp4 -o smoke/out.mp4 --no-ocr --rect 10,10,80,40:track
+          test -s smoke/out.mp4
       - uses: actions/upload-artifact@v6
         with:
           name: veilmask-${{ matrix.platform }}
