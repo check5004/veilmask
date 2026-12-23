@@ -2,6 +2,7 @@
 
 use crate::history::{History, Snapshot};
 use crate::items::{Content, ImageItem, ImageMask, Item, Kind, TextItem, VideoItem, kind_of};
+use crate::live::LiveView;
 use crate::tasks::{self, TaskResult, Tasks, VideoRun};
 use egui::{Color32, Pos2, Sense, Stroke, StrokeKind, Vec2};
 use image::{DynamicImage, RgbaImage};
@@ -9,6 +10,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use veilmask_core::imaging::{self, MaskOp};
+use veilmask_core::ocr::TextLocator;
 use veilmask_core::spec::Capabilities;
 use veilmask_core::{AlwaysMask, Class, Engine, ImageStyle, Profile, Rect, TextStyle, UserConfig};
 use veilmask_ocr::PaddleOcr;
@@ -46,6 +48,9 @@ pub struct App {
     shortcut_copy: bool,
     /// Editable contents of the always-mask word list.
     always_mask_text: String,
+    live: LiveView,
+    /// The live page is shown instead of a file.
+    live_open: bool,
 }
 
 impl App {
@@ -96,6 +101,8 @@ impl App {
             always_mask_text: AlwaysMask::default_path()
                 .and_then(|p| std::fs::read_to_string(p).ok())
                 .unwrap_or_default(),
+            live: LiveView::new(),
+            live_open: false,
         };
         // Files given on the command line (also "Open with" from the OS).
         for arg in std::env::args_os().skip(1) {
@@ -373,6 +380,7 @@ impl App {
         self.selected = Some(idx);
         self.selected_mask = None;
         self.drag_start = None;
+        self.live_open = false;
     }
 
     // ---------------------------------------------------------- background
@@ -464,6 +472,7 @@ impl App {
     }
 
     fn profile_changed(&mut self) {
+        self.live.rules_changed(&self.engine, &self.profile);
         for item in &mut self.items {
             match &mut item.content {
                 Content::Text(t) => t.refresh(&self.engine, &self.profile),
@@ -695,6 +704,18 @@ impl App {
             }
         });
         ui.small("ドラッグ＆ドロップ / Ctrl+V でも追加できます");
+        let live = if self.live.is_running() {
+            "🖥 ライブマスク (表示中)"
+        } else {
+            "🖥 画面共有のライブマスク"
+        };
+        if ui
+            .selectable_label(self.live_open, live)
+            .on_hover_text("会議で共有する画面の機密を、その場で隠します")
+            .clicked()
+        {
+            self.live_open = true;
+        }
         ui.separator();
         let mut remove = None;
         egui::ScrollArea::vertical().show(ui, |ui| {
@@ -706,11 +727,15 @@ impl App {
                 };
                 ui.horizontal(|ui| {
                     if ui
-                        .selectable_label(self.selected == Some(i), format!("{icon} {}", item.name))
+                        .selectable_label(
+                            self.selected == Some(i) && !self.live_open,
+                            format!("{icon} {}", item.name),
+                        )
                         .clicked()
                     {
                         self.selected = Some(i);
                         self.selected_mask = None;
+                        self.live_open = false;
                     }
                     if ui.small_button("✖").on_hover_text("一覧から外す").clicked() {
                         remove = Some(i);
@@ -763,6 +788,18 @@ impl App {
     }
 
     fn editor(&mut self, ui: &mut egui::Ui) {
+        if self.live_open {
+            let ocr = self.ocr().map(|o| o as Arc<dyn TextLocator>);
+            self.live.ui(
+                ui,
+                ocr,
+                &self.engine,
+                &mut self.profile,
+                self.caps.live_mode,
+                self.caps.live_fps,
+            );
+            return;
+        }
         let Some(idx) = self.selected.filter(|&i| i < self.items.len()) else {
             ui.centered_and_justified(|ui| {
                 ui.heading(
@@ -1380,6 +1417,15 @@ const SPEEDS: [(u32, bool, &str); 4] = [
     (4, false, "解析: 速い (4フレームおき)"),
 ];
 
+/// Colour of a good or bad status text.
+pub fn status_color(good: bool) -> Color32 {
+    if good {
+        Color32::from_rgb(42, 157, 143)
+    } else {
+        Color32::from_rgb(200, 80, 0)
+    }
+}
+
 fn speed_label(o: &VideoOptions) -> &'static str {
     SPEEDS
         .iter()
@@ -1409,6 +1455,7 @@ impl eframe::App for App {
                 self.rules_panel(ui);
             });
         egui::CentralPanel::default().show(ui, |ui| self.editor(ui));
+        self.live.update(&ctx, &self.engine, &self.profile);
         // Flags not used by the current editor must not fire later.
         self.shortcut_save = false;
         self.shortcut_copy = false;

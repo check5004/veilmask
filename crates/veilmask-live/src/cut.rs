@@ -37,8 +37,8 @@ pub fn main_colour(img: &RgbImage, r: Rect) -> [u8; 3] {
             let bin =
                 ((p[0] as usize >> 4) << 8) | ((p[1] as usize >> 4) << 4) | (p[2] as usize >> 4);
             bins[bin].0 += 1;
-            for i in 0..3 {
-                bins[bin].1[i] += p[i] as u32;
+            for (sum, v) in bins[bin].1.iter_mut().zip(p) {
+                *sum += v as u32;
             }
         }
     }
@@ -92,50 +92,114 @@ fn border(img: &RgbImage, l: Rect, dir: i32) -> Option<i32> {
     None
 }
 
+/// What a block shows next to an edge.
+struct Block {
+    x: i32,
+    w: i32,
+    paper: [u8; 3],
+    /// Rows of ink, counted from the edge up to the first gap.
+    depth: i32,
+    /// Pixels of ink in the row at the edge.
+    touching: i32,
+    /// First row with ink, if any (counted from the edge).
+    ink_from: Option<i32>,
+}
+
 /// Text that touches `edge`, going away from it in direction `dir`. `edge`
 /// lies between two rows: the first row looked at is `edge` for `dir` 1 and
 /// `edge - 1` for -1. Inside the picture, only the columns where the
 /// background really changes at `edge` count.
 fn pieces(img: &RgbImage, edge: i32, dir: i32, out: &mut Vec<(Rect, [u8; 3])>) {
-    let (w, h) = (img.width() as i32, img.height() as i32);
-    let (first, beyond) = if dir > 0 {
-        (edge, edge - 1)
-    } else {
-        (edge - 1, edge)
-    };
-    let mut x = 0;
-    while x < w {
-        let bw = (w - x).min(BLOCK as i32);
-        let near = if dir > 0 { edge } else { edge - MAX_TEXT };
-        let paper = main_colour(img, Rect::new(x, near, bw as u32, MAX_TEXT as u32));
-        let other = |y: i32| {
-            (x..x + bw)
-                .filter(|&x| differs(img.get_pixel(x as u32, y as u32).0, paper))
-                .count() as i32
-        };
-        if beyond >= 0 && beyond < h && other(beyond) * 10 < bw * 9 {
-            x += bw;
+    let w = img.width() as i32;
+    let blocks: Vec<Option<Block>> = (0..w)
+        .step_by(BLOCK as usize)
+        .map(|x| block(img, x, (w - x).min(BLOCK as i32), edge, dir))
+        .collect();
+    // Neighbouring blocks with ink are one piece of text: it is hidden as a
+    // whole or not at all.
+    let mut used = vec![false; blocks.len()];
+    for seed in 0..blocks.len() {
+        if used[seed] || blocks[seed].as_ref().is_none_or(|b| b.touching == 0) {
             continue;
         }
-        // Rows of ink from the edge on, up to the first gap.
-        let (mut last, mut blank, mut y) = (None, 0, first);
-        while y >= 0 && y < h && blank < GAP && (y - first).abs() <= MAX_TEXT {
-            if other(y) > 0 {
-                last = Some(y);
-                blank = 0;
+        let (mut from, mut to) = (seed, seed);
+        let mut depth = blocks[seed].as_ref().map_or(0, |b| b.depth);
+        loop {
+            let joins = |i: usize| {
+                blocks
+                    .get(i)
+                    .and_then(|b| b.as_ref())
+                    .filter(|b| b.ink_from.is_some_and(|y| y < depth))
+                    .map(|b| b.depth)
+            };
+            if let Some(d) = from.checked_sub(1).and_then(&joins) {
+                from -= 1;
+                depth = depth.max(d);
+            } else if let Some(d) = joins(to + 1) {
+                to += 1;
+                depth = depth.max(d);
             } else {
-                blank += 1;
+                break;
             }
-            y += dir;
         }
-        if let Some(last) = last
-            && (last - first).abs() < MAX_TEXT
-        {
-            let (top, bottom) = (first.min(last), first.max(last) + 1);
-            out.push((Rect::new(x, top, bw as u32, (bottom - top) as u32), paper));
+        used[from..=to].fill(true);
+        let text = || blocks[from..=to].iter().flatten();
+        let (ink, width) = text().fold((0, 0), |(i, w), b| (i + b.touching, w + b.w));
+        if (ink as f32) < width as f32 * CUT_INK {
+            continue; // only a descender
         }
-        x += bw;
+        let top = if dir > 0 { edge } else { edge - depth };
+        out.extend(text().map(|b| (Rect::new(b.x, top, b.w as u32, depth as u32), b.paper)));
     }
+}
+
+fn block(img: &RgbImage, x: i32, w: i32, edge: i32, dir: i32) -> Option<Block> {
+    let h = img.height() as i32;
+    // Row `i`, counted from the edge.
+    let row = |i: i32| if dir > 0 { edge + i } else { edge - 1 - i };
+    let near = if dir > 0 { edge } else { edge - MAX_TEXT };
+    let paper = main_colour(img, Rect::new(x, near, w as u32, MAX_TEXT as u32));
+    let ink = |i: i32| {
+        let y = row(i);
+        if y < 0 || y >= h {
+            return 0;
+        }
+        (x..x + w)
+            .filter(|&x| differs(img.get_pixel(x as u32, y as u32).0, paper))
+            .count() as i32
+    };
+    let solid = |i: i32| ink(i) * 10 >= w * 9;
+    if (0..h).contains(&row(-1)) && !solid(-1) {
+        return None;
+    }
+    // A thin window frame is not part of the text.
+    let start = (0..3).find(|&i| !solid(i)).unwrap_or(0);
+    let (mut depth, mut blank, mut i) = (0, 0, start);
+    let mut ink_from = None;
+    while i <= MAX_TEXT {
+        if ink(i) > 0 {
+            ink_from = ink_from.or(Some(i));
+            if blank < GAP {
+                depth = i + 1;
+            }
+            blank = if blank < GAP { 0 } else { blank };
+        } else {
+            blank += 1;
+        }
+        if blank >= GAP && ink_from.is_some() {
+            break;
+        }
+        i += 1;
+    }
+    let touching = ink(start);
+    (depth <= MAX_TEXT).then_some(Block {
+        x,
+        w,
+        paper,
+        depth,
+        touching,
+        ink_from,
+    })
 }
 
 pub fn paint(img: &mut RgbImage, pieces: &[(Rect, [u8; 3])]) {
@@ -184,6 +248,28 @@ mod tests {
         let mut want = blank;
         text(&mut want, 40, 100);
         assert_eq!(painted(img, &[Rect::new(40, 100, 200, 12)]), want);
+    }
+
+    #[test]
+    fn a_line_flush_with_the_edge_stays_whole() {
+        let mut img = RgbImage::from_pixel(400, 200, Rgb([250; 3]));
+        text(&mut img, 40, 185);
+        // One descender down to a window frame of one pixel.
+        for y in 197..199 {
+            img.put_pixel(90, y, Rgb([20; 3]));
+        }
+        for x in 0..400 {
+            img.put_pixel(x, 199, Rgb([90; 3]));
+        }
+        assert_eq!(painted(img.clone(), &[Rect::new(40, 185, 200, 12)]), img);
+        // Cut by the same frame.
+        let mut img = RgbImage::from_pixel(400, 200, Rgb([250; 3]));
+        text(&mut img, 40, 190);
+        for x in 0..400 {
+            img.put_pixel(x, 199, Rgb([90; 3]));
+        }
+        let out = painted(img, &[]);
+        assert!((0..199).all(|y| (0..400).all(|x| out.get_pixel(x, y).0 == [250; 3])));
     }
 
     #[test]

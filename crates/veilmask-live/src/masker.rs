@@ -5,7 +5,7 @@
 //!   too small to count as a change are not shown either (they are held back
 //!   until they add up, so slowly fading-in text cannot slip through);
 //! * every known text line is either confirmed pixel by pixel (in place or
-//!   moved by a scroll) or read again;
+//!   moved by a scroll) or read again, at every place where it may stand;
 //! * every pixel that the previous frame does not explain is read, together
 //!   with the lines next to it;
 //! * a line of text that is cut off by an edge is not shown;
@@ -219,43 +219,45 @@ impl LiveMasker {
         };
         let places = || std::iter::once((0, 0)).chain(shifts.iter().copied());
         let tiles = motion::change_map(&prev.frame, &frame, &shifts, MIN_CHANGED_PX).dirty_tiles;
-        // Where the content of `r` is now. It has left the frame only if
-        // something known stands in its old place.
-        let find = |r: Rect, max_bad: f32| {
-            places().find(|&s| {
-                let moved = r.translate(s.0, s.1);
-                if moved.clip(w, h).is_none() {
-                    !tiles.iter().any(|t| t.intersects(&r))
-                } else {
-                    motion::region_matches(&prev.frame, &frame, moved, s, max_bad)
-                }
-            })
+        // All places where the content of `r` stands now. There can be more
+        // than one: a line that scrolls into view may look exactly like one
+        // that is already there.
+        let stands = |r: Rect, max_bad: f32| -> Vec<Shift> {
+            places()
+                .filter(|&s| {
+                    let moved = r.translate(s.0, s.1);
+                    moved.clip(w, h).is_some_and(|c| !is_flat(&frame, c))
+                        && motion::region_matches(&prev.frame, &frame, moved, s, max_bad)
+                })
+                .collect()
         };
         // Lines whose pixels are unchanged keep their text.
-        let mut lines = Vec::with_capacity(prev.lines.len());
-        let mut gone = Vec::new();
-        for l in prev.lines {
-            match find(l.bbox, 0.005) {
-                Some(s) => {
-                    let l = move_line(l, s);
-                    if l.bbox.clip(w, h).is_some() {
+        let mut lines: Vec<OcrLine> = Vec::with_capacity(prev.lines.len());
+        let mut elsewhere = Vec::new();
+        for l in &prev.lines {
+            let at = stands(l.bbox, 0.005);
+            for s in places() {
+                if at.contains(&s) {
+                    let l = move_line(l.clone(), s);
+                    if !lines.iter().any(|o| same_place(&o.bbox, &l.bbox)) {
                         lines.push(l);
                     }
+                } else {
+                    elsewhere.push((l.bbox, s, at.is_empty()));
                 }
-                None => gone.push(l.bbox),
             }
         }
-        // Whether something of the changed text in `r` may still stand at
-        // `r + s`. Not if a known line stands there, or if nothing there is
-        // new and the text itself cannot be seen (it scrolled under a
-        // header, say).
-        let may_show = |r: Rect, s: Shift| {
+        // Whether a part of the text in `r` may stand at `r + s`. Not if a
+        // known line stands there, or if nothing there is new and the text
+        // itself cannot be seen (it scrolled under a header, say). `gone`:
+        // the text was not found anywhere as a whole.
+        let may_show = |r: Rect, s: Shift, gone: bool| {
             let to = r.translate(s.0, s.1);
             if to.clip(w, h).is_none() {
                 return false;
             }
             if tiles.iter().any(|t| t.intersects(&to)) {
-                return true;
+                return gone; // read anyway
             }
             let known: u64 = lines
                 .iter()
@@ -265,42 +267,39 @@ impl LiveMasker {
             known * 2 < to.area() && visible_ink(&prev.frame, &frame, r, s) > 0.05
         };
         let mut dirty = tiles.clone();
-        for r in gone {
-            dirty.extend(
-                places()
-                    .filter(|&s| may_show(r, s))
-                    .filter_map(|s| r.translate(s.0, s.1).clip(w, h)),
-            );
-        }
+        dirty.extend(
+            elsewhere
+                .into_iter()
+                .filter(|&(r, s, gone)| may_show(r, s, gone))
+                .filter_map(|(r, s, _)| r.translate(s.0, s.1).clip(w, h)),
+        );
         // The same for the masks. A mask that cannot be confirmed covers all
         // places it may have gone to, in this frame, while they are read.
         let mut carried = Vec::new();
         let mut unsure = Vec::new();
         for d in prev.detections {
-            match find(d.rect, 0.02) {
-                Some(s) => {
-                    let rect = d.rect.translate(s.0, s.1);
-                    if rect.clip(w, h).is_some() {
-                        carried.push(Detection { rect, ..d });
-                    }
-                }
-                None => {
-                    for s in places().filter(|&s| may_show(d.rect, s)) {
-                        if let Some(rect) = d.rect.translate(s.0, s.1).clip(w, h) {
-                            dirty.push(rect);
-                            unsure.push(Unsure {
-                                det: Detection { rect, ..d.clone() },
-                                new: tiles.iter().any(|t| t.intersects(&rect)),
-                            });
-                        }
-                    }
+            let at = stands(d.rect, 0.02);
+            for s in places() {
+                let rect = d.rect.translate(s.0, s.1);
+                if at.contains(&s) {
+                    carried.push(Detection { rect, ..d.clone() });
+                } else if at.is_empty()
+                    && may_show(d.rect, s, true)
+                    && let Some(rect) = rect.clip(w, h)
+                {
+                    dirty.push(rect);
+                    unsure.push(Unsure {
+                        det: Detection { rect, ..d.clone() },
+                        new: tiles.iter().any(|t| t.intersects(&rect)),
+                    });
                 }
             }
         }
         let mut held = Vec::new();
         for x in prev.held {
-            let s = find(x.det.rect, 0.02)
-                .or(shifts.first().copied())
+            let s = (stands(x.det.rect, 0.02).first())
+                .or(shifts.first())
+                .copied()
                 .unwrap_or((0, 0));
             let rect = x.det.rect.translate(s.0, s.1);
             if rect.clip(w, h).is_some() {
@@ -544,6 +543,11 @@ fn spread(img: &RgbImage, known: &[OcrLine], dirty: &mut Vec<Rect>) {
     }
 }
 
+fn same_place(a: &Rect, b: &Rect) -> bool {
+    let common = a.intersect(b).map_or(0, |i| i.area());
+    common * 10 >= a.area().max(b.area()) * 7
+}
+
 /// Whether `r` shows (almost) a single colour, so there is no text in it.
 fn is_flat(img: &RgbImage, r: Rect) -> bool {
     let Some(r) = r.clip(img.width(), img.height()) else {
@@ -677,6 +681,28 @@ mod tests {
         assert!(seen > 20, "the test must show secrets: {seen}");
         // Masks that move under it may touch the header for a frame.
         assert!(header * 10 >= frames * 7, "{header} of {frames}");
+    }
+
+    /// A line that scrolls into view can look exactly like one that is
+    /// already there, so that nothing about it is new.
+    #[test]
+    fn repeated_secrets_are_masked_wherever_they_appear() {
+        for step in [12, 24, 48, 60] {
+            let ocr = ToyOcr::default();
+            let mut m = masker("log_analysis");
+            for scroll in (0..240).step_by(step) {
+                let mut img = page(700, 400);
+                for i in 0..40 {
+                    let text = match i % 9 {
+                        4 => KEY.to_string(),
+                        n => format!("line {n} ok {}", n * 7919 % 1000),
+                    };
+                    write(&mut img, 20, 5 + i * 24 - scroll, &text);
+                }
+                let out = m.process(&ocr, img, &[]).unwrap();
+                assert!(!shows_key(&out.image), "step {step} scroll {scroll}");
+            }
+        }
     }
 
     #[test]

@@ -15,6 +15,7 @@ path = "src/main.rs"
 veilmask-core.workspace = true
 veilmask-ocr.workspace = true
 veilmask-video.workspace = true
+veilmask-live.workspace = true
 image.workspace = true
 log.workspace = true
 env_logger.workspace = true

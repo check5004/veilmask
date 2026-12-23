@@ -3,6 +3,7 @@
 mod app;
 mod history;
 mod items;
+mod live;
 mod tasks;
 
 fn main() -> eframe::Result {

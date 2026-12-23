@@ -5573,6 +5573,7 @@ dependencies = [
  "log",
  "rfd",
  "veilmask-core",
+ "veilmask-live",
  "veilmask-ocr",
  "veilmask-video",
 ]

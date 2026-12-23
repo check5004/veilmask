@@ -306,6 +306,7 @@ fn run(
             snap.state = State::Running;
             match masked {
                 Some(m) => {
+                    log::debug!("{:?} in {:?}", m.pass, started.elapsed());
                     snap.masks = m.detections.len() + fixed.len();
                     snap.frame = Some(Arc::new(m.image));
                     snap.serial += 1;
