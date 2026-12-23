@@ -222,25 +222,27 @@ impl LiveMasker {
         let tiles = motion::change_map(&prev.frame, &frame, &shifts, MIN_CHANGED_PX).dirty_tiles;
         // All places where the content of `r` stands now. There can be more
         // than one: a line that scrolls into view may look exactly like one
-        // that is already there. A match says little if only a small part of
-        // `r` was compared, because it was or is mostly outside the picture:
-        // blank paper is alike everywhere, and so is the edge of the next
-        // line. So `r` must have been visible, and places where it is not
-        // count only if there are no others (it is leaving the picture).
+        // that is already there. It has to look just the same: the next line
+        // of a log may differ in one digit. A match says little if only a
+        // small part of `r` was compared, because it was or is mostly outside
+        // the picture: blank paper is alike everywhere, and so is the edge of
+        // the next line. So `r` must have been visible, and places where it
+        // is not count only if there are no others (it is leaving the
+        // picture). What stands nowhere is read again.
         let mostly = |r: Rect| r.clip(w, h).is_some_and(|c| c.area() * 3 >= r.area() * 2);
-        let stands = |r: Rect, max_bad: f32| -> Vec<Shift> {
+        let stands = |r: Rect| -> Vec<Shift> {
             if !mostly(r) {
                 return Vec::new();
             }
             let mut at: Vec<Shift> = places()
                 .filter(|&s| {
-                    let moved = r.translate(s.0, s.1);
-                    let source = whole.translate(s.0, s.1);
-                    moved
-                        .clip(w, h)
-                        .and_then(|c| c.intersect(&source))
-                        .is_some_and(|c| !is_flat(&frame, c))
-                        && motion::region_matches(&prev.frame, &frame, moved, s, max_bad)
+                    let to = r.translate(s.0, s.1).clip(w, h);
+                    let compared = to.and_then(|c| c.intersect(&whole.translate(s.0, s.1)));
+                    compared.is_some_and(|c| {
+                        !is_flat(&frame, c)
+                            && motion::region_mismatch(&prev.frame, &frame, c, s).1
+                                < MIN_CHANGED_PX as u64
+                    })
                 })
                 .collect();
             let inside = |s: &Shift| mostly(r.translate(s.0, s.1));
@@ -253,7 +255,7 @@ impl LiveMasker {
         let mut lines: Vec<OcrLine> = Vec::with_capacity(prev.lines.len());
         let mut elsewhere = Vec::new();
         for l in &prev.lines {
-            let at = stands(l.bbox, 0.005);
+            let at = stands(l.bbox);
             for s in places() {
                 if at.contains(&s) {
                     let l = move_line(l.clone(), s);
@@ -296,7 +298,7 @@ impl LiveMasker {
         let mut carried = Vec::new();
         let mut unsure = Vec::new();
         for d in prev.detections {
-            let at = stands(d.rect, 0.02);
+            let at = stands(d.rect);
             for s in places() {
                 let rect = d.rect.translate(s.0, s.1);
                 if at.contains(&s) {
@@ -315,7 +317,7 @@ impl LiveMasker {
         }
         let mut held = Vec::new();
         for x in prev.held {
-            let s = (stands(x.det.rect, 0.02).first())
+            let s = (stands(x.det.rect).first())
                 .or(shifts.first())
                 .copied()
                 .unwrap_or((0, 0));
@@ -749,6 +751,9 @@ mod tests {
             let mut m = masker("log_analysis");
             // Masks reach into the next lines, which all look the same.
             m.opt.map = MapOptions::default().with_padding_percent(80);
+            // One letter off, so that it is no key.
+            let almost = KEY.replacen("AKIA", "AKiA", 1);
+            assert_ne!(almost, KEY);
             let mut now = Instant::now();
             let down = (0..12).map(|i| i * step);
             for scroll in down.clone().chain(down.rev()) {
@@ -756,7 +761,11 @@ mod tests {
                 let mut plain = Vec::new();
                 for i in 0..24 {
                     let y = 5 + i * 24 - scroll;
-                    let text = if i % 9 == 4 { KEY } else { "request ok" };
+                    let text = match i % 9 {
+                        4 => KEY,
+                        7 => almost.as_str(),
+                        _ => "request ok",
+                    };
                     write(&mut img, 20, y, text);
                     // Lines at the edge may be cut off.
                     if ![3, 4, 5].contains(&(i % 9)) && y >= 3 && y + H as i32 <= 197 {
