@@ -1,0 +1,396 @@
+{
+ "screen_type": "issue tracker ticket detail view",
+ "language": "en",
+ "summary_ja": "Request Tracker (RT) のチケット詳細画面で、インスタンスのドメイン名、ログインユーザー名、チケット番号、件名、更新者名、作成者名、日時、および本文が含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    18,
+    43,
+    34,
+    98
+   ],
+   "text": "fsck.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "内部または組織のシステムドメイン名"
+  },
+  {
+   "box_2d": [
+    18,
+    853,
+    35,
+    871
+   ],
+   "text": "trs",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "現在ログインしているユーザー名"
+  },
+  {
+   "box_2d": [
+    59,
+    125,
+    85,
+    190
+   ],
+   "text": "#14974",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "システム内のチケット番号"
+  },
+  {
+   "box_2d": [
+    59,
+    203,
+    86,
+    616
+   ],
+   "text": "New permission to allow initial CF setup on a ticket",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "チケットの件名"
+  },
+  {
+   "box_2d": [
+    65,
+    773,
+    83,
+    792
+   ],
+   "text": "rt3",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "内部キュー（プロジェクト）識別名"
+  },
+  {
+   "box_2d": [
+    401,
+    17,
+    417,
+    58
+   ],
+   "text": "#14974",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "左メニューに表示されたチケット番号"
+  },
+  {
+   "box_2d": [
+    282,
+    217,
+    299,
+    249
+   ],
+   "text": "14974",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケットID"
+  },
+  {
+   "box_2d": [
+    362,
+    217,
+    378,
+    233
+   ],
+   "text": "rt3",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "チケットが属するキュー名"
+  },
+  {
+   "box_2d": [
+    282,
+    645,
+    300,
+    767
+   ],
+   "text": "Fri May 28 05:55:41 2010",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "チケットの作成日時"
+  },
+  {
+   "box_2d": [
+    362,
+    645,
+    378,
+    768
+   ],
+   "text": "Thu Jun 03 13:24:38 2010",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "最終コンタクト日時"
+  },
+  {
+   "box_2d": [
+    443,
+    645,
+    459,
+    768
+   ],
+   "text": "Thu Jun 03 13:24:38 2010",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "チケットの更新日時"
+  },
+  {
+   "box_2d": [
+    443,
+    785,
+    461,
+    811
+   ],
+   "text": "jesse",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "更新を行ったユーザー名"
+  },
+  {
+   "box_2d": [
+    764,
+    184,
+    782,
+    315
+   ],
+   "text": "Fri May 28 05:55:41 2010",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "履歴エントリの作成日時"
+  },
+  {
+   "box_2d": [
+    764,
+    333,
+    780,
+    444
+   ],
+   "text": "Emmanuel Lacour",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "チケットを作成した人物の氏名"
+  },
+  {
+   "box_2d": [
+    794,
+    286,
+    815,
+    667
+   ],
+   "text": "New permission to allow initial CF setup on a ticket",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "履歴エントリの件名"
+  },
+  {
+   "box_2d": [
+    847,
+    191,
+    868,
+    725
+   ],
+   "text": "Would be nice to have a permission that just allow a requestor to fill customfield at ticket",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したチケット本文"
+  },
+  {
+   "box_2d": [
+    873,
+    191,
+    895,
+    681
+   ],
+   "text": "creation time, then no modification is allowed (unless we grant ModifyCustomField).",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したチケット本文"
+  },
+  {
+   "box_2d": [
+    922,
+    191,
+    944,
+    935
+   ],
+   "text": "Something like \"SetupCustomField\" that may be applied to queues, global or on a CustomField, with the rule that the value",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したチケット本文"
+  },
+  {
+   "box_2d": [
+    948,
+    191,
+    970,
+    474
+   ],
+   "text": "can only be set if current value is empty/undef.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーが記述したチケット本文"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    59,
+    886,
+    89,
+    991
+   ],
+   "what": "Search input box with placeholder text 'Search...'"
+  },
+  {
+   "box_2d": [
+    143,
+    969,
+    162,
+    984
+   ],
+   "what": "Bookmark star icon in ticket action bar"
+  },
+  {
+   "box_2d": [
+    208,
+    513,
+    240,
+    529
+   ],
+   "what": "Mouse pointer arrow cursor"
+  },
+  {
+   "box_2d": [
+    178,
+    150,
+    192,
+    161
+   ],
+   "what": "Collapse chevron icon for Ticket metadata panel"
+  },
+  {
+   "box_2d": [
+    231,
+    165,
+    247,
+    177
+   ],
+   "what": "Collapse chevron icon for The Basics panel"
+  },
+  {
+   "box_2d": [
+    231,
+    567,
+    247,
+    578
+   ],
+   "what": "Collapse chevron icon for Dates panel"
+  },
+  {
+   "box_2d": [
+    427,
+    166,
+    441,
+    177
+   ],
+   "what": "Expand chevron icon for Custom Fields panel"
+  },
+  {
+   "box_2d": [
+    508,
+    166,
+    522,
+    177
+   ],
+   "what": "Expand chevron icon for People panel"
+  },
+  {
+   "box_2d": [
+    508,
+    567,
+    522,
+    578
+   ],
+   "what": "Expand chevron icon for Links panel"
+  },
+  {
+   "box_2d": [
+    708,
+    150,
+    722,
+    162
+   ],
+   "what": "Collapse chevron icon for History panel"
+  },
+  {
+   "box_2d": [
+    766,
+    161,
+    810,
+    175
+   ],
+   "what": "Blue anchor link '#' icon in History entry"
+  },
+  {
+   "box_2d": [
+    65,
+    860,
+    82,
+    869
+   ],
+   "what": "Dropdown arrow icon next to queue selector"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830139-c6haIFgsmHHq5QmTOaFx",
+  "usage": {
+   "prompt_tokens": 3022,
+   "completion_tokens": 4932,
+   "total_tokens": 7954,
+   "cost": 0.041523,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.041523,
+    "upstream_inference_prompt_cost": 0.004533,
+    "upstream_inference_completions_cost": 0.03699
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2555,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 28.9,
+  "input_size": [
+   960,
+   626
+  ]
+ }
+}

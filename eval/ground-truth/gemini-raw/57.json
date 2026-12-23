@@ -1,0 +1,154 @@
+{
+ "screen_type": "two-factor authentication setup modal",
+ "language": "ja",
+ "summary_ja": "2段階認証（2FA）の設定画面で、ユーザーのメールアドレス、TOTP登録用のQRコードおよびシークレットキー、バックアップコード、入力済みの確認コードが表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    332,
+    288,
+    348,
+    472
+   ],
+   "text": "sasaki.misaki@corp.example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "個人を特定できるメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    363,
+    288,
+    622,
+    470
+   ],
+   "text": "",
+   "class": "secret",
+   "kind": "qr_code",
+   "confidence": "high",
+   "note_ja": "2段階認証のシークレットキーを含むQRコードであるため"
+  },
+  {
+   "box_2d": [
+    447,
+    489,
+    466,
+    666
+   ],
+   "text": "JBSW Y3DP EHPK 3PXP",
+   "class": "secret",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "2段階認証登録用のシークレットキーであるため"
+  },
+  {
+   "box_2d": [
+    512,
+    489,
+    527,
+    549
+   ],
+   "text": "4821-9930",
+   "class": "secret",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "アカウント復旧用のバックアップコードであるため"
+  },
+  {
+   "box_2d": [
+    512,
+    559,
+    527,
+    619
+   ],
+   "text": "7712-0458",
+   "class": "secret",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "アカウント復旧用のバックアップコードであるため"
+  },
+  {
+   "box_2d": [
+    540,
+    489,
+    555,
+    549
+   ],
+   "text": "3306-5219",
+   "class": "secret",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "アカウント復旧用のバックアップコードであるため"
+  },
+  {
+   "box_2d": [
+    540,
+    559,
+    555,
+    619
+   ],
+   "text": "9047-1182",
+   "class": "secret",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "アカウント復旧用のバックアップコードであるため"
+  },
+  {
+   "box_2d": [
+    657,
+    357,
+    674,
+    418
+   ],
+   "text": "482 913",
+   "class": "secret",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "入力済みのワンタイム確認コードであるため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    258,
+    290,
+    286,
+    307
+   ],
+   "what": "blue shield outline icon next to heading"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1797442826-UkiAdmXuJG67etZFv5xz",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 2348,
+   "total_tokens": 5383,
+   "cost": 0.0221625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0221625,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.01761
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1648,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 23.0,
+  "input_size": [
+   1280,
+   900
+  ]
+ }
+}

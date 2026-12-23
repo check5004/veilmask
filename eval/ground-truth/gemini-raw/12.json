@@ -1,0 +1,148 @@
+{
+ "screen_type": "Wikipedia account creation web page in browser",
+ "language": "en",
+ "summary_ja": "Wikipediaのアカウント作成ページの画面であり、入力欄はすべて空欄で、個人情報や機密情報は含まれていません。",
+ "regions": [],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    40,
+    40,
+    52,
+    74
+   ],
+   "what": "macOS window control buttons"
+  },
+  {
+   "box_2d": [
+    46,
+    86,
+    58,
+    96
+   ],
+   "what": "Wikipedia tab favicon"
+  },
+  {
+   "box_2d": [
+    40,
+    951,
+    53,
+    960
+   ],
+   "what": "Browser fullscreen button icon"
+  },
+  {
+   "box_2d": [
+    71,
+    40,
+    84,
+    83
+   ],
+   "what": "Browser back, forward, and reload icons"
+  },
+  {
+   "box_2d": [
+    71,
+    94,
+    84,
+    102
+   ],
+   "what": "HTTPS padlock icon in address bar"
+  },
+  {
+   "box_2d": [
+    70,
+    931,
+    84,
+    959
+   ],
+   "what": "Bookmark star and browser menu icons"
+  },
+  {
+   "box_2d": [
+    102,
+    926,
+    114,
+    934
+   ],
+   "what": "Generic user silhouette icon next to Log in"
+  },
+  {
+   "box_2d": [
+    141,
+    944,
+    154,
+    952
+   ],
+   "what": "Search bar magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    107,
+    54,
+    187,
+    118
+   ],
+   "what": "Wikipedia globe logo containing multilingual glyphs"
+  },
+  {
+   "box_2d": [
+    489,
+    173,
+    534,
+    319
+   ],
+   "what": "Public CAPTCHA challenge image (onlyowned)"
+  },
+  {
+   "box_2d": [
+    884,
+    845,
+    910,
+    898
+   ],
+   "what": "Wikimedia project footer logo badge"
+  },
+  {
+   "box_2d": [
+    884,
+    902,
+    910,
+    954
+   ],
+   "what": "Powered by MediaWiki footer logo badge"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796829737-TwLMw8rzn68JbgJIqF8x",
+  "usage": {
+   "prompt_tokens": 2995,
+   "completion_tokens": 1891,
+   "total_tokens": 4886,
+   "cost": 0.018675,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.018675,
+    "upstream_inference_prompt_cost": 0.0044925,
+    "upstream_inference_completions_cost": 0.0141825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1255,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 11.9,
+  "input_size": [
+   960,
+   656
+  ]
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "screen_type": "password manager entry list with context menu",
+ "language": "en",
+ "summary_ja": "KeePassパスワードマネージャーの画面で、データベースファイル名、登録されたユーザー名（Michael321など）、エントリータイトル、URL、作成・更新日時などの情報が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    25,
+    35,
+    148
+   ],
+   "text": "SampleDatabase.kdbx*",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "ユーザーが作成したパスワードデータベースのファイル名"
+  },
+  {
+   "box_2d": [
+    138,
+    22,
+    159,
+    114
+   ],
+   "text": "SampleDatabase",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "パスワードデータベースのルートグループ名（ファイル名と同一）"
+  },
+  {
+   "box_2d": [
+    175,
+    274,
+    198,
+    345
+   ],
+   "text": "Sample Entry",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが登録したエントリーのタイトル"
+  },
+  {
+   "box_2d": [
+    175,
+    488,
+    196,
+    548
+   ],
+   "text": "User Name",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "medium",
+   "note_ja": "エントリーに登録されたユーザー名（サンプル値だが実データとして扱う）"
+  },
+  {
+   "box_2d": [
+    175,
+    709,
+    198,
+    790
+   ],
+   "text": "https://keepas...",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "エントリーに登録されたURL（利用サービスの特定につながる）"
+  },
+  {
+   "box_2d": [
+    175,
+    802,
+    196,
+    835
+   ],
+   "text": "Notes",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "medium",
+   "note_ja": "エントリーのメモ欄に入力されたテキスト"
+  },
+  {
+   "box_2d": [
+    209,
+    274,
+    232,
+    367
+   ],
+   "text": "Sample Entry #2",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "ユーザーが登録したエントリーのタイトル"
+  },
+  {
+   "box_2d": [
+    208,
+    488,
+    220,
+    548
+   ],
+   "text": "Michael321",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "メニューで一部隠れているが視認可能なユーザー名"
+  },
+  {
+   "box_2d": [
+    209,
+    709,
+    232,
+    790
+   ],
+   "text": "https://keepas...",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "エントリーに登録されたURL（利用サービスの特定につながる）"
+  },
+  {
+   "box_2d": [
+    838,
+    41,
+    861,
+    134
+   ],
+   "text": "SampleDatabase",
+   "class": "context",
+   "kind": "file_name",
+   "confidence": "high",
+   "note_ja": "選択中エントリーの所属グループ（データベース名）"
+  },
+  {
+   "box_2d": [
+    838,
+    165,
+    861,
+    257
+   ],
+   "text": "Sample Entry #2",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "選択中エントリーのタイトル"
+  },
+  {
+   "box_2d": [
+    838,
+    333,
+    860,
+    398
+   ],
+   "text": "Michael321",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "選択中エントリーのユーザー名"
+  },
+  {
+   "box_2d": [
+    838,
+    514,
+    861,
+    756
+   ],
+   "text": "https://keepass.info/help/kb/testform.html",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "選択中エントリーの登録URL"
+  },
+  {
+   "box_2d": [
+    838,
+    845,
+    861,
+    976
+   ],
+   "text": "22/11/2019 1:16:40 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "エントリーの作成日時"
+  },
+  {
+   "box_2d": [
+    866,
+    134,
+    888,
+    267
+   ],
+   "text": "22/11/2019 1:16:40 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "エントリーの最終更新日時"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    10,
+    4,
+    38,
+    21
+   ],
+   "what": "KeePass application lock icon in title bar"
+  },
+  {
+   "box_2d": [
+    92,
+    6,
+    125,
+    282
+   ],
+   "what": "Toolbar action icons (new, open, save, add entry, lock, etc.)"
+  },
+  {
+   "box_2d": [
+    164,
+    18,
+    377,
+    40
+   ],
+   "what": "Default group folder icons in left navigation tree"
+  },
+  {
+   "box_2d": [
+    173,
+    257,
+    231,
+    274
+   ],
+   "what": "Yellow key entry icons in table rows"
+  },
+  {
+   "box_2d": [
+    222,
+    493,
+    557,
+    512
+   ],
+   "what": "Context menu action icons"
+  },
+  {
+   "box_2d": [
+    8,
+    900,
+    38,
+    985
+   ],
+   "what": "Window minimize, maximize, and close buttons"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830317-oUWsdOmrfzAYTUuvUqAa",
+  "usage": {
+   "prompt_tokens": 2971,
+   "completion_tokens": 4481,
+   "total_tokens": 7452,
+   "cost": 0.038064,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.038064,
+    "upstream_inference_prompt_cost": 0.0044565,
+    "upstream_inference_completions_cost": 0.0336075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2764,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 29.2,
+  "input_size": [
+   960,
+   535
+  ]
+ }
+}

@@ -1,0 +1,722 @@
+{
+ "screen_type": "team chat client channel conversation",
+ "language": "ja",
+ "summary_ja": "開発チームのビジネスチャット画面で、メンバー名や社内チャンネル名に加え、ステージング環境DBの認証情報付き接続URLおよびAPIのBearerトークンが平文で投稿されています。",
+ "regions": [
+  {
+   "box_2d": [
+    19,
+    60,
+    39,
+    121
+   ],
+   "text": "アオバ開発",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "ワークスペース（組織）名であるため"
+  },
+  {
+   "box_2d": [
+    159,
+    62,
+    177,
+    133
+   ],
+   "text": "# dev-backend",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内の開発体制を示す内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    193,
+    62,
+    211,
+    138
+   ],
+   "text": "# qa-結合テスト",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "組織内のプロジェクト・業務を示す内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    227,
+    62,
+    245,
+    107
+   ],
+   "text": "# release",
+   "class": "system",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "組織内の運用を示す内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    261,
+    62,
+    279,
+    130
+   ],
+   "text": "# sales-東日本",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "組織の営業拠点構成を示す内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    328,
+    61,
+    363,
+    83
+   ],
+   "text": "前",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「前田 健」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    336,
+    87,
+    354,
+    121
+   ],
+   "text": "前田 健",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人名であるため"
+  },
+  {
+   "box_2d": [
+    372,
+    61,
+    408,
+    83
+   ],
+   "text": "藤",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「藤田 亮」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    381,
+    87,
+    399,
+    121
+   ],
+   "text": "藤田 亮",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人名であるため"
+  },
+  {
+   "box_2d": [
+    417,
+    61,
+    452,
+    83
+   ],
+   "text": "山",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「山口 さくら」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    426,
+    87,
+    444,
+    142
+   ],
+   "text": "山口 さくら",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "個人名であるため"
+  },
+  {
+   "box_2d": [
+    15,
+    236,
+    33,
+    315
+   ],
+   "text": "# qa-結合テスト",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "現在開いている内部チャンネル名であるため"
+  },
+  {
+   "box_2d": [
+    68,
+    236,
+    102,
+    258
+   ],
+   "text": "前",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「前田 健」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    70,
+    265,
+    88,
+    297
+   ],
+   "text": "前田 健",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の個人名であるため"
+  },
+  {
+   "box_2d": [
+    73,
+    300,
+    88,
+    323
+   ],
+   "text": "14:02",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "個人の投稿時刻であるため"
+  },
+  {
+   "box_2d": [
+    93,
+    265,
+    112,
+    535
+   ],
+   "text": "結合テスト環境つながらないです。誰か接続情報わかります？",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる自由記述のメッセージ本文であるため"
+  },
+  {
+   "box_2d": [
+    129,
+    236,
+    164,
+    258
+   ],
+   "text": "岡",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「岡本 玲奈」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    132,
+    264,
+    150,
+    306
+   ],
+   "text": "岡本 玲奈",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の個人名であるため"
+  },
+  {
+   "box_2d": [
+    135,
+    309,
+    150,
+    332
+   ],
+   "text": "14:05",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "個人の投稿時刻であるため"
+  },
+  {
+   "box_2d": [
+    156,
+    264,
+    174,
+    371
+   ],
+   "text": "stg のDBはこれです👇",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる自由記述のメッセージ本文であるため"
+  },
+  {
+   "box_2d": [
+    186,
+    269,
+    205,
+    709
+   ],
+   "text": "postgres://app_user:Kx9#mR2v!qLp@stg-db01.internal.corp.example:5432/orders",
+   "class": "secret",
+   "kind": "credential_url",
+   "confidence": "high",
+   "note_ja": "DBの認証情報（ユーザー名・パスワード）および内部ホスト名を含む接続URLであるため"
+  },
+  {
+   "box_2d": [
+    228,
+    236,
+    262,
+    258
+   ],
+   "text": "前",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「前田 健」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    231,
+    264,
+    249,
+    297
+   ],
+   "text": "前田 健",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の個人名であるため"
+  },
+  {
+   "box_2d": [
+    234,
+    300,
+    249,
+    323
+   ],
+   "text": "14:06",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "個人の投稿時刻であるため"
+  },
+  {
+   "box_2d": [
+    254,
+    264,
+    272,
+    434
+   ],
+   "text": "ありがとうございます！APIのほうは？",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる自由記述のメッセージ本文であるため"
+  },
+  {
+   "box_2d": [
+    290,
+    236,
+    325,
+    258
+   ],
+   "text": "岡",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「岡本 玲奈」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    293,
+    264,
+    311,
+    306
+   ],
+   "text": "岡本 玲奈",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の個人名であるため"
+  },
+  {
+   "box_2d": [
+    296,
+    309,
+    311,
+    332
+   ],
+   "text": "14:08",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "個人の投稿時刻であるため"
+  },
+  {
+   "box_2d": [
+    317,
+    264,
+    334,
+    398
+   ],
+   "text": "ヘッダーにこれ付けてください",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる自由記述のメッセージ本文であるため"
+  },
+  {
+   "box_2d": [
+    346,
+    397,
+    364,
+    634
+   ],
+   "text": "7f3c9a1e5b8d2f6a0c4e9b7d3a1f5c8e2b6d0a9f",
+   "class": "secret",
+   "kind": "access_token",
+   "confidence": "high",
+   "note_ja": "API認証に使用されるBearerアクセストークンであるため"
+  },
+  {
+   "box_2d": [
+    389,
+    236,
+    424,
+    258
+   ],
+   "text": "藤",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「藤田 亮」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    392,
+    264,
+    410,
+    297
+   ],
+   "text": "藤田 亮",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の個人名であるため"
+  },
+  {
+   "box_2d": [
+    395,
+    300,
+    410,
+    323
+   ],
+   "text": "14:11",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "個人の投稿時刻であるため"
+  },
+  {
+   "box_2d": [
+    414,
+    264,
+    433,
+    314
+   ],
+   "text": "@岡本 玲奈",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メッセージ内のメンションに含まれる個人名であるため"
+  },
+  {
+   "box_2d": [
+    414,
+    317,
+    433,
+    634
+   ],
+   "text": "チャンネルにキー貼るのはNGです！すぐローテーションしてください🙏",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる自由記述のメッセージ本文であるため"
+  },
+  {
+   "box_2d": [
+    451,
+    236,
+    485,
+    258
+   ],
+   "text": "岡",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "個人名「岡本 玲奈」の頭文字アバターであるため"
+  },
+  {
+   "box_2d": [
+    453,
+    264,
+    471,
+    306
+   ],
+   "text": "岡本 玲奈",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者の個人名であるため"
+  },
+  {
+   "box_2d": [
+    456,
+    309,
+    471,
+    332
+   ],
+   "text": "14:12",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "個人の投稿時刻であるため"
+  },
+  {
+   "box_2d": [
+    477,
+    264,
+    495,
+    428
+   ],
+   "text": "すみません、消して再発行します。",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる自由記述のメッセージ本文であるため"
+  },
+  {
+   "box_2d": [
+    477,
+    428,
+    495,
+    450
+   ],
+   "text": "前田",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "メッセージ本文中に記載された個人名（姓）であるため"
+  },
+  {
+   "box_2d": [
+    477,
+    450,
+    495,
+    539
+   ],
+   "text": "さんにはDMで送ります",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "ユーザーによる自由記述のメッセージ本文であるため"
+  },
+  {
+   "box_2d": [
+    952,
+    264,
+    970,
+    332
+   ],
+   "text": "#qa-結合テスト",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "入力欄プレースホルダー内に表示された内部チャンネル名であるため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    16,
+    13,
+    51,
+    35
+   ],
+   "what": "workspace initial logo badge 'ア'"
+  },
+  {
+   "box_2d": [
+    73,
+    16,
+    98,
+    32
+   ],
+   "what": "home navigation icon"
+  },
+  {
+   "box_2d": [
+    122,
+    16,
+    143,
+    32
+   ],
+   "what": "direct messages envelope icon"
+  },
+  {
+   "box_2d": [
+    170,
+    17,
+    191,
+    31
+   ],
+   "what": "notifications bell icon"
+  },
+  {
+   "box_2d": [
+    219,
+    17,
+    232,
+    31
+   ],
+   "what": "more options ellipsis icon in left rail"
+  },
+  {
+   "box_2d": [
+    61,
+    61,
+    77,
+    104
+   ],
+   "what": "fixed UI section header 'チャンネル'"
+  },
+  {
+   "box_2d": [
+    93,
+    62,
+    111,
+    108
+   ],
+   "what": "default generic channel '# general'"
+  },
+  {
+   "box_2d": [
+    127,
+    62,
+    145,
+    107
+   ],
+   "what": "default generic channel '# random'"
+  },
+  {
+   "box_2d": [
+    299,
+    61,
+    316,
+    146
+   ],
+   "what": "fixed UI section header 'ダイレクトメッセージ'"
+  },
+  {
+   "box_2d": [
+    12,
+    930,
+    33,
+    943
+   ],
+   "what": "search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    13,
+    952,
+    33,
+    967
+   ],
+   "what": "channel members icon"
+  },
+  {
+   "box_2d": [
+    17,
+    975,
+    29,
+    988
+   ],
+   "what": "top-right more options ellipsis icon"
+  },
+  {
+   "box_2d": [
+    950,
+    246,
+    970,
+    258
+   ],
+   "what": "message composer plus attachment icon"
+  },
+  {
+   "box_2d": [
+    950,
+    946,
+    970,
+    958
+   ],
+   "what": "emoji picker smiley icon"
+  },
+  {
+   "box_2d": [
+    950,
+    965,
+    970,
+    978
+   ],
+   "what": "file upload paperclip icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856288-RCDqAsC8yZQinB6TjYYp",
+  "usage": {
+   "prompt_tokens": 3008,
+   "completion_tokens": 9217,
+   "total_tokens": 12225,
+   "cost": 0.0736395,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0736395,
+    "upstream_inference_prompt_cost": 0.004512,
+    "upstream_inference_completions_cost": 0.0691275
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4704,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 40.3,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

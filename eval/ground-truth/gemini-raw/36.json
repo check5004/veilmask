@@ -1,0 +1,389 @@
+{
+ "screen_type": "terminal deploy and API call",
+ "language": "ja",
+ "summary_ja": "端末でAWSキーを環境変数に設定し、ステージングにデプロイしてJWT付きで会員APIを呼んでいる画面。キー、トークン、社内ホスト・IP、会員の個人情報が写っている。（Geminiが安全フィルタで応答しなかったため、生成元HTMLの文字位置から正解を作成）",
+ "regions": [
+  {
+   "box_2d": [
+    63,
+    376,
+    86,
+    493
+   ],
+   "text": "AKIAIOSFODNN7EXAMPLE",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "AWSアクセスキーID"
+  },
+  {
+   "box_2d": [
+    92,
+    399,
+    115,
+    634
+   ],
+   "text": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "AWSシークレットアクセスキー"
+  },
+  {
+   "box_2d": [
+    324,
+    429,
+    348,
+    985
+   ],
+   "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LTEwMDI0OCIsIm5hbWUiOiLpnZLmnKgg576O56mCIiwiaWF0IjoxNzk2ODAwMDAwfQ.Zm9vYmFyYmF6cXV4ZXhhbXBsZXNpZ25hdHVyZQ",
+   "class": "secret",
+   "kind": "jwt",
+   "confidence": "high",
+   "note_ja": "Bearerトークン(JWT)"
+  },
+  {
+   "box_2d": [
+    353,
+    13,
+    377,
+    358
+   ],
+   "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1LTEwMDI0OCIsIm5hbWUiOiLpnZLmnKgg576O56mCIiwiaWF0IjoxNzk2ODAwMDAwfQ.Zm9vYmFyYmF6cXV4ZXhhbXBsZXNpZ25hdHVyZQ",
+   "class": "secret",
+   "kind": "jwt",
+   "confidence": "high",
+   "note_ja": "Bearerトークン(JWT)"
+  },
+  {
+   "box_2d": [
+    13,
+    432,
+    33,
+    457
+   ],
+   "text": "kenta",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "プロンプトのユーザー名"
+  },
+  {
+   "box_2d": [
+    63,
+    13,
+    86,
+    42
+   ],
+   "text": "kenta",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "プロンプトのユーザー名"
+  },
+  {
+   "box_2d": [
+    92,
+    13,
+    115,
+    42
+   ],
+   "text": "kenta",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "プロンプトのユーザー名"
+  },
+  {
+   "box_2d": [
+    121,
+    13,
+    145,
+    42
+   ],
+   "text": "kenta",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "プロンプトのユーザー名"
+  },
+  {
+   "box_2d": [
+    324,
+    13,
+    348,
+    42
+   ],
+   "text": "kenta",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "プロンプトのユーザー名"
+  },
+  {
+   "box_2d": [
+    702,
+    13,
+    726,
+    42
+   ],
+   "text": "kenta",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "プロンプトのユーザー名"
+  },
+  {
+   "box_2d": [
+    13,
+    463,
+    33,
+    518
+   ],
+   "text": "dev-wks-014",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末のホスト名"
+  },
+  {
+   "box_2d": [
+    63,
+    48,
+    86,
+    112
+   ],
+   "text": "dev-wks-014",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末のホスト名"
+  },
+  {
+   "box_2d": [
+    92,
+    48,
+    115,
+    112
+   ],
+   "text": "dev-wks-014",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末のホスト名"
+  },
+  {
+   "box_2d": [
+    121,
+    48,
+    145,
+    112
+   ],
+   "text": "dev-wks-014",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末のホスト名"
+  },
+  {
+   "box_2d": [
+    324,
+    48,
+    348,
+    112
+   ],
+   "text": "dev-wks-014",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末のホスト名"
+  },
+  {
+   "box_2d": [
+    702,
+    48,
+    726,
+    112
+   ],
+   "text": "dev-wks-014",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "端末のホスト名"
+  },
+  {
+   "box_2d": [
+    179,
+    165,
+    203,
+    235
+   ],
+   "text": "123456789012",
+   "class": "system",
+   "kind": "account_id",
+   "confidence": "high",
+   "note_ja": "AWSアカウントID"
+  },
+  {
+   "box_2d": [
+    208,
+    118,
+    232,
+    294
+   ],
+   "text": "stg-db01.internal.corp.example",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "社内DBホスト"
+  },
+  {
+   "box_2d": [
+    208,
+    305,
+    232,
+    364
+   ],
+   "text": "10.20.4.17",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "社内IP"
+  },
+  {
+   "box_2d": [
+    295,
+    212,
+    319,
+    329
+   ],
+   "text": "stg-api.corp.example",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "ステージングAPIホスト"
+  },
+  {
+   "box_2d": [
+    382,
+    83,
+    406,
+    200
+   ],
+   "text": "stg-api.corp.example",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "ステージングAPIホスト"
+  },
+  {
+   "box_2d": [
+    440,
+    100,
+    464,
+    147
+   ],
+   "text": "\"100248\"",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "会員ID"
+  },
+  {
+   "box_2d": [
+    382,
+    223,
+    406,
+    305
+   ],
+   "text": "members/100248",
+   "class": "system",
+   "kind": "url_with_id",
+   "confidence": "high",
+   "note_ja": "会員IDを含むパス"
+  },
+  {
+   "box_2d": [
+    470,
+    77,
+    493,
+    130
+   ],
+   "text": "青木 美穂",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "氏名"
+  },
+  {
+   "box_2d": [
+    499,
+    83,
+    522,
+    206
+   ],
+   "text": "miho.aoki@example.net",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "メールアドレス"
+  },
+  {
+   "box_2d": [
+    528,
+    71,
+    551,
+    147
+   ],
+   "text": "090-0000-5128",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "電話番号"
+  },
+  {
+   "box_2d": [
+    557,
+    71,
+    580,
+    118
+   ],
+   "text": "158-0094",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "郵便番号"
+  },
+  {
+   "box_2d": [
+    586,
+    95,
+    610,
+    235
+   ],
+   "text": "東京都世田谷区玉川3-17-1",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "住所"
+  },
+  {
+   "box_2d": [
+    644,
+    130,
+    668,
+    200
+   ],
+   "text": "203.0.113.45",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "最終ログインIP"
+  }
+ ],
+ "tricky_non_sensitive": [],
+ "_meta": {
+  "model": "dom-derived",
+  "note": "google/gemini-4-hydrogen returned finish_reason=error (SAFETY) three times"
+ }
+}

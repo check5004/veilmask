@@ -1,0 +1,425 @@
+{
+ "screen_type": "CRM contacts list",
+ "language": "de",
+ "summary_ja": "オープンソースCRM「XRMS」の連絡先一覧画面で、ログインユーザー名、顧客の氏名、所属会社名、電話番号、メールアドレスなどが表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    93,
+    886,
+    113,
+    914
+   ],
+   "text": "user1",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "ログイン中のユーザー名"
+  },
+  {
+   "box_2d": [
+    492,
+    704,
+    514,
+    780
+   ],
+   "text": "Björn Schimpf",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "連絡先の個人氏名"
+  },
+  {
+   "box_2d": [
+    492,
+    839,
+    514,
+    875
+   ],
+   "text": "visual4",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の会社名"
+  },
+  {
+   "box_2d": [
+    494,
+    899,
+    512,
+    964
+   ],
+   "text": "0711 6491238",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号"
+  },
+  {
+   "box_2d": [
+    531,
+    704,
+    554,
+    795
+   ],
+   "text": "Thordis Eckhardt",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "連絡先の個人氏名"
+  },
+  {
+   "box_2d": [
+    531,
+    839,
+    554,
+    875
+   ],
+   "text": "visual4",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の会社名"
+  },
+  {
+   "box_2d": [
+    533,
+    899,
+    552,
+    959
+   ],
+   "text": "07116491238",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号"
+  },
+  {
+   "box_2d": [
+    570,
+    704,
+    591,
+    804
+   ],
+   "text": "Christoph Plessner",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "連絡先の個人氏名"
+  },
+  {
+   "box_2d": [
+    570,
+    839,
+    591,
+    875
+   ],
+   "text": "visual4",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の会社名"
+  },
+  {
+   "box_2d": [
+    571,
+    899,
+    589,
+    959
+   ],
+   "text": "07116491238",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号"
+  },
+  {
+   "box_2d": [
+    738,
+    14,
+    761,
+    110
+   ],
+   "text": "Eckhardt, Thordis",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "検索結果の個人氏名"
+  },
+  {
+   "box_2d": [
+    738,
+    159,
+    761,
+    198
+   ],
+   "text": "visual4",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の会社名"
+  },
+  {
+   "box_2d": [
+    739,
+    286,
+    760,
+    381
+   ],
+   "text": "(071) 164-9123 x8",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号"
+  },
+  {
+   "box_2d": [
+    775,
+    14,
+    798,
+    121
+   ],
+   "text": "Plessner, Christoph",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "検索結果の個人氏名"
+  },
+  {
+   "box_2d": [
+    775,
+    159,
+    798,
+    198
+   ],
+   "text": "visual4",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の会社名"
+  },
+  {
+   "box_2d": [
+    777,
+    224,
+    798,
+    265
+   ],
+   "text": "Dipl. Ing",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "個人に紐づく肩書・学位情報"
+  },
+  {
+   "box_2d": [
+    777,
+    286,
+    798,
+    381
+   ],
+   "text": "(071) 164-9123 x8",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号"
+  },
+  {
+   "box_2d": [
+    777,
+    403,
+    798,
+    498
+   ],
+   "text": "(017) 044-1205 x3",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の携帯電話番号"
+  },
+  {
+   "box_2d": [
+    812,
+    14,
+    835,
+    96
+   ],
+   "text": "Schimpf, Björn",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "検索結果の個人氏名"
+  },
+  {
+   "box_2d": [
+    812,
+    159,
+    835,
+    198
+   ],
+   "text": "visual4",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客の会社名"
+  },
+  {
+   "box_2d": [
+    814,
+    224,
+    835,
+    265
+   ],
+   "text": "Dipl. Ing",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "個人に紐づく肩書・学位情報"
+  },
+  {
+   "box_2d": [
+    814,
+    286,
+    835,
+    381
+   ],
+   "text": "(071) 164-9123 x8",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の電話番号"
+  },
+  {
+   "box_2d": [
+    814,
+    403,
+    835,
+    498
+   ],
+   "text": "(017) 960-9843 x7",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "顧客の携帯電話番号"
+  },
+  {
+   "box_2d": [
+    814,
+    521,
+    835,
+    661
+   ],
+   "text": "bjoern_schimpf@visual4.de",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    7,
+    5,
+    33,
+    21
+   ],
+   "what": "Mozilla Firefox window icon"
+  },
+  {
+   "box_2d": [
+    7,
+    944,
+    33,
+    993
+   ],
+   "what": "window minimize, maximize, and close buttons"
+  },
+  {
+   "box_2d": [
+    43,
+    974,
+    77,
+    992
+   ],
+   "what": "browser activity throbber icon"
+  },
+  {
+   "box_2d": [
+    86,
+    665,
+    161,
+    779
+   ],
+   "what": "XRMS Open Source CRM product logo"
+  },
+  {
+   "box_2d": [
+    429,
+    376,
+    459,
+    391
+   ],
+   "what": "dropdown arrow button"
+  },
+  {
+   "box_2d": [
+    429,
+    550,
+    459,
+    566
+   ],
+   "what": "dropdown arrow button"
+  },
+  {
+   "box_2d": [
+    521,
+    555,
+    544,
+    569
+   ],
+   "what": "checkbox UI element"
+  },
+  {
+   "box_2d": [
+    697,
+    130,
+    715,
+    141
+   ],
+   "what": "table column sort indicator icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796830022-OOMqcY05lln1VeEc8UEH",
+  "usage": {
+   "prompt_tokens": 2990,
+   "completion_tokens": 4121,
+   "total_tokens": 7111,
+   "cost": 0.0353925,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0353925,
+    "upstream_inference_prompt_cost": 0.004485,
+    "upstream_inference_completions_cost": 0.0309075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2131,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 27.3,
+  "input_size": [
+   960,
+   570
+  ]
+ }
+}

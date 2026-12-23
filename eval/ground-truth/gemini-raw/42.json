@@ -1,0 +1,216 @@
+{
+ "screen_type": "e-commerce inquiry confirmation form",
+ "language": "ja",
+ "summary_ja": "オンラインショップのお問い合わせ確認画面で、氏名・ふりがな・郵便番号・住所・電話番号・メールアドレス・注文番号・勤務先を含む問い合わせ内容が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    195,
+    374,
+    210,
+    422
+   ],
+   "text": "村上 春香",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "入力者の氏名（個人情報）"
+  },
+  {
+   "box_2d": [
+    251,
+    375,
+    266,
+    454
+   ],
+   "text": "むらかみ はるか",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "入力者の氏名のふりがな（個人情報）"
+  },
+  {
+   "box_2d": [
+    309,
+    375,
+    322,
+    420
+   ],
+   "text": "604-8005",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "入力者の郵便番号（個人情報）"
+  },
+  {
+   "box_2d": [
+    364,
+    375,
+    380,
+    623
+   ],
+   "text": "京都府京都市中京区河原町通三条上る恵比須町427",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "入力者の住所（個人情報）"
+  },
+  {
+   "box_2d": [
+    421,
+    375,
+    436,
+    444
+   ],
+   "text": "075-000-3349",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "入力者の電話番号（個人情報）"
+  },
+  {
+   "box_2d": [
+    478,
+    375,
+    493,
+    545
+   ],
+   "text": "haruka.murakami@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "入力者のメールアドレス（個人情報）"
+  },
+  {
+   "box_2d": [
+    534,
+    375,
+    548,
+    490
+   ],
+   "text": "ORD-20261130-002781",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "顧客の注文番号（システム固有ID）"
+  },
+  {
+   "box_2d": [
+    592,
+    375,
+    608,
+    636
+   ],
+   "text": "11月30日に注文した抹茶セットがまだ届きません。",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "注文日や購入商品を含む自由記述の問い合わせ本文"
+  },
+  {
+   "box_2d": [
+    614,
+    375,
+    630,
+    732
+   ],
+   "text": "12月12日から出張で不在になるため、それまでに届くか確認したいです。",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "不在予定日を含む自由記述の問い合わせ本文"
+  },
+  {
+   "box_2d": [
+    636,
+    375,
+    652,
+    711
+   ],
+   "text": "勤務先（京都中央信用金庫 河原町支店）宛てでも受け取り可能です。",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "入力者の勤務先である金融機関名・支店名を含む問い合わせ本文"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    18,
+    48,
+    36,
+    65
+   ],
+   "what": "cube brand logo icon in top-left header"
+  },
+  {
+   "box_2d": [
+    17,
+    70,
+    37,
+    307
+   ],
+   "what": "public online shop brand name in header"
+  },
+  {
+   "box_2d": [
+    19,
+    880,
+    35,
+    893
+   ],
+   "what": "search magnifying glass icon in top-right header"
+  },
+  {
+   "box_2d": [
+    20,
+    909,
+    34,
+    924
+   ],
+   "what": "user account icon in top-right header"
+  },
+  {
+   "box_2d": [
+    19,
+    938,
+    35,
+    952
+   ],
+   "what": "shopping cart icon in top-right header"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1796856508-KDutPqx7fAQVsXk5ICjQ",
+  "usage": {
+   "prompt_tokens": 3033,
+   "completion_tokens": 4292,
+   "total_tokens": 7325,
+   "cost": 0.0367395,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0367395,
+    "upstream_inference_prompt_cost": 0.0045495,
+    "upstream_inference_completions_cost": 0.03219
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3239,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 28.5,
+  "input_size": [
+   1280,
+   1100
+  ]
+ }
+}
