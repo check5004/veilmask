@@ -41,6 +41,9 @@ pub fn write(img: &mut RgbImage, x: i32, y: i32, text: &str) {
 pub struct ToyOcr {
     pub calls: AtomicUsize,
     pub fail: AtomicBool,
+    /// Read lines of which only a part of the height shows in parts, with a
+    /// gap between them.
+    pub half_blind: AtomicBool,
 }
 
 impl TextLocator for ToyOcr {
@@ -90,12 +93,33 @@ impl TextLocator for ToyOcr {
                 });
             }
         }
+        if self.half_blind.load(Ordering::Relaxed) {
+            out = out.into_iter().flat_map(in_parts).collect();
+        }
         Ok(out)
     }
 
     fn name(&self) -> String {
         "toy".into()
     }
+}
+
+fn in_parts(l: OcrLine) -> Vec<OcrLine> {
+    let n = l.text.chars().count();
+    if l.bbox.h >= H || n < 12 {
+        return vec![l];
+    }
+    let part = |from: usize, to: usize| OcrLine {
+        text: l.text.chars().skip(from).take(to - from).collect(),
+        bbox: Rect::new(
+            l.bbox.x + 1 + 16 * from as i32,
+            l.bbox.y,
+            16 * (to - from) as u32,
+            l.bbox.h,
+        ),
+        ..l.clone()
+    };
+    vec![part(0, 4), part(n - 6, n)]
 }
 
 /// Everything readable in `img`.

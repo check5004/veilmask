@@ -25,6 +25,8 @@ use veilmask_video::analyzer::dedup;
 use veilmask_video::motion::{self, Gray, PIXEL_TOLERANCE, Shift};
 
 const MOTION_WIDTH: usize = 384;
+/// Rows of paper added at the edges of the frame before it is read.
+const EDGE_PAPER: u32 = 24;
 /// Below this fraction of changed pixels there is no motion to look for.
 const SMALL_CHANGE: f32 = 0.02;
 /// Unexplained pixels in a 32px tile that make it count as changed.
@@ -96,6 +98,8 @@ struct Known {
     gray: Gray,
     /// Text of the whole screen, moved along with its pixels.
     lines: Vec<OcrLine>,
+    /// Which of them are cut off by an edge, and so perhaps misread.
+    cut: Vec<Rect>,
     /// What `lines` contained at the last scan, plus held masks.
     detections: Vec<Detection>,
     held: Vec<Held>,
@@ -179,6 +183,7 @@ impl LiveMasker {
                 frame,
                 gray,
                 lines: Vec::new(),
+                cut: Vec::new(),
                 detections: Vec::new(),
                 held: Vec::new(),
             };
@@ -255,7 +260,17 @@ impl LiveMasker {
         // Lines whose pixels are unchanged keep their text.
         let mut lines: Vec<OcrLine> = Vec::with_capacity(prev.lines.len());
         let mut elsewhere = Vec::new();
+        let mut half_read = Vec::new();
         for l in &prev.lines {
+            if !shifts.is_empty() && prev.cut.contains(&l.bbox) {
+                // More or less of it shows now: read it again wherever it is.
+                half_read.extend(
+                    places()
+                        .filter(|&s| visible_ink(&prev.frame, &frame, l.bbox, s) > 0.5)
+                        .filter_map(|s| l.bbox.translate(s.0, s.1).clip(w, h)),
+                );
+                continue;
+            }
             let at = stands(l.bbox);
             for s in places() {
                 if at.contains(&s) {
@@ -288,6 +303,7 @@ impl LiveMasker {
             known * 2 < to.area() && visible_ink(&prev.frame, &frame, r, s) > 0.05
         };
         let mut dirty = tiles.clone();
+        dirty.extend(half_read);
         dirty.extend(
             elsewhere
                 .into_iter()
@@ -333,6 +349,7 @@ impl LiveMasker {
             frame,
             gray,
             lines,
+            cut: Vec::new(),
             detections: Vec::new(),
             held,
         };
@@ -342,15 +359,33 @@ impl LiveMasker {
         }
         // Lines next to a change are read again as a whole; the others are
         // known and left out of what is read.
-        let (again, keep): (Vec<OcrLine>, Vec<OcrLine>) =
+        let (again, mut keep): (Vec<OcrLine>, Vec<OcrLine>) =
             std::mem::take(&mut next.lines).into_iter().partition(|l| {
                 let b = l.bbox;
                 let near = Rect::new(b.x - b.h as i32, b.y - 2, b.w + 2 * b.h, b.h + 4);
                 dirty.iter().any(|d| d.intersects(&near))
             });
+        let mut boxes: Vec<Rect> = again.iter().map(|l| l.bbox).collect();
+        // So is everything else in their row: a key that was read in parts is
+        // not recognised.
+        loop {
+            let before = dirty.len();
+            spread(&next.frame, &keep, &mut dirty);
+            let mut joined = Vec::new();
+            keep.retain(|l| {
+                let joins = (boxes.iter().chain(&dirty[before..])).any(|d| same_row(&l.bbox, d));
+                if joins {
+                    joined.push(l.bbox);
+                }
+                !joins
+            });
+            if joined.is_empty() {
+                break;
+            }
+            dirty.extend(&joined);
+            boxes.extend(joined);
+        }
         next.lines = keep;
-        spread(&next.frame, &next.lines, &mut dirty);
-        let boxes: Vec<Rect> = again.iter().map(|l| l.bbox).collect();
         dirty.extend(&boxes);
         let regions = motion::regions(
             &dirty,
@@ -466,7 +501,7 @@ impl LiveMasker {
         imaging::apply_masks_rgb(&mut image, &ops);
         // A line that is cut off is easily misread. It is painted over now,
         // and read again when more of it shows: do not keep its masks.
-        let cut: Vec<Rect> = (next.lines.iter())
+        next.cut = (next.lines.iter())
             .map(|l| l.bbox)
             .filter(|l| {
                 let covers = |p: &Rect| {
@@ -478,7 +513,7 @@ impl LiveMasker {
             .collect();
         next.detections.retain(|d| {
             let middle = d.rect.y + d.rect.h as i32 / 2;
-            !cut.iter().any(|l| {
+            !next.cut.iter().any(|l| {
                 (l.y..l.bottom()).contains(&middle) && d.rect.x < l.right() && d.rect.right() > l.x
             })
         });
@@ -588,6 +623,14 @@ fn spread(img: &RgbImage, known: &[OcrLine], dirty: &mut Vec<Rect>) {
     }
 }
 
+/// Whether `a` and `b` are parts of one line of text: side by side, with no
+/// more than a few spaces between them.
+fn same_row(a: &Rect, b: &Rect) -> bool {
+    let rows = a.bottom().min(b.bottom()) - a.y.max(b.y);
+    let gap = a.x.max(b.x) - a.right().min(b.right());
+    rows * 2 >= a.h.min(b.h) as i32 && gap <= a.h.max(b.h) as i32
+}
+
 fn same_place(a: &Rect, b: &Rect) -> bool {
     let common = a.intersect(b).map_or(0, |i| i.area());
     common * 10 >= a.area().max(b.area()) * 7
@@ -676,12 +719,29 @@ fn read_regions(
                 }
             }
         }
-        out.extend(
-            locator
-                .locate(&crop)?
-                .into_iter()
-                .map(|l| move_line(l, (r.x, r.y))),
-        );
+        // Text right at the edge of a picture is often misread: add some
+        // paper above and below where the frame ends.
+        let above = if r.y == 0 { EDGE_PAPER } else { 0 };
+        let below = if r.bottom() == h as i32 {
+            EDGE_PAPER
+        } else {
+            0
+        };
+        if above + below > 0 {
+            let strip = |y: u32| Rect::new(0, y as i32, r.w, r.h.min(EDGE_PAPER));
+            let top = image::Rgb(main_colour(&crop, strip(0)));
+            let bottom = image::Rgb(main_colour(&crop, strip(r.h.saturating_sub(EDGE_PAPER))));
+            crop = RgbImage::from_fn(r.w, above + r.h + below, |x, y| match y {
+                y if y < above => top,
+                y if y < above + r.h => *crop.get_pixel(x, y - above),
+                _ => bottom,
+            });
+        }
+        out.extend(locator.locate(&crop)?.into_iter().filter_map(|l| {
+            let mut l = move_line(l, (r.x, r.y - above as i32));
+            l.bbox = l.bbox.clip(w, h)?;
+            Some(l)
+        }));
     }
     Ok(out)
 }
@@ -760,6 +820,25 @@ mod tests {
                 assert!(!shows_key(&out.image), "step {step} scroll {scroll}");
             }
         }
+    }
+
+    #[test]
+    fn a_key_read_in_parts_is_read_again_as_a_whole() {
+        let ocr = ToyOcr::default();
+        ocr.half_blind.store(true, Ordering::Relaxed);
+        let mut m = masker("log_analysis");
+        let mut whole = page(600, 200);
+        write(&mut whole, 20, 100, KEY);
+        // The lowest pixels in the middle appear later.
+        let mut img = whole.clone();
+        for x in 130..190 {
+            img.put_pixel(x, 100 + H - 1, image::Rgb([255; 3]));
+        }
+        m.process(&ocr, img, &[]).unwrap();
+        let lines = &m.known.as_ref().unwrap().lines;
+        assert!(lines.iter().all(|l| l.text.len() < 7), "read in parts");
+        let out = m.process(&ocr, whole, &[]).unwrap();
+        assert!(!shows_key(&out.image));
     }
 
     #[test]
