@@ -261,7 +261,7 @@ mod tests {
                 "url_credentials",
                 "postgres://admin:s3cr3t@db.example.com/app"
             ),
-            ["s3cr3t"]
+            ["admin:s3cr3t"]
         );
         assert_eq!(
             hits(

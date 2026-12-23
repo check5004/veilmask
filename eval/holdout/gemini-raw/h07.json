@@ -1,0 +1,1402 @@
+{
+ "screen_type": "HR and payroll management dashboard",
+ "language": "en",
+ "summary_ja": "企業の給与計算ダッシュボード画面であり、組織名、担当者名、従業員の氏名・メールアドレス・社員ID・銀行口座番号・納税者番号（SSN/TIN）・給与額、および内部IPアドレスなどの機密情報が表示されています。",
+ "regions": [
+  {
+   "box_2d": [
+    21,
+    38,
+    39,
+    98
+   ],
+   "text": "AetherCorp",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "企業名・組織名が表示されているため"
+  },
+  {
+   "box_2d": [
+    22,
+    748,
+    37,
+    864
+   ],
+   "text": "Oct 1 – Oct 15, 2025",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "給与計算対象期間の日付情報であるため"
+  },
+  {
+   "box_2d": [
+    14,
+    908,
+    46,
+    928
+   ],
+   "text": "SJ",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログインユーザーのイニシャルであるため"
+  },
+  {
+   "box_2d": [
+    22,
+    932,
+    36,
+    986
+   ],
+   "text": "Sarah Jenkins",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログインユーザーの個人名であるため"
+  },
+  {
+   "box_2d": [
+    88,
+    254,
+    108,
+    344
+   ],
+   "text": "October 2025",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "給与処理の対象年月であるため"
+  },
+  {
+   "box_2d": [
+    117,
+    222,
+    130,
+    315
+   ],
+   "text": "2025-10-01 to 2025-10-15",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "給与対象期間の日付であるため"
+  },
+  {
+   "box_2d": [
+    117,
+    463,
+    130,
+    518
+   ],
+   "text": "PR-2025-10A",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "社内の給与バッチIDであるため"
+  },
+  {
+   "box_2d": [
+    188,
+    179,
+    211,
+    263
+   ],
+   "text": "$482,910.50",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "総支給額の金額データであるため"
+  },
+  {
+   "box_2d": [
+    188,
+    386,
+    211,
+    470
+   ],
+   "text": "$351,420.18",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "総手取額の金額データであるため"
+  },
+  {
+   "box_2d": [
+    188,
+    593,
+    211,
+    677
+   ],
+   "text": "$131,490.32",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "税金・控除額の金額データであるため"
+  },
+  {
+   "box_2d": [
+    381,
+    198,
+    394,
+    256
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    401,
+    198,
+    414,
+    286
+   ],
+   "text": "m.vance@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    391,
+    336,
+    403,
+    381
+   ],
+   "text": "EMP-1004",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    391,
+    478,
+    405,
+    531
+   ],
+   "text": "$168,000.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    391,
+    545,
+    403,
+    641
+   ],
+   "text": "021000021 / 88492011",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    391,
+    700,
+    403,
+    756
+   ],
+   "text": "900-42-8812",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    391,
+    791,
+    405,
+    835
+   ],
+   "text": "$7,000.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    391,
+    848,
+    405,
+    892
+   ],
+   "text": "$5,040.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    436,
+    198,
+    449,
+    256
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    456,
+    198,
+    469,
+    290
+   ],
+   "text": "e.rostova@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    446,
+    336,
+    458,
+    380
+   ],
+   "text": "EMP-1011",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    445,
+    478,
+    459,
+    531
+   ],
+   "text": "$134,400.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    446,
+    545,
+    458,
+    641
+   ],
+   "text": "121000358 / 44019283",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    446,
+    700,
+    458,
+    756
+   ],
+   "text": "900-18-3349",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    445,
+    791,
+    459,
+    835
+   ],
+   "text": "$5,600.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    445,
+    848,
+    459,
+    892
+   ],
+   "text": "$4,088.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    491,
+    198,
+    504,
+    265
+   ],
+   "text": "David K. Thorne",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    511,
+    198,
+    524,
+    285
+   ],
+   "text": "d.thorne@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    501,
+    336,
+    513,
+    381
+   ],
+   "text": "EMP-1019",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    500,
+    478,
+    514,
+    531
+   ],
+   "text": "$112,000.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    501,
+    545,
+    513,
+    641
+   ],
+   "text": "026009593 / 77310492",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    501,
+    700,
+    513,
+    756
+   ],
+   "text": "900-77-1024",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    500,
+    791,
+    514,
+    835
+   ],
+   "text": "$4,666.67",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    500,
+    848,
+    514,
+    892
+   ],
+   "text": "$3,406.67",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    546,
+    198,
+    560,
+    239
+   ],
+   "text": "Priya Nair",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    566,
+    198,
+    579,
+    278
+   ],
+   "text": "p.nair@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    556,
+    336,
+    568,
+    381
+   ],
+   "text": "EMP-1024",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    555,
+    478,
+    569,
+    531
+   ],
+   "text": "$156,000.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    556,
+    545,
+    568,
+    641
+   ],
+   "text": "322271627 / 99102844",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    556,
+    700,
+    568,
+    756
+   ],
+   "text": "900-51-6670",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    555,
+    791,
+    569,
+    835
+   ],
+   "text": "$6,500.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    555,
+    848,
+    569,
+    892
+   ],
+   "text": "$4,680.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    601,
+    198,
+    614,
+    255
+   ],
+   "text": "Julian Mercer",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    621,
+    198,
+    634,
+    289
+   ],
+   "text": "j.mercer@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    610,
+    336,
+    622,
+    381
+   ],
+   "text": "EMP-1032",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    610,
+    483,
+    624,
+    531
+   ],
+   "text": "$96,000.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    610,
+    545,
+    622,
+    641
+   ],
+   "text": "071000013 / 55201938",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    610,
+    700,
+    622,
+    756
+   ],
+   "text": "900-29-4418",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    610,
+    791,
+    624,
+    835
+   ],
+   "text": "$4,000.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    610,
+    848,
+    624,
+    892
+   ],
+   "text": "$2,960.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    656,
+    198,
+    669,
+    262
+   ],
+   "text": "Hannah Abbott",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    676,
+    198,
+    689,
+    287
+   ],
+   "text": "h.abbott@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    665,
+    336,
+    677,
+    381
+   ],
+   "text": "EMP-1038",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    665,
+    478,
+    679,
+    531
+   ],
+   "text": "$175,200.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    665,
+    545,
+    677,
+    641
+   ],
+   "text": "021000021 / 33918274",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    665,
+    700,
+    677,
+    756
+   ],
+   "text": "900-64-9901",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    665,
+    791,
+    679,
+    835
+   ],
+   "text": "$7,300.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    665,
+    848,
+    679,
+    892
+   ],
+   "text": "$5,183.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    711,
+    198,
+    725,
+    265
+   ],
+   "text": "Kenji Takahashi",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    731,
+    198,
+    744,
+    297
+   ],
+   "text": "k.takahashi@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    720,
+    336,
+    732,
+    381
+   ],
+   "text": "EMP-1045",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    720,
+    478,
+    734,
+    531
+   ],
+   "text": "$148,800.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    720,
+    545,
+    732,
+    641
+   ],
+   "text": "121000358 / 61029384",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    720,
+    700,
+    732,
+    756
+   ],
+   "text": "900-83-2215",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    720,
+    791,
+    734,
+    835
+   ],
+   "text": "$6,200.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    720,
+    848,
+    734,
+    892
+   ],
+   "text": "$4,464.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    765,
+    198,
+    779,
+    314
+   ],
+   "text": "claire.dubois@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員の表示名欄に記載されたメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    786,
+    198,
+    799,
+    289
+   ],
+   "text": "c.dubois@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    775,
+    336,
+    787,
+    380
+   ],
+   "text": "EMP-1051",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    775,
+    478,
+    789,
+    531
+   ],
+   "text": "$104,400.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    775,
+    545,
+    787,
+    641
+   ],
+   "text": "026009593 / 11829304",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    775,
+    700,
+    787,
+    756
+   ],
+   "text": "900-12-7743",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    775,
+    791,
+    789,
+    835
+   ],
+   "text": "$4,350.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    775,
+    848,
+    789,
+    892
+   ],
+   "text": "$3,219.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    820,
+    198,
+    834,
+    253
+   ],
+   "text": "Omar Farooq",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    840,
+    198,
+    853,
+    289
+   ],
+   "text": "o.farooq@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    830,
+    336,
+    842,
+    381
+   ],
+   "text": "EMP-1059",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    830,
+    483,
+    844,
+    531
+   ],
+   "text": "$88,800.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    830,
+    545,
+    842,
+    641
+   ],
+   "text": "322271627 / 74829103",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    830,
+    700,
+    842,
+    756
+   ],
+   "text": "900-35-5582",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    830,
+    791,
+    844,
+    835
+   ],
+   "text": "$3,700.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    830,
+    848,
+    844,
+    892
+   ],
+   "text": "$2,775.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    875,
+    198,
+    890,
+    268
+   ],
+   "text": "Sophia Lindqvist",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    895,
+    198,
+    908,
+    292
+   ],
+   "text": "s.lindqvist@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "従業員のメールアドレスであるため"
+  },
+  {
+   "box_2d": [
+    885,
+    336,
+    897,
+    381
+   ],
+   "text": "EMP-1064",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "従業員を識別する社員IDであるため"
+  },
+  {
+   "box_2d": [
+    885,
+    478,
+    899,
+    531
+   ],
+   "text": "$118,800.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく年収額であるため"
+  },
+  {
+   "box_2d": [
+    885,
+    545,
+    897,
+    641
+   ],
+   "text": "071000013 / 29384756",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "銀行のルーティング番号および口座番号であるため"
+  },
+  {
+   "box_2d": [
+    885,
+    700,
+    897,
+    756
+   ],
+   "text": "900-91-3048",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "個人の納税者番号（SSN/TIN）であるため"
+  },
+  {
+   "box_2d": [
+    885,
+    791,
+    899,
+    835
+   ],
+   "text": "$4,950.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく総支給額であるため"
+  },
+  {
+   "box_2d": [
+    885,
+    848,
+    899,
+    892
+   ],
+   "text": "$3,613.50",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人に紐づく手取額であるため"
+  },
+  {
+   "box_2d": [
+    929,
+    198,
+    935,
+    244
+   ],
+   "text": "Lucas Silva",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "medium",
+   "note_ja": "下部で一部見切れている従業員の氏名であるため"
+  },
+  {
+   "box_2d": [
+    912,
+    89,
+    926,
+    134
+   ],
+   "text": "Oct 15, 2025",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "支払予定日の日付であるため"
+  },
+  {
+   "box_2d": [
+    933,
+    73,
+    946,
+    134
+   ],
+   "text": "Oct 13, 17:00 EST",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "締め切り日時情報であるため"
+  },
+  {
+   "box_2d": [
+    953,
+    88,
+    965,
+    134
+   ],
+   "text": "10.24.8.14",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "処理ノードの内部IPアドレスであるため"
+  },
+  {
+   "box_2d": [
+    950,
+    319,
+    963,
+    368
+   ],
+   "text": "$482,910.50",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "バッチ合計金額であるため"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    14,
+    46,
+    34
+   ],
+   "what": "Application logo icon with letter A"
+  },
+  {
+   "box_2d": [
+    21,
+    350,
+    37,
+    360
+   ],
+   "what": "Search bar magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    19,
+    883,
+    39,
+    896
+   ],
+   "what": "Notification bell icon in top header"
+  },
+  {
+   "box_2d": [
+    122,
+    15,
+    138,
+    25
+   ],
+   "what": "Dashboard navigation grid icon"
+  },
+  {
+   "box_2d": [
+    164,
+    15,
+    180,
+    25
+   ],
+   "what": "Employees navigation user icon"
+  },
+  {
+   "box_2d": [
+    207,
+    15,
+    222,
+    26
+   ],
+   "what": "Payroll Run navigation card icon"
+  },
+  {
+   "box_2d": [
+    249,
+    15,
+    265,
+    25
+   ],
+   "what": "Tax & Compliance navigation document icon"
+  },
+  {
+   "box_2d": [
+    291,
+    15,
+    307,
+    25
+   ],
+   "what": "Benefits & 401(k) navigation shield icon"
+  },
+  {
+   "box_2d": [
+    333,
+    16,
+    350,
+    24
+   ],
+   "what": "Direct Deposit navigation dollar sign icon"
+  },
+  {
+   "box_2d": [
+    420,
+    15,
+    436,
+    25
+   ],
+   "what": "Settings navigation gear icon"
+  },
+  {
+   "box_2d": [
+    97,
+    709,
+    112,
+    718
+   ],
+   "what": "Export CSV button download icon"
+  },
+  {
+   "box_2d": [
+    99,
+    859,
+    111,
+    869
+   ],
+   "what": "Approve & Submit Payroll checkmark icon"
+  },
+  {
+   "box_2d": [
+    340,
+    176,
+    356,
+    186
+   ],
+   "what": "Table header select-all checkbox"
+  },
+  {
+   "box_2d": [
+    394,
+    961,
+    401,
+    976
+   ],
+   "what": "Row action three-dots menu icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012134-M9QI50He4WUMmhTRnLDb",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 14106,
+   "total_tokens": 17141,
+   "cost": 0.1103475,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1103475,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.105795
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4714,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 67.9,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

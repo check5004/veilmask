@@ -1,0 +1,846 @@
+{
+ "screen_type": "SSH and Kubernetes terminal IDE",
+ "language": "en",
+ "summary_ja": "KubernetesクラスタやDockerホストに接続するターミナル画面で、SSHユーザー名、メールアドレス、内部ホスト名、IPアドレス/CIDR、クラスタ名、Pod名などのインフラ・個人情報が含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    175,
+    29,
+    224
+   ],
+   "text": "ops-admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "タイトルバーに表示されたSSH接続のユーザー名"
+  },
+  {
+   "box_2d": [
+    14,
+    232,
+    29,
+    341
+   ],
+   "text": "bastion-01.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "タイトルバーに表示された踏み台サーバーのホスト名"
+  },
+  {
+   "box_2d": [
+    14,
+    348,
+    29,
+    396
+   ],
+   "text": "10.24.8.14",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "タイトルバーに表示されたサーバーのIPアドレス"
+  },
+  {
+   "box_2d": [
+    15,
+    932,
+    29,
+    989
+   ],
+   "text": "prod-us-east-01",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "接続中のワークスペース/クラスタ名"
+  },
+  {
+   "box_2d": [
+    56,
+    40,
+    70,
+    104
+   ],
+   "text": "prod-us-east-01",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "タブに表示されたクラスタ名"
+  },
+  {
+   "box_2d": [
+    56,
+    178,
+    70,
+    239
+   ],
+   "text": "docker-build-04",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "タブに表示されたビルドサーバーのホスト名"
+  },
+  {
+   "box_2d": [
+    56,
+    263,
+    70,
+    326
+   ],
+   "text": "staging-eu-west",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "タブに表示されたステージングクラスタ名"
+  },
+  {
+   "box_2d": [
+    56,
+    331,
+    70,
+    386
+   ],
+   "text": "198.51.100.12",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "タブに表示されたホストのIPアドレス"
+  },
+  {
+   "box_2d": [
+    132,
+    27,
+    146,
+    86
+   ],
+   "text": "prod-us-east-01",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "サイドバーに表示されたクラスタ名"
+  },
+  {
+   "box_2d": [
+    132,
+    102,
+    145,
+    154
+   ],
+   "text": "10.24.0.0/16",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "クラスタの内部CIDRレンジ"
+  },
+  {
+   "box_2d": [
+    167,
+    27,
+    181,
+    88
+   ],
+   "text": "staging-eu-west",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "サイドバーに表示されたクラスタ名"
+  },
+  {
+   "box_2d": [
+    167,
+    102,
+    180,
+    154
+   ],
+   "text": "10.48.0.0/16",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "クラスタの内部CIDRレンジ"
+  },
+  {
+   "box_2d": [
+    202,
+    27,
+    215,
+    86
+   ],
+   "text": "dev-sandbox-09",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "サイドバーに表示された開発ホスト名"
+  },
+  {
+   "box_2d": [
+    202,
+    111,
+    214,
+    154
+   ],
+   "text": "192.0.2.40",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "開発ホストのIPアドレス"
+  },
+  {
+   "box_2d": [
+    463,
+    39,
+    476,
+    80
+   ],
+   "text": "ops-admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "セッション情報のユーザー名"
+  },
+  {
+   "box_2d": [
+    485,
+    51,
+    498,
+    114
+   ],
+   "text": "198.51.100.42",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "踏み台サーバーのIPアドレス"
+  },
+  {
+   "box_2d": [
+    507,
+    43,
+    521,
+    110
+   ],
+   "text": "ops@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "セッション情報に表示されたメールアドレス"
+  },
+  {
+   "box_2d": [
+    96,
+    198,
+    110,
+    241
+   ],
+   "text": "ops-admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "SSH接続先ユーザー名"
+  },
+  {
+   "box_2d": [
+    96,
+    248,
+    110,
+    311
+   ],
+   "text": "198.51.100.42",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "SSH接続先IPアドレス"
+  },
+  {
+   "box_2d": [
+    96,
+    369,
+    110,
+    429
+   ],
+   "text": "payments-prod",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "本番環境を示すKubernetes名前空間名"
+  },
+  {
+   "box_2d": [
+    137,
+    181,
+    152,
+    232
+   ],
+   "text": "ops-admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "シェルプロンプト内のユーザー名"
+  },
+  {
+   "box_2d": [
+    137,
+    239,
+    152,
+    295
+   ],
+   "text": "bastion-01",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "シェルプロンプト内のホスト名"
+  },
+  {
+   "box_2d": [
+    188,
+    181,
+    203,
+    289
+   ],
+   "text": "node-01.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Kubernetesノードの内部ホスト名"
+  },
+  {
+   "box_2d": [
+    188,
+    675,
+    202,
+    717
+   ],
+   "text": "v1.28.4",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのKubernetesバージョン情報"
+  },
+  {
+   "box_2d": [
+    188,
+    750,
+    202,
+    807
+   ],
+   "text": "10.24.1.11",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "ノードの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    188,
+    839,
+    202,
+    944
+   ],
+   "text": "Ubuntu 22.04.3 LTS",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのOSバージョン情報"
+  },
+  {
+   "box_2d": [
+    213,
+    181,
+    228,
+    289
+   ],
+   "text": "node-02.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Kubernetesノードの内部ホスト名"
+  },
+  {
+   "box_2d": [
+    213,
+    675,
+    227,
+    717
+   ],
+   "text": "v1.28.4",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのKubernetesバージョン情報"
+  },
+  {
+   "box_2d": [
+    213,
+    750,
+    227,
+    807
+   ],
+   "text": "10.24.1.12",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "ノードの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    213,
+    839,
+    227,
+    944
+   ],
+   "text": "Ubuntu 22.04.3 LTS",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのOSバージョン情報"
+  },
+  {
+   "box_2d": [
+    237,
+    181,
+    252,
+    289
+   ],
+   "text": "node-03.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Kubernetesノードの内部ホスト名"
+  },
+  {
+   "box_2d": [
+    237,
+    675,
+    251,
+    717
+   ],
+   "text": "v1.28.4",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのKubernetesバージョン情報"
+  },
+  {
+   "box_2d": [
+    237,
+    750,
+    251,
+    807
+   ],
+   "text": "10.24.1.13",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "ノードの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    237,
+    839,
+    251,
+    944
+   ],
+   "text": "Ubuntu 22.04.3 LTS",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのOSバージョン情報"
+  },
+  {
+   "box_2d": [
+    262,
+    181,
+    277,
+    289
+   ],
+   "text": "node-04.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Kubernetesノードの内部ホスト名"
+  },
+  {
+   "box_2d": [
+    262,
+    675,
+    276,
+    717
+   ],
+   "text": "v1.28.4",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのKubernetesバージョン情報"
+  },
+  {
+   "box_2d": [
+    262,
+    750,
+    276,
+    807
+   ],
+   "text": "10.24.1.14",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "ノードの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    262,
+    839,
+    276,
+    944
+   ],
+   "text": "Ubuntu 22.04.3 LTS",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "ノードのOSバージョン情報"
+  },
+  {
+   "box_2d": [
+    295,
+    181,
+    310,
+    232
+   ],
+   "text": "ops-admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "シェルプロンプト内のユーザー名"
+  },
+  {
+   "box_2d": [
+    295,
+    239,
+    310,
+    295
+   ],
+   "text": "bastion-01",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "シェルプロンプト内のホスト名"
+  },
+  {
+   "box_2d": [
+    295,
+    444,
+    310,
+    519
+   ],
+   "text": "payments-prod",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "コマンド引数に含まれるKubernetes名前空間名"
+  },
+  {
+   "box_2d": [
+    347,
+    181,
+    362,
+    323
+   ],
+   "text": "checkout-api-7d9f8b-x2k9p",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部サービス名と識別子を含むPod名"
+  },
+  {
+   "box_2d": [
+    347,
+    715,
+    361,
+    779
+   ],
+   "text": "10.24.14.88",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "Podの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    347,
+    818,
+    362,
+    926
+   ],
+   "text": "node-02.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Podが稼働するノードのホスト名"
+  },
+  {
+   "box_2d": [
+    371,
+    181,
+    386,
+    324
+   ],
+   "text": "ledger-worker-5c4d2-m9n1q",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部サービス名と識別子を含むPod名"
+  },
+  {
+   "box_2d": [
+    371,
+    715,
+    385,
+    779
+   ],
+   "text": "10.24.14.92",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "Podの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    371,
+    818,
+    386,
+    926
+   ],
+   "text": "node-02.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Podが稼働するノードのホスト名"
+  },
+  {
+   "box_2d": [
+    396,
+    181,
+    410,
+    255
+   ],
+   "text": "redis-cache-0",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部キャッシュサービスのPod名"
+  },
+  {
+   "box_2d": [
+    396,
+    715,
+    410,
+    779
+   ],
+   "text": "10.24.15.10",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "Podの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    396,
+    818,
+    411,
+    926
+   ],
+   "text": "node-03.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Podが稼働するノードのホスト名"
+  },
+  {
+   "box_2d": [
+    420,
+    181,
+    435,
+    324
+   ],
+   "text": "fraud-detector-6b8c-p4z7w",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "内部サービス名と識別子を含むPod名"
+  },
+  {
+   "box_2d": [
+    420,
+    715,
+    434,
+    779
+   ],
+   "text": "10.24.15.22",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "Podの内部IPアドレス"
+  },
+  {
+   "box_2d": [
+    420,
+    818,
+    435,
+    926
+   ],
+   "text": "node-03.example.com",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "Podが稼働するノードのホスト名"
+  },
+  {
+   "box_2d": [
+    453,
+    181,
+    469,
+    232
+   ],
+   "text": "ops-admin",
+   "class": "personal",
+   "kind": "username",
+   "confidence": "high",
+   "note_ja": "シェルプロンプト内のユーザー名"
+  },
+  {
+   "box_2d": [
+    453,
+    239,
+    469,
+    295
+   ],
+   "text": "bastion-01",
+   "class": "infra",
+   "kind": "hostname",
+   "confidence": "high",
+   "note_ja": "シェルプロンプト内のホスト名"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    13,
+    28,
+    51
+   ],
+   "what": "macOS window control dots"
+  },
+  {
+   "box_2d": [
+    13,
+    59,
+    30,
+    73
+   ],
+   "what": "terminal prompt icon"
+  },
+  {
+   "box_2d": [
+    10,
+    783,
+    35,
+    882
+   ],
+   "what": "connection status pill badge"
+  },
+  {
+   "box_2d": [
+    54,
+    21,
+    71,
+    35
+   ],
+   "what": "terminal tab icon"
+  },
+  {
+   "box_2d": [
+    54,
+    162,
+    71,
+    175
+   ],
+   "what": "host tab hexagon icon"
+  },
+  {
+   "box_2d": [
+    54,
+    248,
+    71,
+    261
+   ],
+   "what": "cluster tab hexagon icon"
+  },
+  {
+   "box_2d": [
+    47,
+    396,
+    78,
+    416
+   ],
+   "what": "new tab plus button"
+  },
+  {
+   "box_2d": [
+    50,
+    807,
+    76,
+    870
+   ],
+   "what": "Split Pane toolbar button"
+  },
+  {
+   "box_2d": [
+    50,
+    874,
+    76,
+    929
+   ],
+   "what": "Clear Buffer toolbar button"
+  },
+  {
+   "box_2d": [
+    50,
+    934,
+    76,
+    991
+   ],
+   "what": "Export Logs toolbar button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012095-Gbw40eqHQot1voZnrnBo",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 8898,
+   "total_tokens": 11933,
+   "cost": 0.0712875,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0712875,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.066735
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5479,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 39.7,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

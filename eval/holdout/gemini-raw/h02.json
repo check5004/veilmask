@@ -1,0 +1,1558 @@
+{
+ "screen_type": "agile sprint board",
+ "language": "en",
+ "summary_ja": "プロジェクト管理ツールのスプリントボード画面であり、担当者の氏名・イニシャル、社内プロジェクト名、チケットID、課題タイトル、インフラ情報、期限日などが含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    12,
+    970,
+    40,
+    989
+   ],
+   "text": "AR",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログインユーザーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    83,
+    42,
+    98,
+    111
+   ],
+   "text": "Core Platform",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "社内プロジェクト名"
+  },
+  {
+   "box_2d": [
+    76,
+    211,
+    88,
+    267
+   ],
+   "text": "Core Platform",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "パンくずリスト内の社内プロジェクト名"
+  },
+  {
+   "box_2d": [
+    103,
+    171,
+    127,
+    355
+   ],
+   "text": "Sprint 42: Q3 Auth & Billing",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "社内スプリント名"
+  },
+  {
+   "box_2d": [
+    148,
+    304,
+    173,
+    318
+   ],
+   "text": "ML",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "メンバーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    148,
+    318,
+    173,
+    332
+   ],
+   "text": "LV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "メンバーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    148,
+    332,
+    173,
+    346
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "メンバーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    148,
+    346,
+    173,
+    360
+   ],
+   "text": "NP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "メンバーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    148,
+    360,
+    173,
+    374
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "メンバーのイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    148,
+    374,
+    173,
+    388
+   ],
+   "text": "+2",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "参加メンバーの追加人数"
+  },
+  {
+   "box_2d": [
+    271,
+    200,
+    282,
+    245
+   ],
+   "text": "CORE-1042",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    297,
+    187,
+    311,
+    335
+   ],
+   "text": "Implement OAuth2 PKCE flow for",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    317,
+    187,
+    330,
+    246
+   ],
+   "text": "mobile clients",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    382,
+    190,
+    394,
+    214
+   ],
+   "text": "Oct 24",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    382,
+    300,
+    394,
+    334
+   ],
+   "text": "Maya Lin",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    376,
+    338,
+    398,
+    353
+   ],
+   "text": "ML",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    432,
+    200,
+    444,
+    245
+   ],
+   "text": "CORE-1048",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    458,
+    187,
+    471,
+    314
+   ],
+   "text": "Fix invoice PDF tax calculation",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    479,
+    187,
+    493,
+    248
+   ],
+   "text": "rounding error",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    544,
+    190,
+    555,
+    214
+   ],
+   "text": "Oct 26",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    544,
+    293,
+    555,
+    334
+   ],
+   "text": "Liam Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    538,
+    338,
+    560,
+    353
+   ],
+   "text": "LV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    594,
+    200,
+    606,
+    244
+   ],
+   "text": "CORE-1051",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    620,
+    187,
+    634,
+    350
+   ],
+   "text": "Add rate limiting headers to /v2/tokens",
+   "class": "infra",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "内部APIエンドポイントパスを含む課題タイトル"
+  },
+  {
+   "box_2d": [
+    640,
+    187,
+    654,
+    224
+   ],
+   "text": "endpoint",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    705,
+    190,
+    717,
+    214
+   ],
+   "text": "Oct 27",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    705,
+    295,
+    717,
+    334
+   ],
+   "text": "Noah Patel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    700,
+    338,
+    722,
+    353
+   ],
+   "text": "NP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    756,
+    200,
+    767,
+    245
+   ],
+   "text": "CORE-1055",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    782,
+    187,
+    796,
+    323
+   ],
+   "text": "Design empty state for webhook",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    802,
+    187,
+    816,
+    239
+   ],
+   "text": "delivery logs",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    867,
+    190,
+    879,
+    214
+   ],
+   "text": "Oct 28",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    867,
+    295,
+    879,
+    334
+   ],
+   "text": "Sofia Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    861,
+    338,
+    883,
+    353
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    918,
+    200,
+    930,
+    245
+   ],
+   "text": "CORE-1059",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    945,
+    187,
+    959,
+    345
+   ],
+   "text": "Update onboarding checklist copy for",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    965,
+    187,
+    979,
+    246
+   ],
+   "text": "enterprise tier",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    271,
+    405,
+    282,
+    449
+   ],
+   "text": "CORE-1033",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    297,
+    392,
+    311,
+    550
+   ],
+   "text": "Migrate session store from Redis v6 to",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成のミドルウェア名とバージョン情報を含む課題タイトル"
+  },
+  {
+   "box_2d": [
+    317,
+    392,
+    330,
+    420
+   ],
+   "text": "cluster",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    382,
+    394,
+    394,
+    418
+   ],
+   "text": "Oct 23",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    382,
+    498,
+    394,
+    539
+   ],
+   "text": "Noah Patel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    376,
+    542,
+    398,
+    557
+   ],
+   "text": "NP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    432,
+    405,
+    444,
+    449
+   ],
+   "text": "CORE-1038",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    458,
+    392,
+    473,
+    549
+   ],
+   "text": "Build Stripe webhook retry queue with",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    479,
+    392,
+    491,
+    424
+   ],
+   "text": "backoff",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    544,
+    394,
+    555,
+    418
+   ],
+   "text": "Oct 25",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    544,
+    496,
+    555,
+    539
+   ],
+   "text": "Liam Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    538,
+    542,
+    560,
+    557
+   ],
+   "text": "LV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    594,
+    405,
+    606,
+    449
+   ],
+   "text": "CORE-1040",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    620,
+    392,
+    632,
+    535
+   ],
+   "text": "Resolve SSO SAML assertion clock",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    640,
+    392,
+    652,
+    443
+   ],
+   "text": "skew failure",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    705,
+    394,
+    717,
+    418
+   ],
+   "text": "Oct 24",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    705,
+    505,
+    717,
+    539
+   ],
+   "text": "Maya Lin",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    700,
+    542,
+    722,
+    557
+   ],
+   "text": "ML",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    756,
+    405,
+    767,
+    449
+   ],
+   "text": "CORE-1044",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    782,
+    392,
+    796,
+    540
+   ],
+   "text": "Refactor billing seat counter modal",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    802,
+    392,
+    816,
+    439
+   ],
+   "text": "component",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    867,
+    394,
+    879,
+    418
+   ],
+   "text": "Oct 26",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    867,
+    498,
+    879,
+    539
+   ],
+   "text": "Sofia Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    861,
+    542,
+    883,
+    557
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    271,
+    609,
+    282,
+    654
+   ],
+   "text": "CORE-1027",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    297,
+    597,
+    311,
+    756
+   ],
+   "text": "Enforce MFA enrollment for org admin",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    317,
+    597,
+    330,
+    634
+   ],
+   "text": "accounts",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    382,
+    599,
+    394,
+    623
+   ],
+   "text": "Oct 23",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    382,
+    709,
+    394,
+    743
+   ],
+   "text": "Maya Lin",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    376,
+    747,
+    398,
+    761
+   ],
+   "text": "ML",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    432,
+    609,
+    444,
+    654
+   ],
+   "text": "CORE-1031",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    458,
+    597,
+    473,
+    738
+   ],
+   "text": "Add GraphQL cursor pagination to",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    479,
+    597,
+    493,
+    633
+   ],
+   "text": "audit log",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    544,
+    599,
+    555,
+    623
+   ],
+   "text": "Oct 24",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    544,
+    691,
+    555,
+    743
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    538,
+    747,
+    560,
+    761
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    594,
+    609,
+    606,
+    654
+   ],
+   "text": "CORE-1035",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    620,
+    597,
+    634,
+    748
+   ],
+   "text": "Fix Safari 17 flexbox clipping on role",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    640,
+    597,
+    652,
+    624
+   ],
+   "text": "matrix",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    705,
+    599,
+    717,
+    623
+   ],
+   "text": "Oct 25",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    705,
+    703,
+    717,
+    743
+   ],
+   "text": "Sofia Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    700,
+    747,
+    722,
+    761
+   ],
+   "text": "SC",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    271,
+    814,
+    282,
+    859
+   ],
+   "text": "CORE-1018",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    297,
+    801,
+    311,
+    945
+   ],
+   "text": "Rotate JWT signing keys with zero",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    317,
+    801,
+    330,
+    843
+   ],
+   "text": "downtime",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    382,
+    804,
+    394,
+    827
+   ],
+   "text": "Oct 18",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    382,
+    908,
+    394,
+    948
+   ],
+   "text": "Noah Patel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    376,
+    952,
+    398,
+    967
+   ],
+   "text": "NP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    432,
+    814,
+    444,
+    858
+   ],
+   "text": "CORE-1021",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    458,
+    801,
+    473,
+    964
+   ],
+   "text": "Export usage-based billing CSV report",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    544,
+    804,
+    555,
+    827
+   ],
+   "text": "Oct 19",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    544,
+    906,
+    555,
+    948
+   ],
+   "text": "Liam Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    538,
+    952,
+    560,
+    967
+   ],
+   "text": "LV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    594,
+    814,
+    606,
+    859
+   ],
+   "text": "CORE-1024",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    620,
+    801,
+    634,
+    951
+   ],
+   "text": "Add unit tests for permission scope",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    640,
+    801,
+    652,
+    841
+   ],
+   "text": "evaluator",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    705,
+    804,
+    717,
+    827
+   ],
+   "text": "Oct 20",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    705,
+    895,
+    717,
+    948
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    700,
+    952,
+    722,
+    967
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    738,
+    814,
+    749,
+    859
+   ],
+   "text": "CORE-1025",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "社内チケットID"
+  },
+  {
+   "box_2d": [
+    764,
+    801,
+    778,
+    941
+   ],
+   "text": "Upgrade PostgreSQL read replica",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "high",
+   "note_ja": "内部構成のデータベース種別・構成情報を含む課題タイトル"
+  },
+  {
+   "box_2d": [
+    784,
+    801,
+    798,
+    868
+   ],
+   "text": "connection pool",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "ユーザー作成の課題タイトル"
+  },
+  {
+   "box_2d": [
+    849,
+    804,
+    861,
+    827
+   ],
+   "text": "Oct 21",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "課題の日付"
+  },
+  {
+   "box_2d": [
+    849,
+    908,
+    861,
+    948
+   ],
+   "text": "Noah Patel",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の氏名"
+  },
+  {
+   "box_2d": [
+    844,
+    952,
+    866,
+    967
+   ],
+   "text": "NP",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者のイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    866,
+    17,
+    881,
+    114
+   ],
+   "text": "Sprint 42: Q3 Auth &",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "サイドバー内の社内スプリント名"
+  },
+  {
+   "box_2d": [
+    886,
+    17,
+    901,
+    46
+   ],
+   "text": "Billing",
+   "class": "system",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "サイドバー内の社内スプリント名"
+  },
+  {
+   "box_2d": [
+    911,
+    17,
+    924,
+    114
+   ],
+   "text": "Oct 14 – Oct 28 · 5 days left",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "スプリント期間と残り日数"
+  },
+  {
+   "box_2d": [
+    954,
+    17,
+    967,
+    54
+   ],
+   "text": "34 / 50 pts",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "スプリントのポイント進捗数"
+  },
+  {
+   "box_2d": [
+    954,
+    120,
+    965,
+    134
+   ],
+   "text": "68%",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "スプリントの達成率"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    11,
+    12,
+    38,
+    92
+   ],
+   "what": "SprintFlow product logo and brand name"
+  },
+  {
+   "box_2d": [
+    78,
+    14,
+    120,
+    36
+   ],
+   "what": "Project square icon with CP letters"
+  },
+  {
+   "box_2d": [
+    153,
+    14,
+    170,
+    27
+   ],
+   "what": "Backlog menu icon"
+  },
+  {
+   "box_2d": [
+    194,
+    15,
+    211,
+    27
+   ],
+   "what": "Active Sprint menu icon"
+  },
+  {
+   "box_2d": [
+    235,
+    15,
+    253,
+    27
+   ],
+   "what": "Reports menu icon"
+  },
+  {
+   "box_2d": [
+    276,
+    15,
+    294,
+    27
+   ],
+   "what": "Roadmap menu icon"
+  },
+  {
+   "box_2d": [
+    318,
+    15,
+    336,
+    27
+   ],
+   "what": "Releases menu icon"
+  },
+  {
+   "box_2d": [
+    359,
+    15,
+    377,
+    27
+   ],
+   "what": "Project Settings gear icon"
+  },
+  {
+   "box_2d": [
+    18,
+    738,
+    36,
+    750
+   ],
+   "what": "Search magnifying glass icon"
+  },
+  {
+   "box_2d": [
+    16,
+    914,
+    36,
+    926
+   ],
+   "what": "Notification bell icon"
+  },
+  {
+   "box_2d": [
+    16,
+    944,
+    36,
+    956
+   ],
+   "what": "Help question mark icon"
+  },
+  {
+   "box_2d": [
+    98,
+    954,
+    127,
+    982
+   ],
+   "what": "Ellipsis menu button"
+  },
+  {
+   "box_2d": [
+    271,
+    187,
+    282,
+    196
+   ],
+   "what": "Card issue type square icon"
+  },
+  {
+   "box_2d": [
+    271,
+    343,
+    280,
+    350
+   ],
+   "what": "Card priority chevron icon"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798011768-LOqxYd9nXcLQ6hD3P3lx",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 17671,
+   "total_tokens": 20706,
+   "cost": 0.137085,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.137085,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.1325325
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 8019,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 84.7,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}
