@@ -1,6 +1,11 @@
 name: Release
 
 # Push a tag like v0.1.0 to build all platforms and publish a GitHub release.
+#
+# When a platform has no free runner, run this by hand with a tag and the other
+# platforms, and add the missing one later: run it again with the same tag
+# selected as the ref ("Use workflow from: Tags") and only that platform.
+# Archives are added to the release that is already there.
 on:
   push:
     tags: ["v*"]
@@ -9,6 +14,10 @@ on:
       tag:
         description: "Tag to build (e.g. v0.1.0). Leave empty for a test build without a release."
         required: false
+      platforms:
+        description: "Platforms to build, separated by spaces."
+        required: false
+        default: "windows macos linux"
 
 permissions:
   contents: read
@@ -17,20 +26,34 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Choose platforms
+        id: plan
+        env:
+          PLATFORMS: ${{ github.event.inputs.platforms || 'windows macos linux' }}
+        run: |
+          all='[
+            {"platform":"windows","os":"windows-latest","target":"x86_64-pc-windows-msvc"},
+            {"platform":"macos","os":"macos-latest","target":"aarch64-apple-darwin"},
+            {"platform":"linux","os":"ubuntu-24.04","target":"x86_64-unknown-linux-gnu"}
+          ]'
+          jq -cn --argjson all "$all" --arg want "$PLATFORMS" '
+            ($want | split(" ") | map(select(. != "")) | unique) as $w
+            | ($w - ($all | map(.platform))) as $unknown
+            | if ($w | length) == 0 or ($unknown | length) > 0
+              then error("unknown or missing platform: \($want)")
+              else {include: ($all | map(select(.platform | IN($w[]))))} end' > matrix.json
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: plan
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
-            platform: windows
-          - os: macos-latest
-            target: aarch64-apple-darwin
-            platform: macos
-          - os: ubuntu-24.04
-            target: x86_64-unknown-linux-gnu
-            platform: linux
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -94,15 +117,15 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          path: src
       - uses: actions/download-artifact@v7
         with:
           path: dist
           merge-multiple: true
-      - name: Checksums
-        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
-        run: |
-          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "veilmask $TAG" --generate-notes --target "$GITHUB_SHA"
+        run: src/scripts/publish-release.sh "$TAG" dist "src/docs/releases/$TAG.md"

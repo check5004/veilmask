@@ -142,7 +142,7 @@ scripts/e2e-live.sh target/release/veilmask-cli target/release/examples/live_vid
 
 Linux でのビルドには `libpipewire-0.3-dev libclang-dev libxcb1-dev` が必要です。
 
-リリースは `v0.1.0` のようなタグを push すると GitHub Actions が 3 OS 分をビルドして公開します。
+リリースは `v0.1.0` のようなタグを push すると GitHub Actions が 3 OS 分をビルドして公開します。`docs/releases/<タグ>.md` があれば、それが説明文になります。一部の OS だけ先に公開し、残りを後から同じリリースに追加することもできます（手順は `.github/workflows/release.yml` の先頭）。
 
 ## ライセンス
 
