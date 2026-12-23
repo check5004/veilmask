@@ -19,13 +19,16 @@ pub enum ItemState {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Snapshot {
     pub profile: Profile,
+    /// Margin around automatic masks, in percent of the line height.
+    pub padding: u32,
     pub items: Vec<(u64, ItemState)>,
 }
 
 impl Snapshot {
-    pub fn capture(profile: &Profile, items: &[Item]) -> Snapshot {
+    pub fn capture(profile: &Profile, padding: u32, items: &[Item]) -> Snapshot {
         Snapshot {
             profile: profile.clone(),
+            padding,
             items: items
                 .iter()
                 .filter_map(|i| match &i.content {
@@ -39,8 +42,9 @@ impl Snapshot {
 
     /// Write this snapshot back into the app state. Items that no longer
     /// exist are ignored.
-    pub fn apply(&self, profile: &mut Profile, items: &mut [Item]) {
+    pub fn apply(&self, profile: &mut Profile, padding: &mut u32, items: &mut [Item]) {
         *profile = self.profile.clone();
+        *padding = self.padding;
         for (id, st) in &self.items {
             let Some(item) = items.iter_mut().find(|i| i.id == *id) else {
                 continue;
@@ -129,6 +133,7 @@ mod tests {
         p.name = format!("p{n}");
         Snapshot {
             profile: p,
+            padding: 25,
             items: vec![],
         }
     }
