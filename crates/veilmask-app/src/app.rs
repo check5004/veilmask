@@ -1,10 +1,14 @@
 //! Main window.
 
+use crate::hints::{self, Highlight};
 use crate::history::{History, Snapshot};
-use crate::items::{Content, ImageItem, ImageMask, Item, Kind, TextItem, VideoItem, kind_of};
+use crate::items::{
+    Content, FrameScan, ImageItem, ImageMask, Item, Kind, TextItem, VideoItem, kind_of,
+};
 use crate::tasks::{self, TaskResult, Tasks, VideoRun};
 use egui::{Color32, Pos2, Sense, Stroke, StrokeKind, Vec2};
 use image::{DynamicImage, RgbaImage};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
@@ -46,6 +50,10 @@ pub struct App {
     shortcut_copy: bool,
     /// Editable contents of the always-mask word list.
     always_mask_text: String,
+    /// Outline places that only other modes would hide.
+    show_hints: bool,
+    /// Hints to emphasise in this frame.
+    highlight: Highlight,
 }
 
 impl App {
@@ -96,6 +104,8 @@ impl App {
             always_mask_text: AlwaysMask::default_path()
                 .and_then(|p| std::fs::read_to_string(p).ok())
                 .unwrap_or_default(),
+            show_hints: true,
+            highlight: Highlight::None,
         };
         // Files given on the command line (also "Open with" from the OS).
         for arg in std::env::args_os().skip(1) {
@@ -175,6 +185,9 @@ impl App {
                             preview: None,
                             texture: None,
                             manual: Vec::new(),
+                            scan: None,
+                            scanning: false,
+                            settled: std::time::Instant::now(),
                             report: None,
                             checked: None,
                             output: None,
@@ -222,8 +235,14 @@ impl App {
     fn restore(&mut self, s: Snapshot) {
         s.apply(&mut self.profile, &mut self.items);
         for item in &mut self.items {
-            if let Content::Text(t) = &mut item.content {
-                t.refresh(&self.engine, &self.profile);
+            match &mut item.content {
+                Content::Text(t) => t.refresh(&self.engine, &self.profile),
+                Content::Video(v) => {
+                    if let Some(s) = &mut v.scan {
+                        s.rescan(&self.engine, &self.profile);
+                    }
+                }
+                Content::Image(_) => {}
             }
         }
         self.selected_mask = None;
@@ -403,6 +422,7 @@ impl App {
                             Ok(l) => {
                                 im.lines = Some(l);
                                 im.rescan(engine, profile);
+                                im.refresh_hints(engine);
                                 self.history.rebase();
                                 let n = im.masks.iter().filter(|m| m.auto).count();
                                 self.status =
@@ -410,6 +430,24 @@ impl App {
                             }
                             Err(e) => self.status = format!("OCR に失敗しました: {e}"),
                         }
+                    }
+                }
+                TaskResult::FrameLines {
+                    item_id,
+                    frame,
+                    lines,
+                } => {
+                    if let Some(item) = self.items.iter_mut().find(|i| i.id == item_id)
+                        && let Content::Video(v) = &mut item.content
+                    {
+                        v.scanning = false;
+                        // A frame that cannot be read is shown without
+                        // detections; do not try it again and again.
+                        let lines = lines.unwrap_or_else(|e| {
+                            self.status = format!("OCR に失敗しました: {e}");
+                            Vec::new()
+                        });
+                        v.scan = Some(FrameScan::new(frame, lines, &self.engine, &self.profile));
                     }
                 }
                 TaskResult::VideoDone {
@@ -463,12 +501,32 @@ impl App {
         }
     }
 
+    /// The rules or profiles themselves changed.
+    fn engine_changed(&mut self) {
+        for item in &mut self.items {
+            match &mut item.content {
+                Content::Image(im) => im.refresh_hints(&self.engine),
+                Content::Video(v) => {
+                    if let Some(s) = &mut v.scan {
+                        s.refresh_hints(&self.engine);
+                    }
+                }
+                Content::Text(_) => {}
+            }
+        }
+        self.profile_changed();
+    }
+
     fn profile_changed(&mut self) {
         for item in &mut self.items {
             match &mut item.content {
                 Content::Text(t) => t.refresh(&self.engine, &self.profile),
                 Content::Image(im) => im.rescan(&self.engine, &self.profile),
-                Content::Video(_) => {}
+                Content::Video(v) => {
+                    if let Some(s) = &mut v.scan {
+                        s.rescan(&self.engine, &self.profile);
+                    }
+                }
             }
         }
     }
@@ -495,16 +553,27 @@ impl App {
             ui.strong("プロファイル");
             let mut changed = false;
             let current = self.profile.id.clone();
+            let open = self
+                .selected
+                .and_then(|i| self.items.get(i))
+                .map(|i| i.summary())
+                .unwrap_or_default();
             egui::ComboBox::from_id_salt("profile")
                 .selected_text(&self.profile.name)
                 .width(240.0)
                 .show_ui(ui, |ui| {
-                    for p in self.engine.profiles.clone() {
-                        if ui
-                            .selectable_label(p.id == current, &p.name)
-                            .on_hover_text(&p.description)
-                            .clicked()
-                        {
+                    for (i, p) in self.engine.profiles.clone().into_iter().enumerate() {
+                        let name = match open.by_mode.get(&i) {
+                            Some(n) => format!("{}  (+{n} 箇所)", p.name),
+                            None => p.name.clone(),
+                        };
+                        let resp = ui
+                            .selectable_label(p.id == current, name)
+                            .on_hover_text(&p.description);
+                        if resp.hovered() {
+                            self.highlight = Highlight::Mode(i);
+                        }
+                        if resp.clicked() {
                             self.profile = p;
                             changed = true;
                         }
@@ -519,10 +588,11 @@ impl App {
                     c.outline_color()[1],
                     c.outline_color()[2],
                 );
-                if ui
-                    .checkbox(&mut on, egui::RichText::new(c.label_ja()).color(color))
-                    .changed()
-                {
+                let resp = ui.checkbox(&mut on, egui::RichText::new(c.label_ja()).color(color));
+                if resp.hovered() {
+                    self.highlight = Highlight::Class(c);
+                }
+                if resp.changed() {
                     if on {
                         self.profile.classes.insert(c);
                     } else {
@@ -531,7 +601,7 @@ impl App {
                     changed = true;
                 }
             }
-            changed |= ui
+            let all_text = ui
                 .checkbox(
                     &mut self.profile.mask_all_text,
                     egui::RichText::new("すべての文字を隠す").strong(),
@@ -539,8 +609,11 @@ impl App {
                 .on_hover_text(
                     "OCR で見つかった文字をすべて隠します。チャットやメール一覧のように、\n\
                      名前やメッセージをルールでは見分けられない画面向けです。",
-                )
-                .changed();
+                );
+            if all_text.hovered() {
+                self.highlight = Highlight::AllText;
+            }
+            changed |= all_text.changed();
             ui.separator();
             egui::ComboBox::from_id_salt("text_style")
                 .selected_text(match self.profile.text_style {
@@ -661,7 +734,7 @@ impl App {
         }
         self.engine.set_always_mask(&words);
         self.status = format!("常に隠す語句を {} 件反映しました", words.len());
-        self.profile_changed();
+        self.engine_changed();
     }
 
     fn reload_config(&mut self) {
@@ -678,7 +751,7 @@ impl App {
                 self.engine = e;
                 self.config_error = None;
                 self.status = format!("設定を読み込みました: {}", path.display());
-                self.profile_changed();
+                self.engine_changed();
             }
             Err(e) => self.config_error = Some(e.to_string()),
         }
@@ -802,18 +875,38 @@ impl App {
                 };
             }
         });
+        let clicked = hints::legend(ui, &t.summary, &mut self.show_hints, &mut self.highlight);
         ui.columns(2, |cols| {
             cols[0].label("元のテキスト (編集可)");
             egui::ScrollArea::vertical()
                 .id_salt("orig")
                 .show(&mut cols[0], |ui| {
-                    changed = ui
-                        .add(
-                            egui::TextEdit::multiline(&mut t.original)
-                                .code_editor()
-                                .desired_width(f32::INFINITY),
-                        )
-                        .changed();
+                    let out = egui::TextEdit::multiline(&mut t.original)
+                        .code_editor()
+                        .desired_width(f32::INFINITY)
+                        .show(ui);
+                    let resp = out.response.response;
+                    changed = resp.changed();
+                    if changed {
+                        t.refresh(&self.engine, &self.profile);
+                    }
+                    let open: &[_] = if self.show_hints { &t.hints } else { &[] };
+                    hints::paint_text(
+                        &ui.painter().with_clip_rect(out.text_clip_rect),
+                        &out.galley,
+                        out.galley_pos,
+                        &t.original,
+                        &t.findings,
+                        open,
+                        self.highlight,
+                    );
+                    if let Some(p) = resp.hover_pos()
+                        && let Some(h) = hints::text_hint_at(&out.galley, out.galley_pos, open, p)
+                    {
+                        resp.on_hover_ui_at_pointer(|ui| {
+                            hints::tooltip(ui, &h.info, &self.engine, None)
+                        });
+                    }
                 });
             cols[1].label("マスク後");
             egui::ScrollArea::vertical()
@@ -827,8 +920,34 @@ impl App {
                     );
                 });
         });
-        if changed {
-            t.refresh(&self.engine, &self.profile);
+        if let Some(c) = clicked {
+            let ids = t.summary.by_class[&c].1.clone();
+            self.enable_hinted(idx, c, &ids);
+        }
+    }
+
+    /// Also hide the hints of one class (a click on its legend entry).
+    fn enable_hinted(&mut self, idx: usize, class: Class, rules: &BTreeSet<Arc<str>>) {
+        let label = hints::short_label(class);
+        if hints::enable(&mut self.profile, &self.engine, class, rules) {
+            self.profile_changed();
+            self.status = format!("{label}も隠すようにしました (Ctrl+Z で戻せます)");
+            return;
+        }
+        // The class is on already: hide the remaining places one by one.
+        if let Content::Image(im) = &mut self.items[idx].content {
+            let add: Vec<ImageMask> = im
+                .open_hints()
+                .filter(|h| h.info.class == class)
+                .map(ImageMask::from_hint)
+                .collect();
+            self.status = format!("{} 箇所を個別に隠しました (Ctrl+Z で戻せます)", add.len());
+            im.masks.extend(add);
+        } else {
+            self.status = format!(
+                "{label}はすでに隠す設定です。残りは破線の上で右クリックするか、\
+                 「とにかく全部隠す」を選ぶと隠せます"
+            );
         }
     }
 
@@ -884,11 +1003,15 @@ impl App {
             save = ui.button("保存 (メタデータ除去)…").clicked();
             copy = ui.button("コピー").clicked();
         });
-        ui.small("ドラッグで手動マスクを追加 / クリックで選択 / Delete で削除 / 右クリックで有効・無効 / Ctrl+Z 元に戻す / Ctrl+Y やり直す / Ctrl+S 保存 / Ctrl+C コピー");
+        ui.small("ドラッグで手動マスクを追加 / クリックで選択 / Delete で削除 / 右クリックで有効・無効 (破線の上ならそこだけ隠す) / Ctrl+Z 元に戻す / Ctrl+Y やり直す / Ctrl+S 保存 / Ctrl+C コピー");
         save |= std::mem::take(&mut self.shortcut_save);
         copy |= std::mem::take(&mut self.shortcut_copy);
         if redetect {
             self.detect_image(&ctx, idx);
+        }
+        let summary = self.items[idx].summary();
+        if let Some(c) = hints::legend(ui, &summary, &mut self.show_hints, &mut self.highlight) {
+            self.enable_hinted(idx, c, &summary.by_class[&c].1);
         }
         if save || copy {
             let Content::Image(im) = &self.items[idx].content else {
@@ -961,20 +1084,33 @@ impl App {
         };
         let to_image = |p: Pos2| ((p.x - origin.x) / scale, (p.y - origin.y) / scale);
 
+        let show_hints = self.show_hints && !self.preview_masked;
+        if show_hints {
+            if self.highlight == Highlight::AllText {
+                let col = hints::class_color(Class::Context);
+                for l in im.lines.iter().flatten() {
+                    hints::paint_dashed(&painter, to_screen(l.bbox), col, true, true);
+                }
+            } else {
+                for h in im.open_hints() {
+                    hints::paint_hint(&painter, to_screen(h.rect), &h.info, self.highlight);
+                }
+            }
+        }
         if !self.preview_masked {
             for (i, m) in im.masks.iter().enumerate() {
-                let c = m.class.outline_color();
-                let col = Color32::from_rgb(c[0], c[1], c[2]);
+                let col = hints::class_color(m.class);
                 let r = to_screen(m.rect);
-                if m.enabled {
-                    painter.rect_filled(r, 0.0, col.gamma_multiply(0.35));
-                }
                 let width = if self.selected_mask == Some(i) {
                     3.0
                 } else {
                     1.5
                 };
-                painter.rect_stroke(r, 0.0, Stroke::new(width, col), StrokeKind::Outside);
+                if m.enabled {
+                    hints::paint_masked(&painter, r, m.class, width);
+                } else {
+                    painter.rect_stroke(r, 0.0, Stroke::new(width, col), StrokeKind::Outside);
+                }
             }
         }
 
@@ -1017,6 +1153,13 @@ impl App {
                 .iter()
                 .rposition(|m| m.rect.contains(x as i32, y as i32))
         };
+        let hint_at = |p: Pos2, im: &ImageItem| {
+            let (x, y) = to_image(p);
+            im.open_hints()
+                .filter(|h| h.rect.contains(x as i32, y as i32))
+                .last()
+                .cloned()
+        };
         if resp.clicked()
             && let Some(p) = resp.interact_pointer_pos()
         {
@@ -1024,9 +1167,21 @@ impl App {
         }
         if resp.secondary_clicked()
             && let Some(p) = resp.interact_pointer_pos()
-            && let Some(i) = hit(p, &im.masks)
         {
-            im.masks[i].enabled = !im.masks[i].enabled;
+            if let Some(i) = hit(p, &im.masks) {
+                im.masks[i].enabled = !im.masks[i].enabled;
+            } else if let Some(h) = hint_at(p, im).filter(|_| show_hints) {
+                im.masks.push(ImageMask::from_hint(&h));
+            }
+        }
+        if show_hints
+            && let Some(p) = resp.hover_pos()
+            && hit(p, &im.masks).is_none()
+            && let Some(h) = hint_at(p, im)
+        {
+            resp.clone().on_hover_ui_at_pointer(|ui| {
+                hints::tooltip(ui, &h.info, &self.engine, Some("右クリックでここだけ隠す"))
+            });
         }
         if let Some(i) = self.selected_mask
             && i < im.masks.len()
@@ -1214,6 +1369,7 @@ impl App {
             let t = v.frame as f64 / v.info.fps.max(1.0);
             if let Ok(img) = ffmpeg::grab_frame(ff, &v.path, &v.info, t) {
                 v.preview = Some((v.frame, DynamicImage::ImageRgb8(img).to_rgba8()));
+                v.settled = std::time::Instant::now();
             }
         }
         if let Some((_, img)) = &v.preview {
@@ -1226,9 +1382,39 @@ impl App {
                 }
             }
         }
+        // Read the frame on display once the slider has rested for a moment.
+        // Not while a job runs: it needs the CPU / GPU itself.
+        if self.video_options.auto_detect
+            && !any_running
+            && !v.scanning
+            && v.current_scan().is_none()
+            && let OcrState::Ready(ocr) = &self.ocr
+            && let Some((frame, img)) = &v.preview
+        {
+            let rest = std::time::Duration::from_millis(400);
+            let waited = v.settled.elapsed();
+            if waited < rest {
+                ctx.request_repaint_after(rest - waited);
+            } else {
+                let rgb = DynamicImage::ImageRgba8(img.clone()).to_rgb8();
+                self.tasks
+                    .detect_frame(ctx.clone(), ocr.clone(), item_id, *frame, rgb);
+                v.scanning = true;
+            }
+        }
+        let summary = v.summary();
+        let clicked = hints::legend(ui, &summary, &mut self.show_hints, &mut self.highlight);
+        ui.horizontal(|ui| {
+            if v.scanning {
+                ui.spinner();
+                ui.small("表示中のフレームを読み取り中…");
+            } else if v.current_scan().is_some() {
+                ui.small("枠は表示中のフレームでの目安です。書き出し時に全体を解析し直します");
+            }
+        });
         ui.horizontal(|ui| {
             ui.label(format!("手動マスク {} 件", v.manual.len()));
-            ui.small("プレビュー上をドラッグすると、このフレームから最後まで追従する手動マスクを追加します");
+            ui.small("プレビュー上をドラッグすると、このフレームから最後まで追従する手動マスクを追加します (破線の上で右クリックすると、そこを追加)");
         });
         let mut remove = None;
         for (i, m) in v.manual.iter_mut().enumerate() {
@@ -1259,7 +1445,7 @@ impl App {
             let avail = ui.available_size();
             let scale = (avail.x / iw).min(avail.y / ih).clamp(0.05, 2.0);
             let (resp, painter) =
-                ui.allocate_painter(Vec2::new(iw * scale, ih * scale), Sense::drag());
+                ui.allocate_painter(Vec2::new(iw * scale, ih * scale), Sense::click_and_drag());
             let origin = resp.rect.min;
             painter.image(
                 tex.id(),
@@ -1267,18 +1453,51 @@ impl App {
                 egui::Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
                 Color32::WHITE,
             );
+            let to_screen = |r: Rect| {
+                egui::Rect::from_min_size(
+                    origin + Vec2::new(r.x as f32 * scale, r.y as f32 * scale),
+                    Vec2::new(r.w as f32 * scale, r.h as f32 * scale),
+                )
+            };
+            let mut add = None;
+            if self.show_hints {
+                let open = v.open_hints();
+                if self.highlight == Highlight::AllText {
+                    let col = hints::class_color(Class::Context);
+                    for l in v.current_scan().into_iter().flat_map(|s| &s.lines) {
+                        hints::paint_dashed(&painter, to_screen(l.bbox), col, true, true);
+                    }
+                } else {
+                    for h in &open {
+                        hints::paint_hint(&painter, to_screen(h.rect), &h.info, self.highlight);
+                    }
+                }
+                let at = |p: Pos2| open.iter().rfind(|h| to_screen(h.rect).contains(p));
+                if let Some(h) = resp.hover_pos().and_then(at) {
+                    resp.clone().on_hover_ui_at_pointer(|ui| {
+                        let action = "右クリックで、このフレームから最後まで隠す";
+                        hints::tooltip(ui, &h.info, &self.engine, Some(action))
+                    });
+                }
+                if resp.secondary_clicked()
+                    && let Some(h) = resp.interact_pointer_pos().and_then(at)
+                {
+                    add = Some(ManualMask {
+                        rect: h.rect,
+                        class: h.info.class,
+                        start: v.frame,
+                        end: u64::MAX,
+                        track: true,
+                    });
+                }
+            }
+            for d in v.current_scan().into_iter().flat_map(|s| &s.masks) {
+                hints::paint_masked(&painter, to_screen(d.rect), d.class, 1.5);
+            }
+            v.manual.extend(add);
             for m in &v.manual {
                 if v.frame >= m.start && v.frame <= m.end {
-                    let r = egui::Rect::from_min_size(
-                        origin + Vec2::new(m.rect.x as f32 * scale, m.rect.y as f32 * scale),
-                        Vec2::new(m.rect.w as f32 * scale, m.rect.h as f32 * scale),
-                    );
-                    painter.rect_stroke(
-                        r,
-                        0.0,
-                        Stroke::new(2.0, Color32::from_rgb(230, 57, 70)),
-                        StrokeKind::Outside,
-                    );
+                    hints::paint_masked(&painter, to_screen(m.rect), m.class, 2.0);
                 }
             }
             if resp.drag_started() {
@@ -1313,6 +1532,9 @@ impl App {
             }
         }
 
+        if let Some(c) = clicked {
+            self.enable_hinted(idx, c, &summary.by_class[&c].1);
+        }
         if check && let Some(ff) = ffmpeg.clone() {
             if self.ocr().is_none() {
                 self.status = "OCR モデルが読み込まれていないため検証できません".into();
@@ -1391,6 +1613,7 @@ fn speed_label(o: &VideoOptions) -> &'static str {
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        self.highlight = Highlight::None;
         self.poll_tasks(&ctx);
         self.handle_shortcuts(&ctx);
         self.handle_input(&ctx);

@@ -15,6 +15,11 @@ pub enum TaskResult {
         item_id: u64,
         lines: Result<Vec<OcrLine>, String>,
     },
+    FrameLines {
+        item_id: u64,
+        frame: u64,
+        lines: Result<Vec<OcrLine>, String>,
+    },
     VideoDone {
         item_id: u64,
         output: PathBuf,
@@ -56,6 +61,26 @@ impl Tasks {
         std::thread::spawn(move || {
             let lines = ocr.locate(&image).map_err(|e| e.to_string());
             let _ = tx.send(TaskResult::ImageLines { item_id, lines });
+            ctx.request_repaint();
+        });
+    }
+
+    pub fn detect_frame(
+        &self,
+        ctx: egui::Context,
+        ocr: Arc<PaddleOcr>,
+        item_id: u64,
+        frame: u64,
+        image: image::RgbImage,
+    ) {
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let lines = ocr.locate(&image).map_err(|e| e.to_string());
+            let _ = tx.send(TaskResult::FrameLines {
+                item_id,
+                frame,
+                lines,
+            });
             ctx.request_repaint();
         });
     }
