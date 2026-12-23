@@ -20,7 +20,8 @@
 2. `veilmask`（Windows は `veilmask.exe`、macOS は `veilmask.app`）を起動します。
 3. ファイルをドロップするか、**Ctrl+V** で画像・ファイル・テキストを貼り付けます。
 4. 上部の **プロファイル** と **隠す種類** を選びます。画像は自動で OCR され、検出箇所が色付きの枠で表示されます。
-5. 必要ならドラッグで手動マスクを追加し、**保存** します。保存したファイルにはメタデータが残りません。
+5. **余白** のスライダーで、文字とマスクの縁の間隔を調整できます（文字の高さの 0〜150%、既定 25%）。値は次回の起動時にも引き継ぎます。
+6. 必要ならドラッグで手動マスクを追加し、**保存** します。保存したファイルにはメタデータが残りません。
 
 ### プロファイル（既定）
 
@@ -70,6 +71,7 @@ veilmask-cli -p screen_share video recording.mp4 -o recording.masked.mp4
 veilmask-cli -p screen_share video recording.mp4 --analyze-every 2   # 速い解析
 veilmask-cli -p screen_share video recording.masked.mp4 --check-only # 書き出し済みを検証だけ
 veilmask-cli -p strict --all-text image chat.png                     # 文字をすべて隠す
+veilmask-cli -p screen_share --padding 50 image shot.png             # 文字の周りの余白を広げる (既定 25%)
 veilmask-cli strip photo.jpg            # メタデータ除去のみ
 veilmask-cli rules                      # ルールとプロファイルの一覧
 veilmask-cli spec                       # マシン性能と有効な機能

@@ -5,7 +5,9 @@ use clap::{Parser, Subcommand};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use veilmask_core::imaging::{self, MaskOp};
-use veilmask_core::ocr::{MapOptions, TextLocator, detect_in_lines};
+use veilmask_core::ocr::{
+    DEFAULT_PADDING_PERCENT, MAX_PADDING_PERCENT, MapOptions, TextLocator, detect_in_lines,
+};
 use veilmask_core::spec::Capabilities;
 use veilmask_core::{Engine, Profile};
 use veilmask_ocr::{OcrOptions, PaddleOcr};
@@ -27,6 +29,16 @@ struct Cli {
     /// Mask every piece of text the OCR finds (images and videos).
     #[arg(long, global = true)]
     all_text: bool,
+    /// Margin around detected text, in percent of the text height (images
+    /// and videos).
+    #[arg(
+        long,
+        global = true,
+        value_name = "PERCENT",
+        default_value_t = DEFAULT_PADDING_PERCENT,
+        value_parser = clap::value_parser!(u32).range(0..=MAX_PADDING_PERCENT as i64)
+    )]
+    padding: u32,
     #[command(subcommand)]
     cmd: Cmd,
 }
@@ -178,6 +190,7 @@ fn main() -> Result<()> {
         .cloned()
         .with_context(|| format!("unknown profile `{}`", cli.profile))?;
     profile.mask_all_text |= cli.all_text;
+    let map = MapOptions::default().with_padding_percent(cli.padding);
 
     match cli.cmd {
         Cmd::Text { input, output } => {
@@ -218,8 +231,7 @@ fn main() -> Result<()> {
                 let lines = ocr
                     .locate(&img.to_rgb8())
                     .map_err(|e| anyhow::anyhow!("{e}"))?;
-                let dets =
-                    detect_in_lines(&engine.scanner(&profile), &lines, MapOptions::default());
+                let dets = detect_in_lines(&engine.scanner(&profile), &lines, map);
                 for d in &dets {
                     eprintln!("  [{}] {} {:?}", d.class.tag(), d.rule_name, d.rect);
                     ops.push(MaskOp {
@@ -269,6 +281,7 @@ fn main() -> Result<()> {
                 ..Default::default()
             };
             options.analyzer.full_ocr_on_change = strict;
+            options.analyzer.map = map;
             // A second engine lets verification run alongside analysis.
             let verify_ocr = if options.verify && !check_only {
                 Some(load_ocr()?)

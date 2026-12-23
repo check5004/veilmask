@@ -3,6 +3,7 @@
 mod app;
 mod history;
 mod items;
+mod settings;
 mod tasks;
 
 /// Window / taskbar icon. Built by `assets/tools/build_icons.py`.

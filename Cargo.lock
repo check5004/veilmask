@@ -5308,6 +5308,8 @@ dependencies = [
  "image",
  "log",
  "rfd",
+ "serde",
+ "toml",
  "veilmask-core",
  "veilmask-ocr",
  "veilmask-video",
