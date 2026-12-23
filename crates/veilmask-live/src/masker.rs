@@ -205,7 +205,8 @@ impl LiveMasker {
                 self.known = Some(prev);
                 return None;
             }
-            return Some(self.publish(prev, Vec::new(), Pass::Reused));
+            let carried = std::mem::take(&mut prev.detections);
+            return Some(self.finish(prev, carried, Vec::new(), Pass::Reused));
         }
         self.last_change = now;
 
@@ -478,9 +479,7 @@ impl LiveMasker {
         next.detections.retain(|d| {
             let middle = d.rect.y + d.rect.h as i32 / 2;
             !cut.iter().any(|l| {
-                (l.y..l.bottom()).contains(&middle)
-                    && d.rect.x < l.right()
-                    && d.rect.right() > l.x
+                (l.y..l.bottom()).contains(&middle) && d.rect.x < l.right() && d.rect.right() > l.x
             })
         });
         self.known = Some(next);

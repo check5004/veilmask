@@ -357,9 +357,17 @@ fn main() {
                         .filter(|d| d.rect.intersects(&r))
                         .map(|d| d.rule_id.as_ref())
                         .collect();
-                    stray.push(
-                        json!({"image": id, "rule": "ICON", "what": ns["what"], "by": rules}),
-                    );
+                    let texts: Vec<String> = lines
+                        .iter()
+                        .filter(|l| l.bbox.intersects(&r))
+                        .map(|l| {
+                            format!(
+                                "{:?} {}x{} c{:.2}",
+                                l.text, l.bbox.w, l.bbox.h, l.confidence
+                            )
+                        })
+                        .collect();
+                    stray.push(json!({"image": id, "rule": "ICON", "what": ns["what"], "by": rules, "texts": texts}));
                 }
             }
         }
