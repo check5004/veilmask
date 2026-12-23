@@ -100,7 +100,11 @@ pub fn layout_hits(
     }
     if scanner.masks_class(Class::Context) {
         out.extend(message_blocks(lines, &geo, &so_far));
+        out.extend(dated_rows(lines, &so_far));
     }
+    // Layout guesses never cover lone icons (stars, check boxes, arrows
+    // next to a value); unreadable text has its own icon test.
+    out.retain(|x| x.rule_id.as_ref() == "unreadable_text" || !faint_glyph(&lines[x.line]));
     out
 }
 
@@ -151,9 +155,41 @@ fn message_blocks(lines: &[OcrLine], geo: &Geo, hits: &[LineHit]) -> Vec<LineHit
         .collect();
     let mut out = Vec::new();
     for i in (0..n).filter(|&i| header[i]) {
+        // One-line rows ("sender | subject | date"): the text between the
+        // sender and the time is the subject or the start of the message.
+        let a = &lines[i];
+        let row_when = (0..n)
+            .filter(|&j| {
+                j != i && when[j] && same_row(a, &lines[j]) && lines[j].bbox.x >= a.bbox.right()
+            })
+            .map(|j| lines[j].bbox.x)
+            .filter(|&x| x - a.bbox.right() <= h(a) * 40)
+            .max();
+        if let Some(end) = row_when {
+            for (k, b) in lines.iter().enumerate() {
+                if k != i
+                    && !header[k]
+                    && !glyph_like(b)
+                    && same_row(a, b)
+                    && b.bbox.x >= a.bbox.right() - 2
+                    && b.bbox.right() <= end + 2
+                {
+                    out.push(LineHit::whole(
+                        k,
+                        lines,
+                        Class::Context,
+                        "message_text",
+                        "名前と時刻の下のメッセージ",
+                    ));
+                }
+            }
+        }
         for j in walk_block(lines, geo, i, 30) {
             if header[j] {
                 break;
+            }
+            if glyph_like(&lines[j]) {
+                continue;
             }
             out.push(LineHit::whole(
                 j,
@@ -162,6 +198,91 @@ fn message_blocks(lines: &[OcrLine], geo: &Geo, hits: &[LineHit]) -> Vec<LineHit
                 "message_text",
                 "名前と時刻の下のメッセージ",
             ));
+        }
+    }
+    out
+}
+
+/// A box that is most likely an icon rather than text: one or two symbols
+/// (stars, check boxes, arrows), or one or two characters read with low
+/// confidence.
+fn glyph_like(l: &OcrLine) -> bool {
+    let t = l.text.trim();
+    let n = t.chars().count();
+    n == 0 || (n <= 2 && (l.confidence < 0.8 || !t.chars().any(|c| c.is_alphanumeric())))
+}
+
+/// A glyph-sized box with one or two characters that are only symbols, or
+/// that the OCR was unsure of: almost always an icon (stars, check boxes,
+/// logos) read as text.
+fn faint_glyph(l: &OcrLine) -> bool {
+    let t = l.text.trim();
+    let n = t.chars().count();
+    let glyph_sized = l.bbox.w <= l.bbox.h.max(1) * 8 / 5;
+    n > 0
+        && n <= 2
+        && glyph_sized
+        && (l.confidence < 0.6 || !t.chars().any(|c| c.is_alphanumeric()))
+}
+
+/// Lists where every row carries a date or time in one column (mail and
+/// message lists, activity feeds): each row's text left of the date, up to
+/// the next row, belongs to that entry (sender, subject, preview) and is
+/// masked.
+fn dated_rows(lines: &[OcrLine], hits: &[LineHit]) -> Vec<LineHit> {
+    let mut dated: Vec<usize> = hits.iter().filter(|x| is_when(x)).map(|x| x.line).collect();
+    dated.sort_unstable();
+    dated.dedup();
+    let mut out = Vec::new();
+    let mut used = vec![false; lines.len()];
+    for &d in &dated {
+        if used[d] {
+            continue;
+        }
+        // The column: dates whose right edges line up with this one.
+        let a = &lines[d];
+        let mut col: Vec<usize> = dated
+            .iter()
+            .copied()
+            .filter(|&j| (lines[j].bbox.right() - a.bbox.right()).abs() <= h(a) * 2)
+            .collect();
+        if col.len() < 3 {
+            continue;
+        }
+        col.sort_by_key(|&j| lines[j].bbox.y);
+        for &j in &col {
+            used[j] = true;
+        }
+        for (k, &j) in col.iter().enumerate() {
+            let dl = &lines[j];
+            let top = dl.bbox.y - h(dl) / 2;
+            let bottom = col
+                .get(k + 1)
+                .map(|&n| lines[n].bbox.y - h(&lines[n]) / 2)
+                .unwrap_or(dl.bbox.bottom() + h(dl) * 2);
+            // Rows of a list are a few lines high at most.
+            if bottom - top > h(dl) * 6 {
+                continue;
+            }
+            let left = dl.bbox.x - h(dl) * 10;
+            for (i, l) in lines.iter().enumerate() {
+                let cy = l.bbox.y + h(l) / 2;
+                if i != j
+                    && !glyph_like(l)
+                    && cy >= top
+                    && cy < bottom
+                    && l.bbox.x >= left
+                    && l.bbox.right() <= dl.bbox.right() + 2
+                {
+                    out.push(LineHit::whole(
+                        i,
+                        lines,
+                        Class::Context,
+                        "dated_row",
+                        "日付のある一覧の行",
+                    ));
+                }
+            }
         }
     }
     out
