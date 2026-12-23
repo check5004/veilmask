@@ -50,6 +50,20 @@ veilmask の検出精度を、開発者自身のスクリーンショットと�
 - `non_sensitive` は「隠してはいけないのに OCR が文字と誤読しやすい」アイコンやロゴの位置。誤検出の評価に使う。
 - 同じ値が画面に複数回出る場合は、出現ごとに 1 領域。
 
+## 採点ツール
+
+```sh
+scripts/fetch-models.sh /tmp/models
+VEILMASK_MODELS=/tmp/models cargo run --release -p veilmask-cli --example eval_gt -- \
+    --profile strict --detail --json report.json
+```
+
+- 1 回目は全画像を OCR して `target/eval-ocr/` に保存する（4 コアで 2 分ほど）。2 回目からは OCR を省き、ルールと配置の判定だけを数秒でやり直す。
+- 出力は、正解領域のうちマスクが 50% 以上を覆った割合（`hit@50`）、80% 以上の割合（`hit@80`）、平均の被覆率。種類（`class`）別・言語別、`--detail` で細目（`kind`）別と画像別。
+- `overmask` はどの正解領域にも重ならないマスクの面積の割合、`icon_fp` は `non_sensitive` のアイコンが半分以上隠れた数。
+- `--json` には見逃した領域と、その場所で OCR が読んだ文字も入る。`EVAL_DISABLE=rule_a,rule_b` でルールを外した場合と比べられる。
+- ルールを直したあとは、見ていない画面の別セット [`eval/holdout/`](../holdout/README.md) でも採点して、ここの 65 枚だけに合った調整になっていないか確かめる。
+
 ## 評価での使い方（目安）
 
 - 見逃し: 正解領域のうち、veilmask のマスクが面積の 50% 以上を覆っていないもの。`secret` と `personal` の見逃しは特に重い。

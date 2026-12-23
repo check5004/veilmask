@@ -1,0 +1,1649 @@
+{
+ "screen_type": "accounting invoice management dashboard",
+ "language": "ja",
+ "summary_ja": "会計ソフトの請求書一覧画面であり、自社名・担当者名・メールアドレスのほか、取引先企業名、所在地、電話番号、請求番号、請求金額、振込先銀行口座番号などの機密・個人情報が多く表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    108,
+    18,
+    123,
+    134
+   ],
+   "text": "株式会社ネクスト・イノベー...",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "現在の事業所の組織名が表示されている"
+  },
+  {
+   "box_2d": [
+    18,
+    875,
+    45,
+    954
+   ],
+   "text": "2025年度 (第12期)",
+   "class": "context",
+   "kind": "date",
+   "confidence": "medium",
+   "note_ja": "事業所の会計年度・期数が表示されている"
+  },
+  {
+   "box_2d": [
+    121,
+    182,
+    144,
+    267
+   ],
+   "text": "¥18,450,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "今月の請求総額の金額情報"
+  },
+  {
+   "box_2d": [
+    153,
+    182,
+    166,
+    266
+   ],
+   "text": "前月比 +12.4% (24件)",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "事業所の請求件数および前月比の業績指標"
+  },
+  {
+   "box_2d": [
+    121,
+    386,
+    144,
+    470
+   ],
+   "text": "¥11,200,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "入金済みの金額情報"
+  },
+  {
+   "box_2d": [
+    153,
+    386,
+    166,
+    443
+   ],
+   "text": "12件 消込完了",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "消込完了の件数情報"
+  },
+  {
+   "box_2d": [
+    121,
+    589,
+    144,
+    667
+   ],
+   "text": "¥6,380,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "入金予定の金額情報"
+  },
+  {
+   "box_2d": [
+    153,
+    589,
+    166,
+    631
+   ],
+   "text": "8件 期日内",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "未回収の件数情報"
+  },
+  {
+   "box_2d": [
+    121,
+    793,
+    144,
+    859
+   ],
+   "text": "¥870,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "支払期限超過の金額情報"
+  },
+  {
+   "box_2d": [
+    153,
+    793,
+    166,
+    854
+   ],
+   "text": "2件 要督促確認",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "支払期限超過の件数情報"
+  },
+  {
+   "box_2d": [
+    221,
+    651,
+    234,
+    740
+   ],
+   "text": "2025/04/01 - 2025/05/31",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "フィルタリング対象の日付範囲"
+  },
+  {
+   "box_2d": [
+    335,
+    209,
+    348,
+    267
+   ],
+   "text": "INV-2025-0424",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    326,
+    295,
+    340,
+    404
+   ],
+   "text": "株式会社あおぞらデジタル",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    344,
+    295,
+    357,
+    336
+   ],
+   "text": "東京都港区",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    344,
+    344,
+    357,
+    398
+   ],
+   "text": "03-0000-1122",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    335,
+    481,
+    348,
+    528
+   ],
+   "text": "¥2,420,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    335,
+    547,
+    348,
+    591
+   ],
+   "text": "2025/05/31",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    335,
+    620,
+    348,
+    749
+   ],
+   "text": "みずほ銀行 東京営業部 (普) 0001234",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    330,
+    786,
+    353,
+    801
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    335,
+    805,
+    348,
+    841
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    393,
+    209,
+    406,
+    267
+   ],
+   "text": "INV-2025-0423",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    384,
+    295,
+    398,
+    413
+   ],
+   "text": "日本フロンティア商事株式会社",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    402,
+    295,
+    415,
+    345
+   ],
+   "text": "大阪府中央区",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    402,
+    352,
+    415,
+    407
+   ],
+   "text": "06-0000-3344",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    393,
+    481,
+    406,
+    528
+   ],
+   "text": "¥1,650,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    393,
+    547,
+    406,
+    591
+   ],
+   "text": "2025/05/31",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    393,
+    620,
+    406,
+    755
+   ],
+   "text": "三菱UFJ銀行 丸の内支店 (普) 0005678",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    388,
+    786,
+    411,
+    801
+   ],
+   "text": "鈴",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    393,
+    805,
+    406,
+    841
+   ],
+   "text": "鈴木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    451,
+    209,
+    464,
+    267
+   ],
+   "text": "INV-2025-0422",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    442,
+    295,
+    456,
+    396
+   ],
+   "text": "合同会社クラフトワークス",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    460,
+    295,
+    473,
+    353
+   ],
+   "text": "神奈川県横浜市",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    460,
+    360,
+    473,
+    415
+   ],
+   "text": "045-000-0101",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    451,
+    489,
+    464,
+    528
+   ],
+   "text": "¥550,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    451,
+    547,
+    464,
+    591
+   ],
+   "text": "2025/04/30",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    451,
+    620,
+    464,
+    749
+   ],
+   "text": "三井住友銀行 渋谷支店 (普) 0009012",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    446,
+    786,
+    469,
+    801
+   ],
+   "text": "高",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    451,
+    805,
+    464,
+    833
+   ],
+   "text": "高橋 誠",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    509,
+    209,
+    522,
+    267
+   ],
+   "text": "INV-2025-0421",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    500,
+    295,
+    514,
+    405
+   ],
+   "text": "東洋ロジスティクス株式会社",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    518,
+    295,
+    531,
+    353
+   ],
+   "text": "愛知県名古屋市",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    518,
+    360,
+    531,
+    415
+   ],
+   "text": "052-000-0202",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    509,
+    481,
+    522,
+    528
+   ],
+   "text": "¥3,300,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    509,
+    547,
+    522,
+    591
+   ],
+   "text": "2025/05/20",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    509,
+    620,
+    522,
+    749
+   ],
+   "text": "みずほ銀行 東京営業部 (普) 0001234",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    504,
+    786,
+    527,
+    801
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    509,
+    805,
+    522,
+    841
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    567,
+    209,
+    580,
+    267
+   ],
+   "text": "INV-2025-0420",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    558,
+    295,
+    572,
+    413
+   ],
+   "text": "株式会社サンライズ・メディア",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    576,
+    295,
+    589,
+    345
+   ],
+   "text": "東京都渋谷区",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    576,
+    352,
+    589,
+    407
+   ],
+   "text": "03-0000-5566",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    567,
+    489,
+    580,
+    528
+   ],
+   "text": "¥880,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    567,
+    547,
+    580,
+    591
+   ],
+   "text": "2025/05/31",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    567,
+    620,
+    580,
+    749
+   ],
+   "text": "楽天銀行 第一営業支店 (普) 0003456",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    562,
+    786,
+    585,
+    801
+   ],
+   "text": "田",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    567,
+    805,
+    580,
+    841
+   ],
+   "text": "田中 陽子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    625,
+    209,
+    638,
+    267
+   ],
+   "text": "INV-2025-0419",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    616,
+    295,
+    630,
+    405
+   ],
+   "text": "北日本システム開発株式会社",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    634,
+    295,
+    647,
+    353
+   ],
+   "text": "北海道札幌市",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    634,
+    360,
+    647,
+    415
+   ],
+   "text": "011-000-0303",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    625,
+    481,
+    638,
+    528
+   ],
+   "text": "¥1,980,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    625,
+    547,
+    638,
+    591
+   ],
+   "text": "2025/05/15",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    625,
+    620,
+    638,
+    755
+   ],
+   "text": "三菱UFJ銀行 丸の内支店 (普) 0005678",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    620,
+    786,
+    643,
+    801
+   ],
+   "text": "鈴",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    625,
+    805,
+    638,
+    841
+   ],
+   "text": "鈴木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    682,
+    209,
+    695,
+    267
+   ],
+   "text": "INV-2025-0418",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    673,
+    295,
+    687,
+    405
+   ],
+   "text": "株式会社グリーンテック環境",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    691,
+    295,
+    704,
+    353
+   ],
+   "text": "福岡県福岡市",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    691,
+    360,
+    704,
+    415
+   ],
+   "text": "092-000-0404",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    682,
+    489,
+    695,
+    528
+   ],
+   "text": "¥320,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    682,
+    547,
+    695,
+    591
+   ],
+   "text": "2025/04/25",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    682,
+    620,
+    695,
+    749
+   ],
+   "text": "三井住友銀行 渋谷支店 (普) 0009012",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    677,
+    786,
+    700,
+    801
+   ],
+   "text": "高",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    682,
+    805,
+    695,
+    833
+   ],
+   "text": "高橋 誠",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    740,
+    209,
+    753,
+    267
+   ],
+   "text": "INV-2025-0417",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    731,
+    295,
+    745,
+    413
+   ],
+   "text": "大和インダストリアル株式会社",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    749,
+    295,
+    762,
+    353
+   ],
+   "text": "東京都千代田区",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    749,
+    360,
+    762,
+    415
+   ],
+   "text": "03-0000-7788",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    740,
+    481,
+    753,
+    528
+   ],
+   "text": "¥4,180,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    740,
+    547,
+    753,
+    591
+   ],
+   "text": "2025/05/10",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    740,
+    620,
+    753,
+    749
+   ],
+   "text": "みずほ銀行 東京営業部 (普) 0001234",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    735,
+    786,
+    758,
+    801
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    740,
+    805,
+    753,
+    841
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    798,
+    209,
+    811,
+    267
+   ],
+   "text": "INV-2025-0416",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    789,
+    295,
+    803,
+    430
+   ],
+   "text": "株式会社ミライ・コンサルティング",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    807,
+    295,
+    820,
+    345
+   ],
+   "text": "東京都新宿区",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    807,
+    352,
+    820,
+    407
+   ],
+   "text": "03-0000-9900",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    798,
+    489,
+    811,
+    528
+   ],
+   "text": "¥770,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    798,
+    547,
+    811,
+    591
+   ],
+   "text": "2025/06/15",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    798,
+    620,
+    811,
+    749
+   ],
+   "text": "楽天銀行 第一営業支店 (普) 0003456",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    793,
+    786,
+    816,
+    801
+   ],
+   "text": "田",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    798,
+    805,
+    811,
+    841
+   ],
+   "text": "田中 陽子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    856,
+    209,
+    869,
+    267
+   ],
+   "text": "INV-2025-0415",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    847,
+    295,
+    861,
+    396
+   ],
+   "text": "株式会社スターライト印刷",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    865,
+    295,
+    878,
+    361
+   ],
+   "text": "埼玉県さいたま市",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    865,
+    368,
+    878,
+    423
+   ],
+   "text": "048-000-0505",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    856,
+    489,
+    869,
+    528
+   ],
+   "text": "¥440,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    856,
+    547,
+    869,
+    591
+   ],
+   "text": "2025/05/31",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    856,
+    620,
+    869,
+    755
+   ],
+   "text": "三菱UFJ銀行 丸の内支店 (普) 0005678",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    851,
+    786,
+    874,
+    801
+   ],
+   "text": "鈴",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    856,
+    805,
+    869,
+    841
+   ],
+   "text": "鈴木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    913,
+    209,
+    926,
+    267
+   ],
+   "text": "INV-2025-0414",
+   "class": "system",
+   "kind": "invoice_id",
+   "confidence": "high",
+   "note_ja": "請求書を特定する請求番号"
+  },
+  {
+   "box_2d": [
+    904,
+    295,
+    918,
+    413
+   ],
+   "text": "西日本フードサービス株式会社",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "取引先の会社名"
+  },
+  {
+   "box_2d": [
+    922,
+    295,
+    935,
+    345
+   ],
+   "text": "兵庫県神戸市",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "取引先の所在地"
+  },
+  {
+   "box_2d": [
+    922,
+    352,
+    935,
+    407
+   ],
+   "text": "078-000-0606",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "取引先の電話番号"
+  },
+  {
+   "box_2d": [
+    913,
+    481,
+    926,
+    528
+   ],
+   "text": "¥1,100,000",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "請求金額"
+  },
+  {
+   "box_2d": [
+    913,
+    547,
+    926,
+    591
+   ],
+   "text": "2025/05/05",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    913,
+    620,
+    926,
+    749
+   ],
+   "text": "三井住友銀行 渋谷支店 (普) 0009012",
+   "class": "personal",
+   "kind": "bank_account",
+   "confidence": "high",
+   "note_ja": "振込先銀行口座情報"
+  },
+  {
+   "box_2d": [
+    908,
+    786,
+    931,
+    801
+   ],
+   "text": "高",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当者名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    913,
+    805,
+    926,
+    833
+   ],
+   "text": "高橋 誠",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当者の個人名"
+  },
+  {
+   "box_2d": [
+    951,
+    185,
+    964,
+    274
+   ],
+   "text": "全 24 件中 1 - 12 件を表示",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "総件数のカウント情報"
+  },
+  {
+   "box_2d": [
+    951,
+    13,
+    980,
+    32
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログインユーザー名の一部を示すイニシャルアイコン"
+  },
+  {
+   "box_2d": [
+    949,
+    44,
+    964,
+    83
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中のユーザー名"
+  },
+  {
+   "box_2d": [
+    969,
+    44,
+    983,
+    101
+   ],
+   "text": "sato@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ログイン中のユーザーのメールアドレス"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    14,
+    11,
+    47,
+    31
+   ],
+   "what": "BizLedger application logo icon"
+  },
+  {
+   "box_2d": [
+    206,
+    14,
+    222,
+    26
+   ],
+   "what": "Dashboard sidebar navigation icon"
+  },
+  {
+   "box_2d": [
+    250,
+    14,
+    267,
+    26
+   ],
+   "what": "Invoices sidebar navigation icon"
+  },
+  {
+   "box_2d": [
+    293,
+    14,
+    310,
+    26
+   ],
+   "what": "Estimates and delivery slips sidebar icon"
+  },
+  {
+   "box_2d": [
+    337,
+    14,
+    353,
+    26
+   ],
+   "what": "Client master sidebar icon"
+  },
+  {
+   "box_2d": [
+    412,
+    14,
+    429,
+    26
+   ],
+   "what": "Dollar sign icon for payment reconciliation"
+  },
+  {
+   "box_2d": [
+    456,
+    14,
+    473,
+    26
+   ],
+   "what": "Chart waveform icon for journal and trial balance"
+  },
+  {
+   "box_2d": [
+    500,
+    14,
+    515,
+    26
+   ],
+   "what": "Credit card icon for expense settlement"
+  },
+  {
+   "box_2d": [
+    543,
+    14,
+    560,
+    26
+   ],
+   "what": "Settings gear icon"
+  },
+  {
+   "box_2d": [
+    22,
+    691,
+    38,
+    701
+   ],
+   "what": "Magnifying glass icon in search bar"
+  },
+  {
+   "box_2d": [
+    15,
+    962,
+    46,
+    984
+   ],
+   "what": "Notification bell icon with red badge"
+  },
+  {
+   "box_2d": [
+    220,
+    637,
+    236,
+    646
+   ],
+   "what": "Calendar icon in date range selector"
+  },
+  {
+   "box_2d": [
+    331,
+    868,
+    354,
+    907
+   ],
+   "what": "Fixed UI status badge 'Sent'"
+  },
+  {
+   "box_2d": [
+    335,
+    938,
+    349,
+    976
+   ],
+   "what": "Fixed row action links 'PDF' and 'Details'"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012342-QwHptbsQTJvHRXiIOQ0j",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 15330,
+   "total_tokens": 18365,
+   "cost": 0.1195275,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1195275,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.114975
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4573,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 89.9,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

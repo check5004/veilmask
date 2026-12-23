@@ -1,0 +1,1450 @@
+{
+ "screen_type": "logistics delivery tracking dashboard",
+ "language": "ja",
+ "summary_ja": "宅配便のリアルタイム配達状況一覧ダッシュボード画面。受取人および担当ドライバーの氏名・電話番号・住所・メールアドレス・車両番号、伝票番号、運行管理者の氏名・職員ID・内部IPアドレスなどの個人情報やシステム・インフラ情報が含まれている。",
+ "regions": [
+  {
+   "box_2d": [
+    22,
+    38,
+    40,
+    108
+   ],
+   "text": "あおば急便",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "内部システムを利用している事業者名"
+  },
+  {
+   "box_2d": [
+    926,
+    11,
+    941,
+    53
+   ],
+   "text": "山田 太郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中の運行管理者の氏名"
+  },
+  {
+   "box_2d": [
+    952,
+    11,
+    966,
+    75
+   ],
+   "text": "東京中央営業所",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "所属営業所名（組織・拠点識別子）"
+  },
+  {
+   "box_2d": [
+    952,
+    92,
+    965,
+    111
+   ],
+   "text": "1042",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "管理者のアカウントID"
+  },
+  {
+   "box_2d": [
+    971,
+    24,
+    984,
+    69
+   ],
+   "text": "10.24.0.15",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "内部ネットワークのプライベートIPアドレス"
+  },
+  {
+   "box_2d": [
+    23,
+    355,
+    39,
+    471
+   ],
+   "text": "2025年5月14日(水) 14:32 更新",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "画面更新日時（作業日時の特定につながる）"
+  },
+  {
+   "box_2d": [
+    92,
+    299,
+    108,
+    356
+   ],
+   "text": "東京中央管内",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "管轄拠点を示す組織名"
+  },
+  {
+   "box_2d": [
+    191,
+    802,
+    206,
+    855
+   ],
+   "text": "14:00 - 16:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "フィルタリングされた配達時間帯"
+  },
+  {
+   "box_2d": [
+    191,
+    899,
+    206,
+    957
+   ],
+   "text": "架空区・青葉区",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "絞り込み対象の地域名"
+  },
+  {
+   "box_2d": [
+    287,
+    198,
+    320,
+    246
+   ],
+   "text": "4901-0000-8821",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    298,
+    326,
+    312,
+    378
+   ],
+   "text": "14:00 - 16:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    293,
+    396,
+    317,
+    411
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    297,
+    417,
+    312,
+    455
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    289,
+    470,
+    304,
+    502
+   ],
+   "text": "高橋 誠",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    307,
+    470,
+    320,
+    530
+   ],
+   "text": "090-0000-1122",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    297,
+    560,
+    312,
+    696
+   ],
+   "text": "東京都架空区みどり町1-2-3 メゾン･･･",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    349,
+    198,
+    381,
+    244
+   ],
+   "text": "4901-0000-8822",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    359,
+    327,
+    372,
+    377
+   ],
+   "text": "14:00 - 16:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    354,
+    396,
+    378,
+    411
+   ],
+   "text": "鈴",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    358,
+    417,
+    373,
+    455
+   ],
+   "text": "鈴木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    350,
+    470,
+    365,
+    511
+   ],
+   "text": "伊藤 優子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    368,
+    470,
+    381,
+    530
+   ],
+   "text": "080-0000-3344",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    358,
+    560,
+    373,
+    696
+   ],
+   "text": "東京都架空区さくら台4-5-6 桜ハイ･･･",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    410,
+    198,
+    442,
+    244
+   ],
+   "text": "4901-0000-8825",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    420,
+    326,
+    433,
+    378
+   ],
+   "text": "14:00 - 16:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    414,
+    396,
+    439,
+    411
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    419,
+    417,
+    434,
+    455
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    411,
+    470,
+    426,
+    511
+   ],
+   "text": "渡辺 翔太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    429,
+    470,
+    442,
+    530
+   ],
+   "text": "090-0000-5566",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    419,
+    560,
+    434,
+    696
+   ],
+   "text": "東京都架空区みどり町2-8-11 パーク･･･",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    471,
+    198,
+    503,
+    244
+   ],
+   "text": "4901-0000-8830",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    481,
+    327,
+    494,
+    377
+   ],
+   "text": "14:00 - 16:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    475,
+    396,
+    500,
+    411
+   ],
+   "text": "田",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    480,
+    417,
+    495,
+    455
+   ],
+   "text": "田中 一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    472,
+    470,
+    487,
+    511
+   ],
+   "text": "小林 恵美",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    490,
+    470,
+    503,
+    526
+   ],
+   "text": "03-0000-7788",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    480,
+    560,
+    495,
+    696
+   ],
+   "text": "東京都架空区ひかり町3-12-1 (株)そ･･･",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所および法人名"
+  },
+  {
+   "box_2d": [
+    532,
+    198,
+    564,
+    244
+   ],
+   "text": "4901-0000-8834",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    542,
+    327,
+    555,
+    377
+   ],
+   "text": "16:00 - 18:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    536,
+    396,
+    561,
+    411
+   ],
+   "text": "鈴",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    541,
+    417,
+    556,
+    455
+   ],
+   "text": "鈴木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    533,
+    470,
+    548,
+    511
+   ],
+   "text": "中村 大輔",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    551,
+    470,
+    564,
+    530
+   ],
+   "text": "070-0000-9900",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    541,
+    560,
+    556,
+    667
+   ],
+   "text": "東京都架空区さくら台1-19-8",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    593,
+    198,
+    625,
+    244
+   ],
+   "text": "4901-0000-8841",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    603,
+    336,
+    616,
+    367
+   ],
+   "text": "午前中",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    597,
+    396,
+    622,
+    411
+   ],
+   "text": "佐",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    602,
+    417,
+    617,
+    455
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    594,
+    470,
+    609,
+    511
+   ],
+   "text": "加藤 陽子",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    612,
+    470,
+    625,
+    530
+   ],
+   "text": "090-0000-2233",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    602,
+    560,
+    617,
+    667
+   ],
+   "text": "東京都架空区みどり町5-4-2",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    654,
+    198,
+    686,
+    244
+   ],
+   "text": "4901-0000-8849",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    664,
+    327,
+    677,
+    377
+   ],
+   "text": "14:00 - 16:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    658,
+    396,
+    683,
+    411
+   ],
+   "text": "山",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    663,
+    417,
+    678,
+    455
+   ],
+   "text": "山本 拓也",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    655,
+    470,
+    670,
+    511
+   ],
+   "text": "吉田 健司",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    673,
+    470,
+    686,
+    530
+   ],
+   "text": "080-0000-4455",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    663,
+    560,
+    678,
+    696
+   ],
+   "text": "東京都架空区あおば通り7-1-9 マン･･･",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    715,
+    198,
+    747,
+    244
+   ],
+   "text": "4901-0000-8852",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    725,
+    327,
+    738,
+    377
+   ],
+   "text": "18:00 - 20:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    719,
+    396,
+    744,
+    411
+   ],
+   "text": "田",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    724,
+    417,
+    739,
+    455
+   ],
+   "text": "田中 一郎",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    716,
+    470,
+    731,
+    519
+   ],
+   "text": "松本 さくら",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    734,
+    470,
+    747,
+    530
+   ],
+   "text": "090-0000-6677",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    724,
+    560,
+    739,
+    671
+   ],
+   "text": "東京都架空区ひかり町2-3-14",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    776,
+    198,
+    808,
+    244
+   ],
+   "text": "4901-0000-8860",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    786,
+    327,
+    799,
+    377
+   ],
+   "text": "12:00 - 14:00",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    780,
+    396,
+    805,
+    411
+   ],
+   "text": "山",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    785,
+    417,
+    800,
+    455
+   ],
+   "text": "山本 拓也",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    777,
+    470,
+    792,
+    502
+   ],
+   "text": "井上 隆",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    795,
+    470,
+    808,
+    526
+   ],
+   "text": "03-0000-8899",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    785,
+    560,
+    800,
+    680
+   ],
+   "text": "東京都架空区あおば通り3-6-10",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    837,
+    198,
+    869,
+    244
+   ],
+   "text": "4901-0000-8867",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    847,
+    336,
+    860,
+    367
+   ],
+   "text": "午前中",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達予定時間帯"
+  },
+  {
+   "box_2d": [
+    841,
+    396,
+    866,
+    411
+   ],
+   "text": "鈴",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ドライバー姓の頭文字アイコン"
+  },
+  {
+   "box_2d": [
+    846,
+    417,
+    861,
+    455
+   ],
+   "text": "鈴木 美咲",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    838,
+    470,
+    853,
+    511
+   ],
+   "text": "木村 綾乃",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "お届け先の個人名"
+  },
+  {
+   "box_2d": [
+    856,
+    470,
+    869,
+    530
+   ],
+   "text": "070-0000-1212",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "お届け先の電話番号"
+  },
+  {
+   "box_2d": [
+    846,
+    560,
+    861,
+    696
+   ],
+   "text": "東京都架空区さくら台2-11-4 グラン･･･",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所"
+  },
+  {
+   "box_2d": [
+    252,
+    773,
+    270,
+    857
+   ],
+   "text": "4901-0000-8821",
+   "class": "system",
+   "kind": "order_id",
+   "confidence": "high",
+   "note_ja": "選択中荷物の伝票番号"
+  },
+  {
+   "box_2d": [
+    339,
+    922,
+    355,
+    956
+   ],
+   "text": "高橋 誠",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "詳細パネルのお届け先氏名"
+  },
+  {
+   "box_2d": [
+    363,
+    899,
+    376,
+    967
+   ],
+   "text": "090-0000-1122",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "詳細パネルのお届け先電話番号"
+  },
+  {
+   "box_2d": [
+    385,
+    845,
+    399,
+    898
+   ],
+   "text": "〒100-0001",
+   "class": "personal",
+   "kind": "postal_code",
+   "confidence": "high",
+   "note_ja": "お届け先の郵便番号"
+  },
+  {
+   "box_2d": [
+    385,
+    900,
+    399,
+    967
+   ],
+   "text": "東京都架空区みどり町",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の住所（1行目）"
+  },
+  {
+   "box_2d": [
+    403,
+    882,
+    417,
+    967
+   ],
+   "text": "1-2-3 メゾンみどり201",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "お届け先の番地・建物名・部屋番号"
+  },
+  {
+   "box_2d": [
+    425,
+    869,
+    440,
+    967
+   ],
+   "text": "takahashi@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "お届け先のメールアドレス"
+  },
+  {
+   "box_2d": [
+    444,
+    892,
+    459,
+    967
+   ],
+   "text": "宅配BOX可・要サイン",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "受取人が指定した配送特記事項"
+  },
+  {
+   "box_2d": [
+    529,
+    923,
+    544,
+    967
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの氏名"
+  },
+  {
+   "box_2d": [
+    552,
+    899,
+    565,
+    967
+   ],
+   "text": "080-0000-9988",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "担当ドライバーの携帯番号"
+  },
+  {
+   "box_2d": [
+    574,
+    896,
+    589,
+    967
+   ],
+   "text": "品川 400 あ 00-12",
+   "class": "personal",
+   "kind": "government_id",
+   "confidence": "high",
+   "note_ja": "車両ナンバープレート番号（車両・ドライバーを特定可能）"
+  },
+  {
+   "box_2d": [
+    598,
+    868,
+    613,
+    924
+   ],
+   "text": "みどり町2丁目",
+   "class": "personal",
+   "kind": "address",
+   "confidence": "high",
+   "note_ja": "ドライバーのリアルタイム現在地"
+  },
+  {
+   "box_2d": [
+    664,
+    908,
+    678,
+    967
+   ],
+   "text": "14:00-16:00指定",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達指定時間帯"
+  },
+  {
+   "box_2d": [
+    689,
+    797,
+    701,
+    818
+   ],
+   "text": "08:15",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "荷受完了時刻"
+  },
+  {
+   "box_2d": [
+    706,
+    797,
+    720,
+    860
+   ],
+   "text": "東京中央営業所",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "荷受を行った内部営業所名"
+  },
+  {
+   "box_2d": [
+    733,
+    797,
+    745,
+    818
+   ],
+   "text": "10:30",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "自動仕分機通過時刻"
+  },
+  {
+   "box_2d": [
+    777,
+    797,
+    789,
+    818
+   ],
+   "text": "13:05",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "配達持出時刻"
+  },
+  {
+   "box_2d": [
+    794,
+    858,
+    808,
+    894
+   ],
+   "text": "佐藤 健太",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ステータス履歴内の担当ドライバー氏名"
+  },
+  {
+   "box_2d": [
+    821,
+    797,
+    833,
+    818
+   ],
+   "text": "14:28",
+   "class": "context",
+   "kind": "time",
+   "confidence": "high",
+   "note_ja": "最終ステータス更新時刻"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    17,
+    11,
+    45,
+    31
+   ],
+   "what": "delivery truck brand logo icon"
+  },
+  {
+   "box_2d": [
+    86,
+    14,
+    107,
+    26
+   ],
+   "what": "sidebar dashboard grid icon"
+  },
+  {
+   "box_2d": [
+    131,
+    15,
+    150,
+    26
+   ],
+   "what": "sidebar active menu list icon"
+  },
+  {
+   "box_2d": [
+    175,
+    14,
+    195,
+    26
+   ],
+   "what": "sidebar driver group icon"
+  },
+  {
+   "box_2d": [
+    220,
+    14,
+    240,
+    26
+   ],
+   "what": "sidebar refresh icon"
+  },
+  {
+   "box_2d": [
+    220,
+    123,
+    240,
+    141
+   ],
+   "what": "red notification count badge 12"
+  },
+  {
+   "box_2d": [
+    264,
+    14,
+    284,
+    26
+   ],
+   "what": "sidebar clock icon"
+  },
+  {
+   "box_2d": [
+    310,
+    14,
+    329,
+    26
+   ],
+   "what": "sidebar hexagon box icon"
+  },
+  {
+   "box_2d": [
+    354,
+    15,
+    373,
+    26
+   ],
+   "what": "sidebar bar chart icon"
+  },
+  {
+   "box_2d": [
+    398,
+    14,
+    418,
+    26
+   ],
+   "what": "sidebar gear settings icon"
+  },
+  {
+   "box_2d": [
+    22,
+    657,
+    40,
+    669
+   ],
+   "what": "magnifying glass search icon"
+  },
+  {
+   "box_2d": [
+    295,
+    178,
+    312,
+    189
+   ],
+   "what": "checked row selection checkbox"
+  },
+  {
+   "box_2d": [
+    287,
+    725,
+    322,
+    744
+   ],
+   "what": "table row action button labeled 詳細"
+  },
+  {
+   "box_2d": [
+    689,
+    779,
+    701,
+    787
+   ],
+   "what": "green timeline status dot"
+  },
+  {
+   "box_2d": [
+    818,
+    776,
+    837,
+    789
+   ],
+   "what": "blue active timeline status ring"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012487-tj0IQo16JiIivnHD0ZQM",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 16964,
+   "total_tokens": 19999,
+   "cost": 0.1317825,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1317825,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.12723
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7576,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 54.4,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

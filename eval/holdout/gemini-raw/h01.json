@@ -1,0 +1,1540 @@
+{
+ "screen_type": "customer support ticketing system",
+ "language": "en",
+ "summary_ja": "カスタマーサポートのチケット管理画面で、複数の顧客名・企業名・メールアドレス・電話番号・IPアドレス・テナントID・APIキー・Webhook署名シークレットなどの機微情報が表示されている。",
+ "regions": [
+  {
+   "box_2d": [
+    14,
+    916,
+    40,
+    932
+   ],
+   "text": "AK",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログイン中ユーザーのイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    19,
+    936,
+    35,
+    974
+   ],
+   "text": "Alex Kim",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログイン中の担当者氏名"
+  },
+  {
+   "box_2d": [
+    73,
+    331,
+    88,
+    392
+   ],
+   "text": "Updated 1m ago",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "更新時刻の相対表示"
+  },
+  {
+   "box_2d": [
+    158,
+    148,
+    173,
+    189
+   ],
+   "text": "#SG-4821",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    184,
+    148,
+    200,
+    393
+   ],
+   "text": "Webhook signature verification failing on v2.4 endpo…",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "問い合わせ件名"
+  },
+  {
+   "box_2d": [
+    210,
+    148,
+    223,
+    202
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    210,
+    211,
+    225,
+    285
+   ],
+   "text": "Northstar Logistics",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    229,
+    148,
+    243,
+    250
+   ],
+   "text": "elena.rostova@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客メールアドレス"
+  },
+  {
+   "box_2d": [
+    219,
+    360,
+    232,
+    393
+   ],
+   "text": "12m left",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チケットのSLA残り時間"
+  },
+  {
+   "box_2d": [
+    275,
+    148,
+    289,
+    189
+   ],
+   "text": "#SG-4819",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    302,
+    148,
+    318,
+    365
+   ],
+   "text": "SAML 2.0 Okta metadata XML throwing 422 error",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "問い合わせ件名"
+  },
+  {
+   "box_2d": [
+    327,
+    148,
+    342,
+    208
+   ],
+   "text": "Kenji Watanabe",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    327,
+    216,
+    342,
+    277
+   ],
+   "text": "Kuroda Systems",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    346,
+    148,
+    360,
+    239
+   ],
+   "text": "k.watanabe@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客メールアドレス"
+  },
+  {
+   "box_2d": [
+    337,
+    360,
+    350,
+    393
+   ],
+   "text": "45m left",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チケットのSLA残り時間"
+  },
+  {
+   "box_2d": [
+    393,
+    148,
+    406,
+    189
+   ],
+   "text": "#SG-4815",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    419,
+    148,
+    435,
+    376
+   ],
+   "text": "Need VAT number updated on Q1 enterprise invoice",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "問い合わせ件名"
+  },
+  {
+   "box_2d": [
+    445,
+    148,
+    458,
+    202
+   ],
+   "text": "Sarah Connor",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    445,
+    210,
+    460,
+    287
+   ],
+   "text": "Apex Manufacturing",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    463,
+    148,
+    478,
+    226
+   ],
+   "text": "billing@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客メールアドレス"
+  },
+  {
+   "box_2d": [
+    455,
+    368,
+    467,
+    393
+   ],
+   "text": "3h left",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チケットのSLA残り時間"
+  },
+  {
+   "box_2d": [
+    511,
+    148,
+    524,
+    189
+   ],
+   "text": "#SG-4812",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    536,
+    148,
+    553,
+    336
+   ],
+   "text": "Rate limit 429 on /v2/exports/csv bulk job",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "問い合わせ件名"
+  },
+  {
+   "box_2d": [
+    562,
+    148,
+    575,
+    193
+   ],
+   "text": "David Chen",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    562,
+    201,
+    575,
+    248
+   ],
+   "text": "Velox Cloud",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    581,
+    148,
+    595,
+    245
+   ],
+   "text": "david.chen@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客メールアドレス"
+  },
+  {
+   "box_2d": [
+    572,
+    368,
+    585,
+    393
+   ],
+   "text": "4h left",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チケットのSLA残り時間"
+  },
+  {
+   "box_2d": [
+    629,
+    148,
+    642,
+    189
+   ],
+   "text": "#SG-4808",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    654,
+    148,
+    670,
+    381
+   ],
+   "text": "Custom domain CNAME verification stuck at pending",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "問い合わせ件名"
+  },
+  {
+   "box_2d": [
+    680,
+    148,
+    693,
+    195
+   ],
+   "text": "Mika Tanaka",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    680,
+    203,
+    693,
+    255
+   ],
+   "text": "Sakura Retail",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    698,
+    148,
+    713,
+    232
+   ],
+   "text": "m.tanaka@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客メールアドレス"
+  },
+  {
+   "box_2d": [
+    689,
+    368,
+    702,
+    393
+   ],
+   "text": "6h left",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チケットのSLA残り時間"
+  },
+  {
+   "box_2d": [
+    746,
+    148,
+    759,
+    189
+   ],
+   "text": "#SG-4804",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    772,
+    148,
+    788,
+    365
+   ],
+   "text": "Audit log export missing IPv4 source addresses",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "問い合わせ件名"
+  },
+  {
+   "box_2d": [
+    798,
+    148,
+    811,
+    206
+   ],
+   "text": "Liam O'Connor",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    798,
+    214,
+    811,
+    273
+   ],
+   "text": "Harbor FinTech",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    816,
+    148,
+    831,
+    218
+   ],
+   "text": "ops@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客メールアドレス"
+  },
+  {
+   "box_2d": [
+    807,
+    368,
+    820,
+    393
+   ],
+   "text": "8h left",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チケットのSLA残り時間"
+  },
+  {
+   "box_2d": [
+    864,
+    148,
+    877,
+    189
+   ],
+   "text": "#SG-4799",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    889,
+    148,
+    905,
+    344
+   ],
+   "text": "Add 15 additional seats to Annual Pro plan",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "問い合わせ件名"
+  },
+  {
+   "box_2d": [
+    915,
+    148,
+    928,
+    200
+   ],
+   "text": "Claire Dubois",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客担当者氏名"
+  },
+  {
+   "box_2d": [
+    915,
+    208,
+    928,
+    267
+   ],
+   "text": "Lumiere Studio",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "顧客企業名"
+  },
+  {
+   "box_2d": [
+    934,
+    148,
+    948,
+    231
+   ],
+   "text": "claire.d@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客メールアドレス"
+  },
+  {
+   "box_2d": [
+    925,
+    369,
+    938,
+    393
+   ],
+   "text": "1d left",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "チケットのSLA残り時間"
+  },
+  {
+   "box_2d": [
+    981,
+    148,
+    994,
+    189
+   ],
+   "text": "#SG-4795",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "チケット番号"
+  },
+  {
+   "box_2d": [
+    72,
+    415,
+    86,
+    461
+   ],
+   "text": "#SG-4821",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "表示中チケットの番号"
+  },
+  {
+   "box_2d": [
+    96,
+    415,
+    114,
+    657
+   ],
+   "text": "Webhook signature verification failing on v2.4 …",
+   "class": "context",
+   "kind": "subject_line",
+   "confidence": "high",
+   "note_ja": "表示中チケットの件名"
+  },
+  {
+   "box_2d": [
+    161,
+    425,
+    193,
+    444
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "顧客のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    169,
+    449,
+    183,
+    513
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者氏名"
+  },
+  {
+   "box_2d": [
+    170,
+    577,
+    185,
+    683
+   ],
+   "text": "<elena.rostova@example.com>",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "投稿者メールアドレス"
+  },
+  {
+   "box_2d": [
+    170,
+    708,
+    185,
+    768
+   ],
+   "text": "Today, 10:14 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "メッセージ投稿日時"
+  },
+  {
+   "box_2d": [
+    209,
+    425,
+    225,
+    497
+   ],
+   "text": "Hi Support team,",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客メッセージ本文"
+  },
+  {
+   "box_2d": [
+    232,
+    425,
+    248,
+    745
+   ],
+   "text": "Since upgrading our webhook consumer to v2.4 this morning, our endpoint at",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客メッセージ本文"
+  },
+  {
+   "box_2d": [
+    256,
+    425,
+    269,
+    487
+   ],
+   "text": "198.51.100.42",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "顧客エンドポイントのIPアドレス"
+  },
+  {
+   "box_2d": [
+    255,
+    489,
+    270,
+    761
+   ],
+   "text": "is rejecting incoming events with 401 Unauthorized. The X-SG-",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客メッセージ本文"
+  },
+  {
+   "box_2d": [
+    278,
+    425,
+    293,
+    745
+   ],
+   "text": "Signature-256 header does not match our computed HMAC-SHA256 digest.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客メッセージ本文"
+  },
+  {
+   "box_2d": [
+    307,
+    434,
+    321,
+    597
+   ],
+   "text": "POST /webhooks/supportgrid HTTP/1.1",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "medium",
+   "note_ja": "顧客が共有したリクエストログ"
+  },
+  {
+   "box_2d": [
+    327,
+    434,
+    342,
+    544
+   ],
+   "text": "X-SG-Signature-256:",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "medium",
+   "note_ja": "HTTPヘッダ名"
+  },
+  {
+   "box_2d": [
+    327,
+    546,
+    342,
+    768
+   ],
+   "text": "sha256=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0",
+   "class": "secret",
+   "kind": "access_token",
+   "confidence": "medium",
+   "note_ja": "Webhook署名ハッシュ値"
+  },
+  {
+   "box_2d": [
+    394,
+    425,
+    425,
+    444
+   ],
+   "text": "MV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "社内担当者のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    403,
+    449,
+    417,
+    513
+   ],
+   "text": "Marcus Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "社内担当者氏名"
+  },
+  {
+   "box_2d": [
+    404,
+    708,
+    419,
+    768
+   ],
+   "text": "Today, 10:22 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "社内メモ投稿日時"
+  },
+  {
+   "box_2d": [
+    440,
+    425,
+    456,
+    560
+   ],
+   "text": "Checked delivery logs for tenant",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "社内メモ本文"
+  },
+  {
+   "box_2d": [
+    441,
+    561,
+    455,
+    610
+   ],
+   "text": "tnt_99481a",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "顧客テナントID"
+  },
+  {
+   "box_2d": [
+    440,
+    611,
+    456,
+    681
+   ],
+   "text": ". Signing secret",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "社内メモ本文"
+  },
+  {
+   "box_2d": [
+    464,
+    425,
+    478,
+    540
+   ],
+   "text": "whsec_k9m2p8x4q1v7n3z0",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "Webhook署名用シークレットキー"
+  },
+  {
+   "box_2d": [
+    463,
+    543,
+    479,
+    755
+   ],
+   "text": "is active. Likely Express.js JSON body-parser mutating",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "社内メモ本文"
+  },
+  {
+   "box_2d": [
+    486,
+    425,
+    502,
+    557
+   ],
+   "text": "whitespace before HMAC check.",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "社内メモ本文"
+  },
+  {
+   "box_2d": [
+    543,
+    425,
+    574,
+    444
+   ],
+   "text": "AK",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "担当エージェントのイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    551,
+    449,
+    566,
+    490
+   ],
+   "text": "Alex Kim",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "担当エージェント氏名"
+  },
+  {
+   "box_2d": [
+    552,
+    708,
+    567,
+    768
+   ],
+   "text": "Today, 10:28 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "返信投稿日時"
+  },
+  {
+   "box_2d": [
+    590,
+    425,
+    605,
+    437
+   ],
+   "text": "Hi",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信本文"
+  },
+  {
+   "box_2d": [
+    590,
+    437,
+    605,
+    461
+   ],
+   "text": "Elena",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "本文中の顧客名"
+  },
+  {
+   "box_2d": [
+    613,
+    425,
+    629,
+    597
+   ],
+   "text": "I verified your tenant logs and confirmed",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信本文"
+  },
+  {
+   "box_2d": [
+    613,
+    599,
+    627,
+    661
+   ],
+   "text": "198.51.100.42",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "許可リスト登録済みIPアドレス"
+  },
+  {
+   "box_2d": [
+    613,
+    663,
+    629,
+    767
+   ],
+   "text": "is allowlisted. In v2.4, we",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信本文"
+  },
+  {
+   "box_2d": [
+    636,
+    425,
+    652,
+    764
+   ],
+   "text": "include nested metadata objects where key ordering matters if you re-serialize",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信本文"
+  },
+  {
+   "box_2d": [
+    659,
+    425,
+    675,
+    749
+   ],
+   "text": "JSON. Please ensure your middleware verifies the signature against the raw",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信本文"
+  },
+  {
+   "box_2d": [
+    682,
+    425,
+    698,
+    664
+   ],
+   "text": "request buffer rather than JSON.stringify(req.body).",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "返信本文"
+  },
+  {
+   "box_2d": [
+    739,
+    425,
+    770,
+    444
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "顧客のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    747,
+    449,
+    761,
+    513
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "投稿者氏名"
+  },
+  {
+   "box_2d": [
+    748,
+    708,
+    763,
+    768
+   ],
+   "text": "Today, 10:41 AM",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "メッセージ投稿日時"
+  },
+  {
+   "box_2d": [
+    785,
+    425,
+    800,
+    746
+   ],
+   "text": "Thanks! Switching to express.raw({type: 'application/json'}) fixed 90% of",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "顧客メッセージ本文"
+  },
+  {
+   "box_2d": [
+    895,
+    423,
+    910,
+    435
+   ],
+   "text": "Hi",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "作成中返信本文"
+  },
+  {
+   "box_2d": [
+    895,
+    435,
+    910,
+    459
+   ],
+   "text": "Elena",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "作成中返信内の顧客名"
+  },
+  {
+   "box_2d": [
+    895,
+    459,
+    911,
+    676
+   ],
+   "text": ", I pulled the latest invoice.paid delivery attempts for",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "作成中返信本文"
+  },
+  {
+   "box_2d": [
+    896,
+    678,
+    910,
+    740
+   ],
+   "text": "198.51.100.42",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "作成中返信内のIPアドレス"
+  },
+  {
+   "box_2d": [
+    895,
+    742,
+    910,
+    759
+   ],
+   "text": "and",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "作成中返信本文"
+  },
+  {
+   "box_2d": [
+    918,
+    423,
+    931,
+    463
+   ],
+   "text": "noticed...",
+   "class": "context",
+   "kind": "message_text",
+   "confidence": "high",
+   "note_ja": "作成中返信本文"
+  },
+  {
+   "box_2d": [
+    115,
+    811,
+    156,
+    836
+   ],
+   "text": "ER",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "顧客のイニシャルアバター"
+  },
+  {
+   "box_2d": [
+    117,
+    845,
+    132,
+    909
+   ],
+   "text": "Elena Rostova",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "リクエスト者氏名"
+  },
+  {
+   "box_2d": [
+    138,
+    845,
+    153,
+    922
+   ],
+   "text": "Northstar Logistics",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "リクエスト者の所属企業名"
+  },
+  {
+   "box_2d": [
+    173,
+    865,
+    188,
+    980
+   ],
+   "text": "elena.rostova@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "リクエスト者のメールアドレス"
+  },
+  {
+   "box_2d": [
+    201,
+    906,
+    216,
+    980
+   ],
+   "text": "+1 (555) 014-8820",
+   "class": "personal",
+   "kind": "phone",
+   "confidence": "high",
+   "note_ja": "リクエスト者の電話番号"
+  },
+  {
+   "box_2d": [
+    229,
+    938,
+    245,
+    980
+   ],
+   "text": "Enterprise",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "顧客の契約プラン"
+  },
+  {
+   "box_2d": [
+    335,
+    945,
+    349,
+    980
+   ],
+   "text": "Alex Kim",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "チケット担当者氏名"
+  },
+  {
+   "box_2d": [
+    362,
+    916,
+    377,
+    980
+   ],
+   "text": "API & Webhooks",
+   "class": "system",
+   "kind": "other",
+   "confidence": "low",
+   "note_ja": "担当チーム名"
+  },
+  {
+   "box_2d": [
+    390,
+    918,
+    405,
+    980
+   ],
+   "text": "12m remaining",
+   "class": "context",
+   "kind": "time",
+   "confidence": "medium",
+   "note_ja": "SLA目標残り時間"
+  },
+  {
+   "box_2d": [
+    566,
+    930,
+    581,
+    980
+   ],
+   "text": "tnt_99481a",
+   "class": "system",
+   "kind": "customer_id",
+   "confidence": "high",
+   "note_ja": "顧客テナントID"
+  },
+  {
+   "box_2d": [
+    595,
+    912,
+    610,
+    980
+   ],
+   "text": "sg_live_8x4m...",
+   "class": "secret",
+   "kind": "api_key",
+   "confidence": "high",
+   "note_ja": "本番APIキーの一部"
+  },
+  {
+   "box_2d": [
+    623,
+    921,
+    637,
+    980
+   ],
+   "text": "198.51.100.42",
+   "class": "infra",
+   "kind": "ip_address",
+   "confidence": "high",
+   "note_ja": "最終アクセス元IPアドレス"
+  },
+  {
+   "box_2d": [
+    651,
+    935,
+    664,
+    980
+   ],
+   "text": "us-east-1",
+   "class": "infra",
+   "kind": "server_info",
+   "confidence": "medium",
+   "note_ja": "クラウドリージョン構成情報"
+  },
+  {
+   "box_2d": [
+    777,
+    812,
+    790,
+    850
+   ],
+   "text": "#SG-4790",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "関連する過去チケット番号"
+  },
+  {
+   "box_2d": [
+    777,
+    954,
+    791,
+    980
+   ],
+   "text": "2d ago",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "過去チケットの相対日時"
+  },
+  {
+   "box_2d": [
+    804,
+    812,
+    818,
+    850
+   ],
+   "text": "#SG-4612",
+   "class": "system",
+   "kind": "ticket_id",
+   "confidence": "high",
+   "note_ja": "関連する過去チケット番号"
+  },
+  {
+   "box_2d": [
+    805,
+    949,
+    819,
+    980
+   ],
+   "text": "14d ago",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "medium",
+   "note_ja": "過去チケットの相対日時"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    12,
+    13,
+    39,
+    30
+   ],
+   "what": "SupportGrid product logo icon"
+  },
+  {
+   "box_2d": [
+    18,
+    313,
+    34,
+    323
+   ],
+   "what": "Magnifying glass icon in search input"
+  },
+  {
+   "box_2d": [
+    17,
+    571,
+    36,
+    587
+   ],
+   "what": "Keyboard shortcut badge Cmd+K"
+  },
+  {
+   "box_2d": [
+    15,
+    890,
+    38,
+    903
+   ],
+   "what": "Notification bell icon with red dot"
+  },
+  {
+   "box_2d": [
+    102,
+    12,
+    117,
+    22
+   ],
+   "what": "Pulse activity icon next to My Open Tickets"
+  },
+  {
+   "box_2d": [
+    139,
+    12,
+    155,
+    22
+   ],
+   "what": "Clock icon next to Unassigned"
+  },
+  {
+   "box_2d": [
+    176,
+    12,
+    191,
+    22
+   ],
+   "what": "Warning triangle icon next to SLA At Risk"
+  },
+  {
+   "box_2d": [
+    213,
+    12,
+    229,
+    22
+   ],
+   "what": "User icon next to Pending Customer"
+  },
+  {
+   "box_2d": [
+    251,
+    13,
+    265,
+    21
+   ],
+   "what": "Checkmark icon next to Recently Solved"
+  },
+  {
+   "box_2d": [
+    859,
+    419,
+    876,
+    529
+   ],
+   "what": "Rich text editor formatting toolbar icons (B, I, </>, Link, Attach)"
+  },
+  {
+   "box_2d": [
+    77,
+    671,
+    108,
+    718
+   ],
+   "what": "Merge action button"
+  },
+  {
+   "box_2d": [
+    77,
+    722,
+    108,
+    786
+   ],
+   "what": "Mark Solved action button"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798011685-B4d7i8h0PIOLGURjbIYB",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 16412,
+   "total_tokens": 19447,
+   "cost": 0.1276425,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1276425,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.12309
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6565,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 82.9,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}

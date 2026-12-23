@@ -1,0 +1,1177 @@
+{
+ "screen_type": "payment operations dashboard",
+ "language": "en",
+ "summary_ja": "決済管理ダッシュボードの画面で、テナント企業名やアカウントID、ログインユーザーの氏名・メールアドレス、収益・保留金額、および顧客ごとの決済ID・氏名・メールアドレス・カード下4桁・決済金額・日時などの機密・個人情報が含まれています。",
+ "regions": [
+  {
+   "box_2d": [
+    24,
+    729,
+    38,
+    812
+   ],
+   "text": "Mar 18 – Apr 16, 2026",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "集計対象の日付範囲"
+  },
+  {
+   "box_2d": [
+    16,
+    864,
+    47,
+    884
+   ],
+   "text": "EV",
+   "class": "personal",
+   "kind": "avatar_initial",
+   "confidence": "high",
+   "note_ja": "ログインユーザーのイニシャル"
+  },
+  {
+   "box_2d": [
+    17,
+    890,
+    29,
+    944
+   ],
+   "text": "Elena Vance",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "ログインユーザーの氏名"
+  },
+  {
+   "box_2d": [
+    34,
+    890,
+    45,
+    982
+   ],
+   "text": "elena.vance@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "ログインユーザーのメールアドレス"
+  },
+  {
+   "box_2d": [
+    228,
+    117,
+    241,
+    141
+   ],
+   "text": "1,868",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "アカウントの取引件数"
+  },
+  {
+   "box_2d": [
+    303,
+    128,
+    318,
+    141
+   ],
+   "text": "2",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "アカウントの紛争件数"
+  },
+  {
+   "box_2d": [
+    206,
+    184,
+    229,
+    286
+   ],
+   "text": "$148,920.50",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "総取引高の金額"
+  },
+  {
+   "box_2d": [
+    242,
+    184,
+    257,
+    219
+   ],
+   "text": "+12.4%",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "前期比の売上成長率"
+  },
+  {
+   "box_2d": [
+    206,
+    390,
+    229,
+    434
+   ],
+   "text": "1,842",
+   "class": "context",
+   "kind": "other",
+   "confidence": "high",
+   "note_ja": "成功した決済件数"
+  },
+  {
+   "box_2d": [
+    242,
+    390,
+    257,
+    422
+   ],
+   "text": "98.6%",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "決済承認率"
+  },
+  {
+   "box_2d": [
+    206,
+    594,
+    229,
+    696
+   ],
+   "text": "$144,105.18",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "純収益の金額"
+  },
+  {
+   "box_2d": [
+    243,
+    616,
+    255,
+    653
+   ],
+   "text": "$4,815.32",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "決済手数料の金額"
+  },
+  {
+   "box_2d": [
+    206,
+    799,
+    229,
+    880
+   ],
+   "text": "$18,450.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "保留中ペイアウトの金額"
+  },
+  {
+   "box_2d": [
+    243,
+    845,
+    255,
+    895
+   ],
+   "text": "Apr 18, 2026",
+   "class": "context",
+   "kind": "date",
+   "confidence": "high",
+   "note_ja": "入金予定日"
+  },
+  {
+   "box_2d": [
+    304,
+    239,
+    317,
+    261
+   ],
+   "text": "1,868",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "全決済件数"
+  },
+  {
+   "box_2d": [
+    304,
+    334,
+    317,
+    356
+   ],
+   "text": "1,842",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "成功決済件数"
+  },
+  {
+   "box_2d": [
+    304,
+    414,
+    317,
+    425
+   ],
+   "text": "14",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "保留中決済件数"
+  },
+  {
+   "box_2d": [
+    304,
+    469,
+    317,
+    475
+   ],
+   "text": "8",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "失敗決済件数"
+  },
+  {
+   "box_2d": [
+    304,
+    540,
+    317,
+    546
+   ],
+   "text": "4",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "返金済み決済件数"
+  },
+  {
+   "box_2d": [
+    407,
+    211,
+    421,
+    283
+   ],
+   "text": "pay_8a9b2c1d4e",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    400,
+    336,
+    412,
+    411
+   ],
+   "text": "Marcus Holloway",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    419,
+    336,
+    431,
+    434
+   ],
+   "text": "m.holloway@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    408,
+    534,
+    419,
+    568
+   ],
+   "text": "•••• 4242",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    408,
+    630,
+    421,
+    672
+   ],
+   "text": "$1,250.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    408,
+    823,
+    421,
+    877
+   ],
+   "text": "Apr 16, 14:32",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    468,
+    211,
+    482,
+    283
+   ],
+   "text": "pay_7f3e1a9b0c",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    461,
+    336,
+    473,
+    400
+   ],
+   "text": "Yuki Takahashi",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    480,
+    336,
+    492,
+    424
+   ],
+   "text": "y.takahashi@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    469,
+    529,
+    480,
+    563
+   ],
+   "text": "•••• 8819",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    469,
+    630,
+    482,
+    664
+   ],
+   "text": "$489.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    469,
+    823,
+    482,
+    877
+   ],
+   "text": "Apr 16, 14:18",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    529,
+    211,
+    543,
+    283
+   ],
+   "text": "pay_6d2c4b8a1f",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    522,
+    336,
+    535,
+    401
+   ],
+   "text": "Sofia Lindqvist",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    541,
+    336,
+    553,
+    411
+   ],
+   "text": "sofia.l@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    530,
+    541,
+    541,
+    575
+   ],
+   "text": "•••• 1004",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    530,
+    630,
+    543,
+    672
+   ],
+   "text": "$2,940.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    530,
+    823,
+    543,
+    877
+   ],
+   "text": "Apr 16, 13:55",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    590,
+    211,
+    604,
+    283
+   ],
+   "text": "pay_5e1f9d3c7b",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    583,
+    336,
+    595,
+    405
+   ],
+   "text": "David K. Okafor",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    602,
+    336,
+    614,
+    424
+   ],
+   "text": "d.okafor@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    591,
+    534,
+    602,
+    568
+   ],
+   "text": "•••• 9102",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    591,
+    630,
+    604,
+    659
+   ],
+   "text": "$84.50",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    591,
+    823,
+    604,
+    877
+   ],
+   "text": "Apr 16, 13:41",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    651,
+    211,
+    665,
+    283
+   ],
+   "text": "pay_4c8a2e6f0d",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    644,
+    336,
+    656,
+    408
+   ],
+   "text": "Claire Beaumont",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    663,
+    336,
+    675,
+    431
+   ],
+   "text": "c.beaumont@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    652,
+    529,
+    663,
+    563
+   ],
+   "text": "•••• 3341",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    652,
+    630,
+    665,
+    664
+   ],
+   "text": "$620.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    652,
+    823,
+    665,
+    877
+   ],
+   "text": "Apr 16, 13:12",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    712,
+    211,
+    726,
+    283
+   ],
+   "text": "pay_3b7d1f5e9a",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    705,
+    336,
+    718,
+    381
+   ],
+   "text": "Kenji Sato",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    724,
+    336,
+    737,
+    419
+   ],
+   "text": "kenji.sato@example.jp",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    713,
+    531,
+    724,
+    565
+   ],
+   "text": "•••• 7720",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    713,
+    630,
+    726,
+    672
+   ],
+   "text": "$1,890.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    713,
+    823,
+    726,
+    877
+   ],
+   "text": "Apr 16, 12:49",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    773,
+    211,
+    787,
+    283
+   ],
+   "text": "pay_2a6c0e4d8f",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    766,
+    336,
+    778,
+    396
+   ],
+   "text": "Hannah Miller",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    785,
+    336,
+    797,
+    420
+   ],
+   "text": "h.miller@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    774,
+    534,
+    785,
+    568
+   ],
+   "text": "•••• 5518",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    774,
+    630,
+    787,
+    664
+   ],
+   "text": "$145.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    774,
+    823,
+    787,
+    877
+   ],
+   "text": "Apr 16, 12:15",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    834,
+    211,
+    848,
+    283
+   ],
+   "text": "pay_1f5b9d3c7e",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    827,
+    336,
+    839,
+    398
+   ],
+   "text": "Carlos Mendez",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    846,
+    336,
+    858,
+    424
+   ],
+   "text": "c.mendez@example.com",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    835,
+    536,
+    846,
+    570
+   ],
+   "text": "•••• 6011",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    835,
+    630,
+    848,
+    672
+   ],
+   "text": "$3,400.00",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    835,
+    823,
+    848,
+    877
+   ],
+   "text": "Apr 16, 11:58",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    895,
+    211,
+    909,
+    283
+   ],
+   "text": "pay_0e4a8c2b6d",
+   "class": "system",
+   "kind": "record_id",
+   "confidence": "high",
+   "note_ja": "システム固有の決済ID"
+  },
+  {
+   "box_2d": [
+    888,
+    336,
+    902,
+    381
+   ],
+   "text": "Priya Nair",
+   "class": "personal",
+   "kind": "person_name",
+   "confidence": "high",
+   "note_ja": "顧客の氏名"
+  },
+  {
+   "box_2d": [
+    907,
+    336,
+    920,
+    421
+   ],
+   "text": "priya.nair@example.org",
+   "class": "personal",
+   "kind": "email",
+   "confidence": "high",
+   "note_ja": "顧客のメールアドレス"
+  },
+  {
+   "box_2d": [
+    896,
+    534,
+    907,
+    568
+   ],
+   "text": "•••• 2294",
+   "class": "personal",
+   "kind": "credit_card",
+   "confidence": "high",
+   "note_ja": "クレジットカード下4桁"
+  },
+  {
+   "box_2d": [
+    896,
+    630,
+    909,
+    664
+   ],
+   "text": "$760.25",
+   "class": "context",
+   "kind": "money",
+   "confidence": "high",
+   "note_ja": "個人の決済金額"
+  },
+  {
+   "box_2d": [
+    896,
+    823,
+    909,
+    877
+   ],
+   "text": "Apr 16, 11:30",
+   "class": "context",
+   "kind": "datetime",
+   "confidence": "high",
+   "note_ja": "決済日時"
+  },
+  {
+   "box_2d": [
+    948,
+    250,
+    961,
+    272
+   ],
+   "text": "1,868",
+   "class": "context",
+   "kind": "other",
+   "confidence": "medium",
+   "note_ja": "取引の総件数"
+  },
+  {
+   "box_2d": [
+    951,
+    10,
+    986,
+    31
+   ],
+   "text": "AC",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "medium",
+   "note_ja": "顧客企業名のイニシャル"
+  },
+  {
+   "box_2d": [
+    956,
+    38,
+    969,
+    122
+   ],
+   "text": "Acme Commerce Ltd.",
+   "class": "system",
+   "kind": "org_name",
+   "confidence": "high",
+   "note_ja": "テナント企業名"
+  },
+  {
+   "box_2d": [
+    974,
+    38,
+    985,
+    100
+   ],
+   "text": "acct_9f8e7d6c5b",
+   "class": "system",
+   "kind": "member_id",
+   "confidence": "high",
+   "note_ja": "システム固有のアカウントID"
+  }
+ ],
+ "tricky_non_sensitive": [
+  {
+   "box_2d": [
+    18,
+    12,
+    43,
+    73
+   ],
+   "what": "VeloPay product logo and brand name"
+  },
+  {
+   "box_2d": [
+    22,
+    113,
+    41,
+    146
+   ],
+   "what": "Live environment status badge"
+  },
+  {
+   "box_2d": [
+    16,
+    173,
+    47,
+    421
+   ],
+   "what": "Search bar with placeholder text and keyboard shortcut icon"
+  },
+  {
+   "box_2d": [
+    19,
+    833,
+    42,
+    848
+   ],
+   "what": "Notification bell icon"
+  },
+  {
+   "box_2d": [
+    93,
+    799,
+    126,
+    880
+   ],
+   "what": "Export CSV action button"
+  },
+  {
+   "box_2d": [
+    93,
+    885,
+    126,
+    983
+   ],
+   "what": "Create Payment action button"
+  },
+  {
+   "box_2d": [
+    170,
+    313,
+    189,
+    357
+   ],
+   "what": "Gross Volume sparkline chart graphic"
+  },
+  {
+   "box_2d": [
+    170,
+    518,
+    189,
+    562
+   ],
+   "what": "Successful Payments sparkline chart graphic"
+  },
+  {
+   "box_2d": [
+    170,
+    724,
+    189,
+    767
+   ],
+   "what": "Net Revenue sparkline chart graphic"
+  },
+  {
+   "box_2d": [
+    171,
+    960,
+    189,
+    971
+   ],
+   "what": "Clock icon in Pending Payout card"
+  },
+  {
+   "box_2d": [
+    404,
+    500,
+    424,
+    528
+   ],
+   "what": "VISA card brand badge"
+  },
+  {
+   "box_2d": [
+    465,
+    500,
+    485,
+    524
+   ],
+   "what": "MC card brand badge"
+  },
+  {
+   "box_2d": [
+    526,
+    500,
+    546,
+    535
+   ],
+   "what": "AMEX card brand badge"
+  },
+  {
+   "box_2d": [
+    709,
+    500,
+    729,
+    526
+   ],
+   "what": "JCB card brand badge"
+  },
+  {
+   "box_2d": [
+    831,
+    500,
+    851,
+    530
+   ],
+   "what": "DISC card brand badge"
+  }
+ ],
+ "_meta": {
+  "model": "google/gemini-4-hydrogen",
+  "generation_id": "gen-1798012030-YVPLiyHKqPh4ps8l3rlw",
+  "usage": {
+   "prompt_tokens": 3035,
+   "completion_tokens": 12112,
+   "total_tokens": 15147,
+   "cost": 0.0953925,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0953925,
+    "upstream_inference_prompt_cost": 0.0045525,
+    "upstream_inference_completions_cost": 0.09084
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6282,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "seconds": 65.1,
+  "input_size": [
+   1440,
+   900
+  ]
+ }
+}
