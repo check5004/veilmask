@@ -142,20 +142,29 @@ impl<'a> Analyzer<'a> {
         let mut forced_rects: Vec<Rect> = Vec::new();
         for d in &self.prev_dets {
             let candidates = std::iter::once((0, 0)).chain(shifts.iter().copied());
-            let moved = candidates
+            // Every move that fits is kept, not only the first: where rows
+            // look alike (the same address on each line of a list), staying
+            // put fits as well as the real scroll does, and keeping only
+            // that would leave the moved text bare.
+            let mut moved: Vec<Rect> = candidates
                 .clone()
                 .map(|s| (s, d.rect.translate(s.0, s.1)))
-                .find(|&(s, r)| motion::region_matches(&prev, frame, r, s, 0.02));
-            match moved {
-                Some((_, r)) => {
-                    if r.clip(w, h).is_some() {
-                        carried.push(Detection {
-                            rect: r,
-                            ..d.clone()
-                        });
+                .filter(|&(s, r)| motion::region_matches(&prev, frame, r, s, 0.02))
+                .map(|(_, r)| r)
+                .collect();
+            moved.dedup();
+            match moved.is_empty() {
+                false => {
+                    for r in moved {
+                        if r.clip(w, h).is_some() {
+                            carried.push(Detection {
+                                rect: r,
+                                ..d.clone()
+                            });
+                        }
                     }
                 }
-                None => {
+                true => {
                     for s in candidates {
                         let r = d.rect.translate(s.0, s.1);
                         if let Some(c) = r.clip(w, h) {
@@ -170,6 +179,10 @@ impl<'a> Analyzer<'a> {
                 }
             }
         }
+
+        // Two detections can land on the same spot now; without this a list
+        // of look-alike rows would double its boxes on every frame.
+        dedup(&mut carried);
 
         self.since_full += 1;
         let refresh = self.opt.refresh_every > 0 && self.since_full >= self.opt.refresh_every;
