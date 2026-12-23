@@ -187,7 +187,14 @@ fn detect_wrapped(scanner: &Scanner, lines: &[OcrLine]) -> Vec<TextDetection> {
         for f in scanner.scan(&joined) {
             // Catch-all rules would match words glued across the join
             // ("70ms" + "log" = "70mslog"): only specific rules count here.
-            if f.start < cut && f.end > cut && !f.fallback {
+            // A wrapped value continues without a break: a finding that runs
+            // on past a space in the lower line ("KEY=… 2026-12-23 10:18 INFO")
+            // only glued two unrelated lines together.
+            if f.start < cut
+                && f.end > cut
+                && !f.fallback
+                && !joined[cut..f.end].chars().any(char::is_whitespace)
+            {
                 let ra = span_rect(a, f.start, cut);
                 let rb = span_rect(b, 0, f.end - cut);
                 for (rect, line_h) in [(ra, a.bbox.h), (rb, b.bbox.h)] {
@@ -311,5 +318,33 @@ mod tests {
         assert!(d.iter().any(|x| x.rect.y < 20), "{d:?}");
         assert!(d.iter().any(|x| x.rect.y > 20), "{d:?}");
         assert!(d.iter().all(|x| x.class == Class::Secret));
+    }
+
+    #[test]
+    fn wrap_join_does_not_spill_into_next_line() {
+        // Every value is made up.
+        let e = Engine::builtin();
+        let p = e.profile("screen_share").unwrap();
+        let s = e.scanner(p);
+        let lines = vec![
+            OcrLine {
+                text: "AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE".into(),
+                bbox: Rect::new(10, 10, 380, 20),
+                char_boxes: None,
+                confidence: 1.0,
+            },
+            OcrLine {
+                text: "2026-12-23 10:18:12 INFO request ok".into(),
+                bbox: Rect::new(10, 32, 350, 20),
+                char_boxes: None,
+                confidence: 1.0,
+            },
+        ];
+        let d = detect_in_lines(&s, &lines, MapOptions::default());
+        // The second line may only be masked where its own rules say so
+        // (the date and time), never from the start up to "INFO request".
+        for x in d.iter().filter(|x| x.rect.y > 20) {
+            assert!(x.class != Class::Secret, "{d:?}");
+        }
     }
 }
