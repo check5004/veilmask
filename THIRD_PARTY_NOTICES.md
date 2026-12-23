@@ -18,16 +18,24 @@ Release archives also contain the following third-party components.
 
 veilmask never downloads models at run time.
 
-## FFmpeg — LGPL-2.1-or-later (Windows and Linux archives)
+## FFmpeg — LGPL-2.1-or-later
 
-The `ffmpeg` executable is an unmodified **LGPL** build from
+veilmask starts `ffmpeg` as a separate program; it does not link to FFmpeg
+libraries. Each archive's `ffmpeg` is an LGPL build without GPL or non-free
+parts. You may replace it with any other FFmpeg build. The FFmpeg license
+text is in `FFMPEG-LICENSE.txt`.
+
+**Windows and Linux:** the `ffmpeg` executable is an unmodified **LGPL** build from
 https://github.com/BtbN/FFmpeg-Builds. It is a separate program that veilmask
-starts as a subprocess; veilmask does not link to FFmpeg libraries.
-Source code: https://github.com/FFmpeg/FFmpeg — build scripts:
-https://github.com/BtbN/FFmpeg-Builds. You may replace it with any other
-FFmpeg build. The FFmpeg license text is in `FFMPEG-LICENSE.txt`.
+starts as a subprocess. Source code: https://github.com/FFmpeg/FFmpeg —
+build scripts: https://github.com/BtbN/FFmpeg-Builds.
 
-The macOS archive does not include FFmpeg (install it with `brew install ffmpeg`).
+**macOS:** `veilmask.app/Contents/MacOS/ffmpeg` is FFmpeg built unmodified
+from the official source release by `scripts/build-ffmpeg-macos.sh`
+(no `--enable-gpl`, no `--enable-nonfree`, no external libraries; H.264 is
+encoded with Apple's VideoToolbox). The exact source archive is attached to
+each release as `ffmpeg-<version>-source.tar.xz`; version, checksum and
+configure options are in `FFMPEG-SOURCE.txt`.
 
 ## ONNX Runtime — MIT
 
