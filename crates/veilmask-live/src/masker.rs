@@ -222,15 +222,32 @@ impl LiveMasker {
         let tiles = motion::change_map(&prev.frame, &frame, &shifts, MIN_CHANGED_PX).dirty_tiles;
         // All places where the content of `r` stands now. There can be more
         // than one: a line that scrolls into view may look exactly like one
-        // that is already there.
+        // that is already there. A match says little if only a small part of
+        // `r` was compared, because it was or is mostly outside the picture:
+        // blank paper is alike everywhere, and so is the edge of the next
+        // line. So `r` must have been visible, and places where it is not
+        // count only if there are no others (it is leaving the picture).
+        let mostly = |r: Rect| r.clip(w, h).is_some_and(|c| c.area() * 3 >= r.area() * 2);
         let stands = |r: Rect, max_bad: f32| -> Vec<Shift> {
-            places()
+            if !mostly(r) {
+                return Vec::new();
+            }
+            let mut at: Vec<Shift> = places()
                 .filter(|&s| {
                     let moved = r.translate(s.0, s.1);
-                    moved.clip(w, h).is_some_and(|c| !is_flat(&frame, c))
+                    let source = whole.translate(s.0, s.1);
+                    moved
+                        .clip(w, h)
+                        .and_then(|c| c.intersect(&source))
+                        .is_some_and(|c| !is_flat(&frame, c))
                         && motion::region_matches(&prev.frame, &frame, moved, s, max_bad)
                 })
-                .collect()
+                .collect();
+            let inside = |s: &Shift| mostly(r.translate(s.0, s.1));
+            if at.iter().any(inside) {
+                at.retain(inside);
+            }
+            at
         };
         // Lines whose pixels are unchanged keep their text.
         let mut lines: Vec<OcrLine> = Vec::with_capacity(prev.lines.len());
@@ -410,7 +427,14 @@ impl LiveMasker {
     ) -> MaskedFrame {
         self.stale = false;
         next.detections = ocr::detect_in_lines(&self.scanner, &next.lines, self.opt.map);
-        next.detections.extend(carried);
+        // The new mask of the same text replaces the old one. Merging them
+        // would make masks grow with every small difference.
+        let fresh = next.detections.len();
+        for d in carried {
+            if !next.detections[..fresh].iter().any(|f| replaces(f, &d)) {
+                next.detections.push(d);
+            }
+        }
         dedup(&mut next.detections);
         self.publish(next, unsure, pass)
     }
@@ -547,6 +571,18 @@ fn spread(img: &RgbImage, known: &[OcrLine], dirty: &mut Vec<Rect>) {
 fn same_place(a: &Rect, b: &Rect) -> bool {
     let common = a.intersect(b).map_or(0, |i| i.area());
     common * 10 >= a.area().max(b.area()) * 7
+}
+
+/// Whether `new` hides the text that `old` was for: it is on the same line and
+/// leaves out nothing at the sides but some of the margin.
+fn replaces(new: &Detection, old: &Detection) -> bool {
+    let (n, o) = (new.rect, old.rect);
+    let side = (n.h.min(o.h) / 6) as i32;
+    let rows = n.bottom().min(o.bottom()) - n.y.max(o.y);
+    new.class.severity() <= old.class.severity()
+        && n.x <= o.x + side
+        && n.right() >= o.right() - side
+        && rows * 5 >= n.h.min(o.h) as i32 * 4
 }
 
 /// Whether `r` shows (almost) a single colour, so there is no text in it.
@@ -702,6 +738,47 @@ mod tests {
                 }
                 let out = m.process(&ocr, img, &[]).unwrap();
                 assert!(!shows_key(&out.image), "step {step} scroll {scroll}");
+            }
+        }
+    }
+
+    #[test]
+    fn masks_do_not_spread_to_other_lines_while_scrolling() {
+        for step in [7, 12, 31] {
+            let ocr = ToyOcr::default();
+            let mut m = masker("log_analysis");
+            // Masks reach into the next lines, which all look the same.
+            m.opt.map = MapOptions::default().with_padding_percent(80);
+            let mut now = Instant::now();
+            let down = (0..12).map(|i| i * step);
+            for scroll in down.clone().chain(down.rev()) {
+                let mut img = page(600, 200);
+                let mut plain = Vec::new();
+                for i in 0..24 {
+                    let y = 5 + i * 24 - scroll;
+                    let text = if i % 9 == 4 { KEY } else { "request ok" };
+                    write(&mut img, 20, y, text);
+                    // Lines at the edge may be cut off.
+                    if ![3, 4, 5].contains(&(i % 9)) && y >= 3 && y + H as i32 <= 197 {
+                        plain.push(y);
+                    }
+                }
+                now += Duration::from_millis(300);
+                if let Some(out) = m.process_at(&ocr, img.clone(), &[], now) {
+                    assert!(!shows_key(&out.image), "step {step} scroll {scroll}");
+                }
+                // Once it stands still, nothing but the secrets is covered.
+                now += Duration::from_secs(4);
+                m.redraw();
+                let out = m.process_at(&ocr, img, &[], now).unwrap();
+                let seen = ToyOcr::default().locate(&out.image).unwrap();
+                for y in plain {
+                    let whole = |l: &OcrLine| l.bbox.y == y && l.bbox.h == H;
+                    assert!(
+                        seen.iter().any(whole),
+                        "step {step} scroll {scroll} line {y}"
+                    );
+                }
             }
         }
     }
