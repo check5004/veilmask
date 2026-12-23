@@ -48,6 +48,11 @@ pub struct Profile {
     pub text_style: TextStyle,
     #[serde(default)]
     pub image_style: ImageStyle,
+    /// Mask every piece of text the OCR finds, whatever it says. The safest
+    /// choice for screens full of names and messages that no rule can tell
+    /// apart from ordinary words.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub mask_all_text: bool,
 }
 
 impl Profile {
@@ -56,7 +61,9 @@ impl Profile {
         if self.disable_rules.contains(rule.id.as_ref()) {
             return false;
         }
-        if self.enable_rules.contains(rule.id.as_ref()) {
+        if self.enable_rules.contains(rule.id.as_ref())
+            || rule.id.as_ref() == crate::engine::AlwaysMask::RULE_ID
+        {
             return true;
         }
         rule.default_enabled && self.classes.contains(&rule.class)
@@ -82,6 +89,7 @@ impl Profile {
             disable_rules: BTreeSet::new(),
             text_style: TextStyle::Label,
             image_style: ImageStyle::Solid,
+            mask_all_text: false,
         }
     }
 }

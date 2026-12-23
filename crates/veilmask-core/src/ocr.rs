@@ -5,6 +5,7 @@
 
 use crate::class::Class;
 use crate::geometry::Rect;
+use crate::layout::{self, LineHit};
 use crate::text::Scanner;
 use image::RgbImage;
 use std::sync::Arc;
@@ -54,6 +55,10 @@ pub struct MapOptions {
     /// Also scan pairs of adjacent lines joined together, to catch secrets
     /// that wrap onto the next line.
     pub join_adjacent_lines: bool,
+    /// Run the layout heuristics (form labels, address blocks, columns, …).
+    /// Off when checking an already masked output, where labels whose values
+    /// are hidden would otherwise point at other text.
+    pub layout: bool,
 }
 
 impl Default for MapOptions {
@@ -62,24 +67,49 @@ impl Default for MapOptions {
             pad_ratio: 0.25,
             min_pad: 3,
             join_adjacent_lines: true,
+            layout: true,
         }
     }
 }
 
 /// Scan OCR lines and return the pixel regions to mask.
+///
+/// Rules run on each line; layout heuristics (form labels, address blocks,
+/// table columns, repeated names) then add what the rules alone miss.
 pub fn detect_in_lines(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<Detection> {
-    let mut out = Vec::new();
-    for line in lines {
+    let mut hits = Vec::new();
+    for (i, line) in lines.iter().enumerate() {
         for f in scanner.scan(&line.text) {
-            let rect = span_rect(line, f.start, f.end);
-            out.push(Detection {
-                rect: pad(rect, line.bbox.h, opt),
+            hits.push(LineHit {
+                line: i,
+                start: f.start,
+                end: f.end,
                 class: f.class,
                 rule_id: f.rule_id,
                 rule_name: f.rule_name,
             });
         }
     }
+    let extra = layout::layout_hits(scanner, lines, &hits, opt.layout);
+    let mut out: Vec<Detection> = hits
+        .into_iter()
+        .chain(extra)
+        .filter(|x| x.end > x.start || lines[x.line].text.is_empty())
+        .map(|x| {
+            let line = &lines[x.line];
+            let rect = if line.text.is_empty() {
+                line.bbox
+            } else {
+                span_rect(line, x.start, x.end)
+            };
+            Detection {
+                rect: pad(rect, line.bbox.h, opt),
+                class: x.class,
+                rule_id: x.rule_id,
+                rule_name: x.rule_name,
+            }
+        })
+        .collect();
     if opt.join_adjacent_lines {
         out.extend(detect_wrapped(scanner, lines, opt));
     }
@@ -103,7 +133,9 @@ fn detect_wrapped(scanner: &Scanner, lines: &[OcrLine], opt: MapOptions) -> Vec<
         let joined = format!("{}{}", a.text, b.text);
         let cut = a.text.len();
         for f in scanner.scan(&joined) {
-            if f.start < cut && f.end > cut {
+            // Catch-all rules would match words glued across the join
+            // ("70ms" + "log" = "70mslog"): only specific rules count here.
+            if f.start < cut && f.end > cut && !f.fallback {
                 let ra = span_rect(a, f.start, cut);
                 let rb = span_rect(b, 0, f.end - cut);
                 for (r, h) in [(ra, a.bbox.h), (rb, b.bbox.h)] {

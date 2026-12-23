@@ -106,6 +106,8 @@ pub struct VideoItem {
     pub texture: Option<egui::TextureHandle>,
     pub manual: Vec<ManualMask>,
     pub report: Option<VideoReport>,
+    /// Result of the last check-only run on this video.
+    pub checked: Option<VideoReport>,
     pub output: Option<PathBuf>,
     pub error: Option<String>,
 }

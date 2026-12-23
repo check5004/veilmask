@@ -6,7 +6,10 @@
 #   Linux:   ~/.config/veilmask/config.toml
 #
 # Rules with the same id as a built-in rule replace it.
-# class = "secret" | "personal" | "system" | "infra"
+# class = "secret" | "personal" | "system" | "infra" | "context"
+#
+# Words to always hide (your own name, address, ...) are easier to keep in
+# always_mask.txt in the same folder, one per line (also editable in the app).
 
 # Example: member IDs of your own system (M + 8 digits).
 [[rules]]

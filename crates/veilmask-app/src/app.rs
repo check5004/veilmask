@@ -1,5 +1,6 @@
 //! Main window.
 
+use crate::history::{History, Snapshot};
 use crate::items::{Content, ImageItem, ImageMask, Item, Kind, TextItem, VideoItem, kind_of};
 use crate::tasks::{self, TaskResult, Tasks, VideoRun};
 use egui::{Color32, Pos2, Sense, Stroke, StrokeKind, Vec2};
@@ -9,7 +10,7 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use veilmask_core::imaging::{self, MaskOp};
 use veilmask_core::spec::Capabilities;
-use veilmask_core::{Class, Engine, ImageStyle, Profile, Rect, TextStyle, UserConfig};
+use veilmask_core::{AlwaysMask, Class, Engine, ImageStyle, Profile, Rect, TextStyle, UserConfig};
 use veilmask_ocr::PaddleOcr;
 use veilmask_video::{ManualMask, Stage, VideoOptions, ffmpeg};
 
@@ -39,6 +40,12 @@ pub struct App {
     preview_masked: bool,
     manual_class: Class,
     status: String,
+    history: History,
+    /// Set by Ctrl+S / Ctrl+C and consumed by the current editor.
+    shortcut_save: bool,
+    shortcut_copy: bool,
+    /// Editable contents of the always-mask word list.
+    always_mask_text: String,
 }
 
 impl App {
@@ -55,10 +62,14 @@ impl App {
         let tasks = Tasks::new();
         tasks.load_ocr(cc.egui_ctx.clone());
         let caps = Capabilities::detect();
-        let mut video_options = VideoOptions::default();
-        // Weak machines: OCR whole frames less often and verify every 2nd frame.
+        let mut video_options = VideoOptions {
+            // OCR every 2nd frame; the verification pass checks every frame.
+            analyze_every: 2,
+            ..Default::default()
+        };
+        // Weak machines: OCR every 4th frame.
         if caps.tier == veilmask_core::spec::Tier::Low {
-            video_options.verify_step = 2;
+            video_options.analyze_every = 4;
         }
         let mut app = App {
             engine,
@@ -79,6 +90,12 @@ impl App {
             preview_masked: false,
             manual_class: Class::Secret,
             status: "ファイルをドロップするか、Ctrl+V で貼り付けてください".into(),
+            history: History::default(),
+            shortcut_save: false,
+            shortcut_copy: false,
+            always_mask_text: AlwaysMask::default_path()
+                .and_then(|p| std::fs::read_to_string(p).ok())
+                .unwrap_or_default(),
         };
         // Files given on the command line (also "Open with" from the OS).
         for arg in std::env::args_os().skip(1) {
@@ -118,6 +135,7 @@ impl App {
             t.refresh(&self.engine, &self.profile);
         }
         self.items.push(item);
+        self.history.rebase();
         let idx = self.items.len() - 1;
         self.select(idx);
         if self.items[idx].kind() == Kind::Image {
@@ -158,6 +176,7 @@ impl App {
                             texture: None,
                             manual: Vec::new(),
                             report: None,
+                            checked: None,
                             output: None,
                             error: None,
                         };
@@ -183,6 +202,89 @@ impl App {
                 },
                 Err(e) => self.status = format!("{name}: {e}"),
             },
+        }
+    }
+
+    fn undo(&mut self) {
+        if let Some(s) = self.history.undo() {
+            self.restore(s);
+            self.status = "元に戻しました".into();
+        }
+    }
+
+    fn redo(&mut self) {
+        if let Some(s) = self.history.redo() {
+            self.restore(s);
+            self.status = "やり直しました".into();
+        }
+    }
+
+    fn restore(&mut self, s: Snapshot) {
+        s.apply(&mut self.profile, &mut self.items);
+        for item in &mut self.items {
+            if let Content::Text(t) = &mut item.content {
+                t.refresh(&self.engine, &self.profile);
+            }
+        }
+        self.selected_mask = None;
+        self.drag_start = None;
+    }
+
+    /// Keyboard shortcuts. Ctrl is Cmd on macOS.
+    /// While a text field has focus, Ctrl+Z / Ctrl+C / Delete belong to the
+    /// text field (it has its own undo), so only Ctrl+S / Ctrl+O apply.
+    fn handle_shortcuts(&mut self, ctx: &egui::Context) {
+        use egui::{Key, KeyboardShortcut, Modifiers};
+        let sc = |m: Modifiers, k: Key| KeyboardShortcut::new(m, k);
+        let text_focused = ctx.memory(|m| m.focused().is_some());
+        let (open, save) = ctx.input_mut(|i| {
+            (
+                i.consume_shortcut(&sc(Modifiers::COMMAND, Key::O)),
+                i.consume_shortcut(&sc(Modifiers::COMMAND, Key::S)),
+            )
+        });
+        if open && let Some(files) = rfd::FileDialog::new().pick_files() {
+            for f in files {
+                self.add_path(ctx, &f);
+            }
+        }
+        if save {
+            self.shortcut_save = true;
+        }
+        if text_focused {
+            return;
+        }
+        let (redo, undo, copy, escape, next, prev) = ctx.input_mut(|i| {
+            // Redo first: Ctrl+Z would also match Ctrl+Shift+Z.
+            let redo = i.consume_shortcut(&sc(Modifiers::COMMAND | Modifiers::SHIFT, Key::Z))
+                || i.consume_shortcut(&sc(Modifiers::COMMAND, Key::Y));
+            let undo = i.consume_shortcut(&sc(Modifiers::COMMAND, Key::Z));
+            let copy = i.consume_shortcut(&sc(Modifiers::COMMAND, Key::C));
+            let escape = i.key_pressed(Key::Escape);
+            let next = i.consume_shortcut(&sc(Modifiers::COMMAND, Key::ArrowDown));
+            let prev = i.consume_shortcut(&sc(Modifiers::COMMAND, Key::ArrowUp));
+            (redo, undo, copy, escape, next, prev)
+        });
+        if redo {
+            self.redo();
+        } else if undo {
+            self.undo();
+        }
+        if copy {
+            self.shortcut_copy = true;
+        }
+        if escape {
+            self.selected_mask = None;
+            self.drag_start = None;
+        }
+        if !self.items.is_empty() {
+            let n = self.items.len();
+            let cur = self.selected.unwrap_or(0).min(n - 1);
+            if next {
+                self.select((cur + 1).min(n - 1));
+            } else if prev {
+                self.select(cur.saturating_sub(1));
+            }
         }
     }
 
@@ -301,6 +403,7 @@ impl App {
                             Ok(l) => {
                                 im.lines = Some(l);
                                 im.rescan(engine, profile);
+                                self.history.rebase();
                                 let n = im.masks.iter().filter(|m| m.auto).count();
                                 self.status =
                                     format!("{}: {} 箇所を自動検出しました", item.name, n);
@@ -312,6 +415,7 @@ impl App {
                 TaskResult::VideoDone {
                     item_id,
                     output,
+                    check_only,
                     result,
                 } => {
                     self.video_run = None;
@@ -319,9 +423,22 @@ impl App {
                         && let Content::Video(v) = &mut item.content
                     {
                         match result {
+                            Ok(rep) if check_only => {
+                                self.status = if rep.leaks_found.is_empty() {
+                                    format!("{}: 検証OK", item.name)
+                                } else {
+                                    format!(
+                                        "{}: {} フレームで隠すべき文字が見えています",
+                                        item.name,
+                                        rep.leaks_found.len()
+                                    )
+                                };
+                                v.checked = Some(*rep);
+                                v.error = None;
+                            }
                             Ok(rep) => {
                                 self.status = format!("動画を書き出しました: {}", output.display());
-                                v.report = Some(rep);
+                                v.report = Some(*rep);
                                 v.output = Some(output);
                                 v.error = None;
                             }
@@ -360,6 +477,21 @@ impl App {
 
     fn top_bar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal_wrapped(|ui| {
+            if ui
+                .add_enabled(self.history.can_undo(), egui::Button::new("↶"))
+                .on_hover_text("元に戻す (Ctrl+Z)")
+                .clicked()
+            {
+                self.undo();
+            }
+            if ui
+                .add_enabled(self.history.can_redo(), egui::Button::new("↷"))
+                .on_hover_text("やり直す (Ctrl+Y / Ctrl+Shift+Z)")
+                .clicked()
+            {
+                self.redo();
+            }
+            ui.separator();
             ui.strong("プロファイル");
             let mut changed = false;
             let current = self.profile.id.clone();
@@ -399,6 +531,16 @@ impl App {
                     changed = true;
                 }
             }
+            changed |= ui
+                .checkbox(
+                    &mut self.profile.mask_all_text,
+                    egui::RichText::new("すべての文字を隠す").strong(),
+                )
+                .on_hover_text(
+                    "OCR で見つかった文字をすべて隠します。チャットやメール一覧のように、\n\
+                     名前やメッセージをルールでは見分けられない画面向けです。",
+                )
+                .changed();
             ui.separator();
             egui::ComboBox::from_id_salt("text_style")
                 .selected_text(match self.profile.text_style {
@@ -478,6 +620,19 @@ impl App {
                             }
                         }
                     });
+                ui.separator();
+                ui.label(egui::RichText::new("常に隠す語句").strong())
+                    .on_hover_text("自分や家族の名前・ふりがな・住所・会社名など。どのプロファイルでも必ず隠します。");
+                ui.small("1行に1つ (自分の名前・フリガナ・住所・会社名など)");
+                ui.add(
+                    egui::TextEdit::multiline(&mut self.always_mask_text)
+                        .desired_rows(4)
+                        .hint_text("山田 太郎\nヤマダ タロウ\n○○市△△町"),
+                );
+                if ui.button("保存して反映").clicked() {
+                    self.save_always_mask();
+                }
+                ui.separator();
                 if let Some(p) = &self.config_path {
                     ui.small(format!(
                         "独自ルール (会員IDなど) は設定ファイルに追加できます:\n{}",
@@ -494,6 +649,19 @@ impl App {
         if changed {
             self.profile_changed();
         }
+    }
+
+    fn save_always_mask(&mut self) {
+        let words = AlwaysMask::parse(&self.always_mask_text);
+        if let Some(path) = AlwaysMask::default_path()
+            && let Err(e) = AlwaysMask::save(&path, &self.always_mask_text)
+        {
+            self.config_error = Some(format!("保存できませんでした: {e}"));
+            return;
+        }
+        self.engine.set_always_mask(&words);
+        self.status = format!("常に隠す語句を {} 件反映しました", words.len());
+        self.profile_changed();
     }
 
     fn reload_config(&mut self) {
@@ -560,6 +728,7 @@ impl App {
             } else {
                 self.items.remove(i);
                 self.selected = None;
+                self.history.rebase();
             }
         }
     }
@@ -610,6 +779,8 @@ impl App {
     }
 
     fn text_editor(&mut self, ui: &mut egui::Ui, idx: usize) {
+        let sc_save = std::mem::take(&mut self.shortcut_save);
+        let sc_copy = std::mem::take(&mut self.shortcut_copy);
         let item = &mut self.items[idx];
         let out_name = item.default_output("txt");
         let Content::Text(t) = &mut item.content else {
@@ -618,11 +789,11 @@ impl App {
         let mut changed = false;
         ui.horizontal(|ui| {
             ui.label(format!("{} 件検出", t.findings.len()));
-            if ui.button("マスク後をコピー").clicked() {
+            if ui.button("マスク後をコピー").clicked() || sc_copy {
                 ui.ctx().copy_text(t.masked.clone());
                 self.status = "マスク後のテキストをコピーしました".into();
             }
-            if ui.button("保存…").clicked()
+            if (ui.button("保存…").clicked() || sc_save)
                 && let Some(p) = rfd::FileDialog::new().set_file_name(&out_name).save_file()
             {
                 self.status = match std::fs::write(&p, &t.masked) {
@@ -713,7 +884,9 @@ impl App {
             save = ui.button("保存 (メタデータ除去)…").clicked();
             copy = ui.button("コピー").clicked();
         });
-        ui.small("ドラッグで手動マスクを追加 / クリックで選択 / Delete キーで削除 / 右クリックで有効・無効を切替");
+        ui.small("ドラッグで手動マスクを追加 / クリックで選択 / Delete で削除 / 右クリックで有効・無効 / Ctrl+Z 元に戻す / Ctrl+Y やり直す / Ctrl+S 保存 / Ctrl+C コピー");
+        save |= std::mem::take(&mut self.shortcut_save);
+        copy |= std::mem::take(&mut self.shortcut_copy);
         if redetect {
             self.detect_image(&ctx, idx);
         }
@@ -872,6 +1045,7 @@ impl App {
 
     fn video_editor(&mut self, ui: &mut egui::Ui, idx: usize) {
         let ctx = ui.ctx().clone();
+        let sc_save = std::mem::take(&mut self.shortcut_save);
         let ffmpeg = self.ffmpeg.clone();
         let running_here = self
             .video_run
@@ -897,14 +1071,37 @@ impl App {
 
         // Options.
         let mut start = false;
+        let mut check = false;
         ui.horizontal_wrapped(|ui| {
             ui.add_enabled_ui(!running_here, |ui| {
                 ui.checkbox(&mut self.video_options.auto_detect, "OCR で自動検出");
-                ui.checkbox(
-                    &mut self.video_options.analyzer.full_ocr_on_change,
-                    "厳密モード (変化したら毎回全体を OCR)",
-                );
-                ui.checkbox(&mut self.video_options.verify, "書き出し後に再検証");
+                egui::ComboBox::from_id_salt("video_speed")
+                    .selected_text(speed_label(&self.video_options))
+                    .show_ui(ui, |ui| {
+                        for (every, full, label) in SPEEDS {
+                            if ui
+                                .selectable_label(speed_label(&self.video_options) == label, label)
+                                .clicked()
+                            {
+                                self.video_options.analyze_every = every;
+                                self.video_options.analyzer.full_ocr_on_change = full;
+                                // The most careful setting also checks the
+                                // encoded file, every frame fully.
+                                self.video_options.verify_output_file = full;
+                                self.video_options.verify_step = if full { 1 } else { 4 };
+                            }
+                        }
+                    })
+                    .response
+                    .on_hover_text(
+                        "数フレームおきに解析すると速くなります。間のフレームは前後のマスクを\n\
+                         引き継いで広めに隠し、書き出し後の再検証で全フレームを確認します。",
+                    );
+                ui.checkbox(&mut self.video_options.verify, "書き出し後に再検証")
+                    .on_hover_text(
+                        "切ると速く書き出せます。あとで書き出した動画を追加して\n\
+                         「検証だけ実行」すれば、剥がれがないか確認できます。",
+                    );
                 ui.checkbox(&mut self.video_options.keep_audio, "音声を残す");
                 ui.add(
                     egui::DragValue::new(&mut self.video_options.temporal_pad)
@@ -917,6 +1114,18 @@ impl App {
                 .add_enabled(
                     !any_running && ffmpeg.is_some(),
                     egui::Button::new("▶ 書き出し…"),
+                )
+                .on_hover_text("Ctrl+S")
+                .clicked()
+                || (sc_save && !any_running && ffmpeg.is_some());
+            check = ui
+                .add_enabled(
+                    !any_running && ffmpeg.is_some(),
+                    egui::Button::new("🔍 検証だけ実行"),
+                )
+                .on_hover_text(
+                    "この動画 (書き出し済みのものなど) を書き換えずに調べて、\n\
+                     隠すべき文字が見えているフレームを一覧にします。",
                 )
                 .clicked();
         });
@@ -946,6 +1155,33 @@ impl App {
                     run.cancel.store(true, Ordering::Relaxed);
                 }
             });
+        }
+        if let Some(rep) = &v.checked {
+            if rep.leaks_found.is_empty() {
+                ui.colored_label(
+                    Color32::from_rgb(42, 157, 143),
+                    format!(
+                        "検証OK: {} フレームに隠すべき文字は見つかりませんでした",
+                        rep.frames
+                    ),
+                );
+            } else {
+                ui.colored_label(
+                    Color32::RED,
+                    format!(
+                        "要確認: {} フレームで隠すべき文字が見えています。クリックでそのフレームへ移動:",
+                        rep.leaks_found.len()
+                    ),
+                );
+                ui.horizontal_wrapped(|ui| {
+                    for &f in rep.leaks_found.iter().take(200) {
+                        let t = f as f64 / rep.fps.max(1.0);
+                        if ui.small_button(format!("{t:.2}s")).clicked() {
+                            v.frame = f;
+                        }
+                    }
+                });
+            }
         }
         if let Some(rep) = &v.report {
             let fixed = rep.leak_frames_fixed.len();
@@ -1077,6 +1313,32 @@ impl App {
             }
         }
 
+        if check && let Some(ff) = ffmpeg.clone() {
+            if self.ocr().is_none() {
+                self.status = "OCR モデルが読み込まれていないため検証できません".into();
+                return;
+            }
+            let Content::Video(v) = &self.items[idx].content else {
+                return;
+            };
+            let mut options = self.video_options.clone();
+            options.check_only = true;
+            let run = tasks::start_video(
+                &self.tasks,
+                ctx.clone(),
+                item_id,
+                v.path.clone(),
+                v.path.clone(),
+                ff,
+                self.profile.clone(),
+                self.engine.scanner(&self.profile),
+                self.ocr(),
+                Vec::new(),
+                options,
+            );
+            self.video_run = Some(run);
+            return;
+        }
         if start
             && let Some(ff) = ffmpeg
             && let Some(out) = rfd::FileDialog::new()
@@ -1110,10 +1372,27 @@ impl App {
     }
 }
 
+/// Analysis speed presets: (analyze every N frames, full OCR on change, label).
+const SPEEDS: [(u32, bool, &str); 4] = [
+    (1, true, "解析: 最も確実 (変化のたびに全体を読む)"),
+    (1, false, "解析: 確実 (全フレーム)"),
+    (2, false, "解析: 標準 (2フレームおき)"),
+    (4, false, "解析: 速い (4フレームおき)"),
+];
+
+fn speed_label(o: &VideoOptions) -> &'static str {
+    SPEEDS
+        .iter()
+        .find(|(e, f, _)| *e == o.analyze_every.max(1) && *f == o.analyzer.full_ocr_on_change)
+        .map(|(_, _, l)| *l)
+        .unwrap_or("解析: カスタム")
+}
+
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.poll_tasks(&ctx);
+        self.handle_shortcuts(&ctx);
         self.handle_input(&ctx);
         egui::Panel::top("top").show(ui, |ui| {
             ui.add_space(4.0);
@@ -1130,6 +1409,12 @@ impl eframe::App for App {
                 self.rules_panel(ui);
             });
         egui::CentralPanel::default().show(ui, |ui| self.editor(ui));
+        // Flags not used by the current editor must not fire later.
+        self.shortcut_save = false;
+        self.shortcut_copy = false;
+        let gesture = ctx.input(|i| i.pointer.any_down());
+        self.history
+            .observe(Snapshot::capture(&self.profile, &self.items), gesture);
         if self.video_run.is_some() || matches!(self.ocr, OcrState::Loading) {
             ctx.request_repaint_after(std::time::Duration::from_millis(250));
         }

@@ -24,6 +24,9 @@ struct Cli {
     /// Profile id (see `veilmask-cli rules`).
     #[arg(long, short, global = true, default_value = "ai_upload")]
     profile: String,
+    /// Mask every piece of text the OCR finds (images and videos).
+    #[arg(long, global = true)]
+    all_text: bool,
     #[command(subcommand)]
     cmd: Cmd,
 }
@@ -59,6 +62,22 @@ enum Cmd {
         /// Skip the verification pass.
         #[arg(long)]
         no_verify: bool,
+        /// Only check INPUT (an already masked video) and list the frames on
+        /// which maskable text is still visible. Writes nothing.
+        #[arg(long)]
+        check_only: bool,
+        /// OCR every N-th frame only (faster; masks are carried and extended
+        /// in between, and the verification pass still checks every frame).
+        #[arg(long, default_value_t = 1)]
+        analyze_every: u32,
+        /// Verification: OCR every N-th frame fully. The frames in between are
+        /// checked too, by OCR of only what neither neighbour shows.
+        #[arg(long, default_value_t = 4)]
+        verify_every: u32,
+        /// Verify the decoded output file after rendering instead of the masked
+        /// frames during analysis (slower).
+        #[arg(long)]
+        verify_file: bool,
         /// Remove the audio track.
         #[arg(long)]
         drop_audio: bool,
@@ -154,10 +173,11 @@ fn main() -> Result<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("warn")).init();
     let cli = Cli::parse();
     let engine = Engine::load(cli.config.as_deref())?;
-    let profile: Profile = engine
+    let mut profile: Profile = engine
         .profile(&cli.profile)
         .cloned()
         .with_context(|| format!("unknown profile `{}`", cli.profile))?;
+    profile.mask_all_text |= cli.all_text;
 
     match cli.cmd {
         Cmd::Text { input, output } => {
@@ -223,6 +243,10 @@ fn main() -> Result<()> {
             output,
             strict,
             no_verify,
+            check_only,
+            analyze_every,
+            verify_every,
+            verify_file,
             drop_audio,
             pad_frames,
             rects,
@@ -238,9 +262,19 @@ fn main() -> Result<()> {
                 keep_audio: !drop_audio,
                 auto_detect: !no_ocr,
                 verify: !no_verify && !no_ocr,
+                analyze_every,
+                verify_step: verify_every,
+                verify_output_file: verify_file,
+                check_only,
                 ..Default::default()
             };
             options.analyzer.full_ocr_on_change = strict;
+            // A second engine lets verification run alongside analysis.
+            let verify_ocr = if options.verify && !check_only {
+                Some(load_ocr()?)
+            } else {
+                None
+            };
             let job = VideoJob {
                 input,
                 output: out.clone(),
@@ -248,6 +282,7 @@ fn main() -> Result<()> {
                 profile: &profile,
                 scanner: engine.scanner(&profile),
                 locator: ocr.as_ref().map(|o| o as &dyn TextLocator),
+                verify_locator: verify_ocr.as_ref().map(|o| o as &dyn TextLocator),
                 manual: rects
                     .iter()
                     .map(|r| parse_manual(r))
@@ -265,6 +300,25 @@ fn main() -> Result<()> {
             eprintln!();
             if json {
                 println!("{}", serde_json::to_string_pretty(&report)?);
+            } else if check_only {
+                if report.leaks_found.is_empty() {
+                    eprintln!(
+                        "検証OK: {} フレームに隠すべき文字は見つかりませんでした",
+                        report.frames
+                    );
+                } else {
+                    let secs: Vec<String> = report
+                        .leaks_found
+                        .iter()
+                        .map(|f| format!("{:.2}s", *f as f64 / report.fps.max(1.0)))
+                        .collect();
+                    eprintln!(
+                        "要確認: {} フレームで隠すべき文字が見えています: {}",
+                        report.leaks_found.len(),
+                        secs.join(", ")
+                    );
+                    std::process::exit(2);
+                }
             } else {
                 eprintln!(
                     "完了: {} フレーム (全体OCR {}, 部分OCR {}, 再利用 {}) / 検証 {} 回 / 修正 {} フレーム / 全面マスク {} フレーム → {}",
