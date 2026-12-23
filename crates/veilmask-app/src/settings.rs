@@ -12,12 +12,15 @@ use veilmask_core::ocr::{DEFAULT_PADDING_PERCENT, MAX_PADDING_PERCENT};
 pub struct Settings {
     /// Margin around automatic masks, in percent of the line height.
     pub mask_padding_percent: u32,
+    /// Outline places that only other modes would hide.
+    pub show_hints: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
         Settings {
             mask_padding_percent: DEFAULT_PADDING_PERCENT,
+            show_hints: true,
         }
     }
 }
@@ -61,6 +64,7 @@ mod tests {
         assert_eq!(Settings::load(&path), Settings::default());
         let s = Settings {
             mask_padding_percent: 70,
+            show_hints: false,
         };
         s.save(&path).unwrap();
         assert_eq!(Settings::load(&path), s);
