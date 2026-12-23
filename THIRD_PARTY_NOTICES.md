@@ -49,6 +49,11 @@ ONNX Runtime build, used to run OCR on the GPU. Copyright Microsoft
 Corporation, distributed under the Microsoft DirectML license terms:
 https://www.nuget.org/packages/Microsoft.AI.DirectML (License Info).
 
+## System libraries used on Linux — MIT
+
+The app links dynamically to `libpipewire-0.3` and `libxcb` of the operating
+system for screen capture. They are not part of the archive.
+
 ## Fonts in the GUI — OFL-1.1 / Ubuntu Font Licence
 
 egui embeds the Ubuntu-Light (Ubuntu Font Licence 1.0), Hack (MIT / Bitstream
@@ -78,6 +83,9 @@ Main ones:
 | image | MIT OR Apache-2.0 |
 | regex | MIT OR Apache-2.0 |
 | rustfft | MIT OR Apache-2.0 |
+| xcap (screen capture) | Apache-2.0 |
+| pipewire / xcb (Linux screen capture) | MIT |
+| mouse_position | MIT |
 | arboard | MIT OR Apache-2.0 |
 | rfd | MIT |
 | sysinfo | MIT |
