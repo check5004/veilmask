@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>veilmask</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#038A9E"/>
+      <stop offset="0.5" stop-color="#02507C"/>
+      <stop offset="1" stop-color="#01154E"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#E6F1F8" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#B9D3E4" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="squircle"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <!-- redacted text lines -->
+    <rect x="200" y="300" width="600" height="128" rx="64" fill="#FFFFFF"/>
+    <rect x="200" y="448" width="600" height="128" rx="64" fill="#FD6951"/>
+    <rect x="200" y="596" width="600" height="128" rx="64" fill="#FFFFFF"/>
+    <!-- the veil -->
+    <path id="v" d="M 838 238 C 700 266 598 380 548 520 C 500 650 440 764 336 818 C 450 794 524 764 604 772 C 694 782 764 806 840 794 C 862 790 872 776 872 754 L 872 296 C 872 262 862 240 838 238 Z" fill="#061428" fill-opacity="0.35" filter="url(#soft)" transform="translate(-14 18)"/>
+    <path d="M 838 238 C 700 266 598 380 548 520 C 500 650 440 764 336 818 C 450 794 524 764 604 772 C 694 782 764 806 840 794 C 862 790 872 776 872 754 L 872 296 C 872 262 862 240 838 238 Z" fill="url(#veil)"/>
+    <path d="M 838 238 C 700 266 598 380 548 520 C 500 650 440 764 336 818" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>
