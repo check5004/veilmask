@@ -343,8 +343,8 @@ fn analyze(
     };
     let mut out: Vec<FrameMasks> = Vec::new();
     let mut prev: Option<(RgbImage, Gray)> = None;
-    // Active manual masks: index into job.manual -> current rect.
-    let mut tracks: BTreeMap<usize, Rect> = BTreeMap::new();
+    // Active manual masks: index into job.manual -> tracker.
+    let mut tracks: BTreeMap<usize, track::Tracker> = BTreeMap::new();
     let step = job.options.analyze_every.max(1) as u64;
     // Masks of the last analysed frame, for the frames skipped after it.
     let mut last_auto: Vec<(Rect, Class)> = Vec::new();
@@ -416,25 +416,28 @@ fn analyze(
         // Manual masks.
         for (idx, m) in job.manual.iter().enumerate() {
             if i == m.start {
-                tracks.insert(idx, m.rect);
+                tracks.insert(idx, track::Tracker::new(m.rect));
             }
             if i > m.end {
                 tracks.remove(&idx);
             }
         }
-        for (&idx, rect) in tracks.iter_mut() {
+        let mut lost = false;
+        for (&idx, tracker) in tracks.iter_mut() {
             let m = &job.manual[idx];
+            let mut rect = tracker.rect();
             if m.track
                 && i > m.start
                 && let Some((pf, _)) = &prev
             {
-                let st = track::step(pf, &frame, *rect, &shifts);
-                if st.lost {
-                    report.lost_track_frames.push(i);
-                }
-                *rect = st.rect;
+                let st = tracker.step(pf, &frame, &shifts);
+                lost |= st.lost;
+                rect = st.rect;
             }
-            fm.items.push((*rect, m.class));
+            fm.items.push((rect, m.class));
+        }
+        if lost {
+            report.lost_track_frames.push(i);
         }
 
         let gray = if analyzer.is_none() || step > 1 {

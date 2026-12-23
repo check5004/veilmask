@@ -42,6 +42,10 @@ case "$OS" in
     mkdir -p "$APP/MacOS" "$APP/Resources"
     cp "$BIN/veilmask" "$BIN/veilmask-cli" "$APP/MacOS/"
     "$ROOT/scripts/fetch-models.sh" "$APP/Resources/models"
+    # LGPL FFmpeg built from source; its source archive goes next to the
+    # release archive.
+    "$ROOT/scripts/build-ffmpeg-macos.sh" "$APP/MacOS" "$OUT"
+    mv "$APP/MacOS/FFMPEG-LICENSE.txt" "$APP/MacOS/FFMPEG-SOURCE.txt" "$STAGE/"
     cat > "$APP/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -59,7 +63,7 @@ case "$OS" in
 PLIST
     docs "$STAGE"
     NAME="veilmask-$VERSION-macos-arm64.zip"
-    (cd "$STAGE" && zip -qry "$OUT/$NAME" veilmask.app README.md LICENSE-MIT LICENSE-APACHE THIRD_PARTY_NOTICES.md config.example.toml)
+    (cd "$STAGE" && zip -qry "$OUT/$NAME" veilmask.app README.md LICENSE-MIT LICENSE-APACHE THIRD_PARTY_NOTICES.md config.example.toml FFMPEG-LICENSE.txt FFMPEG-SOURCE.txt)
     ;;
 esac
 echo "$OUT/$NAME"
