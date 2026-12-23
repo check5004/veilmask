@@ -4,6 +4,7 @@ mod app;
 mod hints;
 mod history;
 mod items;
+mod live;
 mod settings;
 mod tasks;
 

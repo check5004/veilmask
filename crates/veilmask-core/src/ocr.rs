@@ -46,7 +46,7 @@ pub struct Detection {
 }
 
 /// Options for turning text findings into pixel regions.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct MapOptions {
     /// Extra margin around each region, as a fraction of the line height.
     pub pad_ratio: f32,
