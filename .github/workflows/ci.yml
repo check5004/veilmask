@@ -1,9 +1,12 @@
 name: CI
 
+# The web page (site/) and the docs do not affect the build.
 on:
   push:
     branches: [main]
+    paths-ignore: ["site/**", "scripts/site/**", "**.md"]
   pull_request:
+    paths-ignore: ["site/**", "scripts/site/**", "**.md"]
 
 permissions:
   contents: read
