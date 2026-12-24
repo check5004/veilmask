@@ -9,6 +9,7 @@ Add-Type @'
 using System;
 using System.Runtime.InteropServices;
 public static class Win {
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string kind, string title);
     [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int t, uint flags);
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
 }
@@ -19,14 +20,16 @@ $log = Join-Path $Out 'veilmask.log'
 $env:RUST_LOG = 'veilmask=info,warn'
 $app = Start-Process -FilePath (Resolve-Path $Exe) -ArgumentList "`"$(Resolve-Path $Picture)`"" -RedirectStandardError $log -PassThru
 try {
-    for ($i = 0; $i -lt 60 -and $app.MainWindowHandle -eq 0; $i++) {
+    # By its title: the graphics libraries open helper windows of their own.
+    $window = [IntPtr]::Zero
+    for ($i = 0; $i -lt 60 -and $window -eq [IntPtr]::Zero; $i++) {
         Start-Sleep -Milliseconds 500
-        $app.Refresh()
         if ($app.HasExited) { throw "the app ended with code $($app.ExitCode): $(Get-Content $log -Raw)" }
+        $window = [Win]::FindWindow([NullString]::Value, 'veilmask')
     }
-    if ($app.MainWindowHandle -eq 0) { throw 'no window' }
+    if ($window -eq [IntPtr]::Zero) { throw 'no window' }
     # On top of everything (-1), in the corner of the screen.
-    [Win]::SetWindowPos($app.MainWindowHandle, [IntPtr](-1), 0, 0, 1000, 700, 0x40) | Out-Null
+    if (-not [Win]::SetWindowPos($window, [IntPtr](-1), 0, 0, 1000, 700, 0x40)) { throw 'cannot move the window' }
     Start-Sleep -Seconds 5
 
     $screen = New-Object System.Drawing.Bitmap 1000, 700
