@@ -184,12 +184,13 @@
   <h2>テキストやログをマスクする</h2>
   <p class="lead">ログファイルを入れるか、文章を貼り付けると、左に元の文、右にマスク後の文が並びます。下は「AI・ネットへのアップロード」で実際に出た結果です。</p>
   <div class="logs">
-    <figure><figcaption>元のログ</figcaption><pre>10:13:05 INFO  connect postgres://<mark class="s">app:Sample-Passw0rd-2026@db01.internal</mark>/shop
+    <!-- Cloudflare は配信するときにメールアドレスを伏せた表示に書き換える。見本なので、次の目印で止める -->
+    <!--email_off--><figure><figcaption>元のログ</figcaption><pre>10:13:05 INFO  connect postgres://<mark class="s">app:Sample-Passw0rd-2026@db01.internal</mark>/shop
 10:13:06 DEBUG Authorization: Bearer <mark class="s">AKIAIOSFODNN7EXAMPLE</mark>
 10:13:07 INFO  login user=<mark class="p">hanako.sato@example.com</mark>
 10:13:10 ERROR timeout user=<mark class="p">hanako.sato@example.com</mark>
 10:13:12 INFO  login user=<mark class="p">ichiro.tanaka@example.com</mark>
-10:13:15 ERROR timeout user=<mark class="p">ichiro.tanaka@example.com</mark></pre></figure>
+10:13:15 ERROR timeout user=<mark class="p">ichiro.tanaka@example.com</mark></pre></figure><!--/email_off-->
     <figure><figcaption>マスク後</figcaption><pre>10:13:05 INFO  connect postgres://<mark class="s">&lt;SECRET:url_credentials#1></mark>/shop
 10:13:06 DEBUG Authorization: Bearer <mark class="s">&lt;SECRET:aws_access_key_id#1></mark>
 10:13:07 INFO  login user=<mark class="p">&lt;PERSONAL:email#1></mark>
