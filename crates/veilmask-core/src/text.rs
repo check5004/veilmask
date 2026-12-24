@@ -254,4 +254,75 @@ mod tests {
         assert_eq!(out.lines().count(), text.lines().count());
         assert!(!out.contains("MIIEow"));
     }
+
+    fn mask(profile: &str, text: &str) -> String {
+        let (s, p) = engine(profile);
+        TextMasker::new(p.text_style).mask(text, &s.scan(text))
+    }
+
+    // Every value below is made up.
+
+    #[test]
+    fn assigned_value_ends_at_the_line_break() {
+        for eol in ["\n", "\r\n"] {
+            let rest = format!("{eol}2026-12-20 10:13:09 WARN retry{eol}");
+            for line in [
+                "AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE",
+                "MY_HMAC_KEY=\"abcd1234\"",
+                "SMTP_PASS=change me now",
+            ] {
+                let out = mask("log_analysis", &format!("{line}{rest}"));
+                assert!(out.starts_with("[SECRET:"), "{out}");
+                assert!(out.ends_with(&rest), "{out}");
+            }
+        }
+        assert_eq!(
+            mask("log_analysis", "API KEY\n=======\ntext"),
+            "API KEY\n=======\ntext"
+        );
+    }
+
+    #[test]
+    fn every_assignment_of_a_list_is_masked() {
+        let text = "SIGNING_KEY=abcd1234efgh\nMY_HMAC_KEY=zyxw9876vuts\nJWT_SALT=qwer5678tyui\nDEBUG=true\n";
+        let label = "[SECRET:secret_env_assignment]\n";
+        assert_eq!(
+            mask("log_analysis", text),
+            format!("{}DEBUG=true\n", label.repeat(3))
+        );
+        // Empty values must not take the name on the next line with them.
+        let text = "SIGNING_KEY=\nJWT_SALT=\nPORT=8080\n";
+        assert_eq!(mask("log_analysis", text), text);
+    }
+
+    #[test]
+    fn wrapped_value_is_masked_to_its_end() {
+        for tail in [
+            "abcd1234EXAMPLEKEY",
+            "EXAMPLEKEY",
+            "x7",
+            "Zm9v==",
+            "ab12\ncd34",
+        ] {
+            let text = format!("SIGNING_KEY=wJalrXUtnFEMIK7MDENGbPxRfiCY\n{tail}\nnext line");
+            assert_eq!(
+                mask("log_analysis", &text),
+                "[SECRET:secret_env_assignment]\nnext line"
+            );
+        }
+        // The value may also stand alone on the line below.
+        assert_eq!(
+            mask("log_analysis", "SIGNING_KEY=\nabcd-efgh\nnext line"),
+            "SIGNING_KEY=\n[SECRET:secret_env_assignment]\nnext line"
+        );
+    }
+
+    #[test]
+    fn dots_do_not_hide_the_start_of_the_next_line() {
+        let text = "Loading...\n2026-12-20 10:13:09 INFO ok\n*****\nListening on 8080\n";
+        assert_eq!(mask("log_analysis", text), text);
+        let out = mask("log_analysis", "key ••••••Ab3x\ncard ••••\n1234\nend");
+        assert!(!out.contains("Ab3x") && !out.contains("1234"), "{out}");
+        assert!(out.ends_with("\nend"), "{out}");
+    }
 }

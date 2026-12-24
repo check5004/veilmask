@@ -168,7 +168,13 @@ id = "secret_env_assignment"
 name = "シークレットらしい名前の変数への代入"
 class = "secret"
 description = "STRIPE_SECRET_KEY=… や \"api_token\": \"…\" のように、名前に KEY・TOKEN・SECRET などを含む設定値。"
-pattern = '''\b(?:[A-Z][A-Z0-9]*[_ ])*(?:SECRET|TOKEN|KEY|PASSWORD|PASSWD|PASS|PWD|DSN|CREDENTIALS?|AUTH|PRIVATE|SALT|SIGNATURE)(?:[_ ][A-Z0-9]+)*\s?=\s?["']?([^\s"'#]{2,}(?:\s[^\s"'=#]+){0,3})|(?i)"[\w\-]*(?:token|secret|key|password|passwd|pwd|auth|credential|dsn)[\w\-]*"\s?:\s?"([^"\s]{6,})"'''
+# `[^\S\r\n]` is a space that is not a line break: `\s` would let a value run
+# on into the next line, hide its start and skip a KEY=… there. A line below
+# counts only when it holds nothing but one word: the rest of a long wrapped
+# value, or the value itself after a bare "KEY=" (group 1; otherwise the
+# whole match is masked).
+pattern = '''\b(?:[A-Z][A-Z0-9]*[_ ])*(?:SECRET|TOKEN|KEY|PASSWORD|PASSWD|PASS|PWD|DSN|CREDENTIALS?|AUTH|PRIVATE|SALT|SIGNATURE)(?:[_ ][A-Z0-9]+)*[^\S\r\n]?=(?:[^\S\r\n]?["']?[A-Za-z0-9+/_.~%\-]{20,}(?:[^\S\r\n]*\r?\n[^\S\r\n]*(?:[A-Za-z0-9+/_.~%\-]{7,}[A-Za-z0-9+/_\-]|[A-Za-z+/_.~%\-]*[0-9][A-Za-z0-9+/_.~%\-]*|[A-Z_]*[a-z0-9+/\-][A-Za-z0-9+/_.~%\-]*={1,2})){1,3}["']?[^\S\r\n]*(?mR:$)|[^\S\r\n]?["']?[^\s"'#]{2,}(?:[^\S\r\n][^\s"'=#]+){0,3}|[^\S\r\n]*\r?\n[^\S\r\n]*["']?([^\s"'#=]{2,}|[A-Z_]*[a-z0-9+/\-][A-Za-z0-9+/_.~%\-]*={1,2})["']?[^\S\r\n]*(?mR:$))|(?i)"[\w\-]*(?:token|secret|key|password|passwd|pwd|auth|credential|dsn)[\w\-]*"\s?:\s?"[^"\s]{6,}"'''
+group = 1
 
 [[rules]]
 id = "prefixed_token"
@@ -224,7 +230,9 @@ id = "masked_value_tail"
 name = "伏せ字の後ろに見えている値 (キー末尾など)"
 class = "secret"
 fallback = true
-pattern = '(?:[•●·・*＊…\.]\s?){3,}\s?([A-Za-z0-9_\-]{2,})'
+# On the next line only a lone word with a digit counts ("••••" / "1234"), so
+# that "Loading..." does not hide the start of the line below.
+pattern = '(?:[•●·・*＊…\.][^\S\r\n]?){3,}[^\S\r\n]?([A-Za-z0-9_\-]{2,})|(?:[•●·・*＊][^\S\r\n]?){3,}\r?\n[^\S\r\n]*[A-Za-z_\-]*[0-9][A-Za-z0-9_\-]*[^\S\r\n]*(?mR:$)'
 group = 1
 
 # --------------------------------------------------------------- personal ---
