@@ -1072,9 +1072,8 @@ impl App {
         }
     }
 
-    fn masked_image(&self, im: &ImageItem) -> RgbaImage {
-        let ops: Vec<MaskOp> = im
-            .masks
+    fn mask_ops(&self, im: &ImageItem) -> Vec<MaskOp> {
+        im.masks
             .iter()
             .filter(|m| m.enabled)
             .map(|m| MaskOp {
@@ -1082,9 +1081,12 @@ impl App {
                 class: m.class,
                 style: self.profile.image_style_for(m.class),
             })
-            .collect();
+            .collect()
+    }
+
+    fn masked_image(&self, im: &ImageItem) -> RgbaImage {
         let mut out = im.image.clone();
-        imaging::apply_masks_rgba(&mut out, &ops);
+        imaging::apply_masks_rgba(&mut out, &self.mask_ops(im));
         out
     }
 
@@ -1158,36 +1160,42 @@ impl App {
                     };
                 }
             } else {
-                let size = [out.width() as usize, out.height() as usize];
-                ctx.copy_image(egui::ColorImage::from_rgba_unmultiplied(size, out.as_raw()));
+                ctx.copy_image(color_image(&out));
                 self.status = "マスク後の画像をコピーしました".into();
             }
         }
 
-        // Texture of the current view.
-        let view = {
+        // Texture of the current view. This runs on every mouse move, so the
+        // picture is only sent to the GPU when it is another one.
+        let shown = {
             let Content::Image(im) = &self.items[idx].content else {
                 return;
             };
-            if self.preview_masked {
-                self.masked_image(im)
-            } else {
-                im.image.clone()
-            }
+            self.preview_masked.then(|| self.mask_ops(im))
         };
         let Content::Image(im) = &mut self.items[idx].content else {
             return;
         };
-        let size = [view.width() as usize, view.height() as usize];
-        let color = egui::ColorImage::from_rgba_unmultiplied(size, view.as_raw());
-        match &mut im.texture {
-            Some(t) => t.set(color, egui::TextureOptions::LINEAR),
-            None => {
-                im.texture = Some(ctx.load_texture("image", color, egui::TextureOptions::LINEAR))
-            }
+        if im.texture.as_ref().is_none_or(|(of, _)| *of != shown) {
+            let color = match &shown {
+                Some(ops) => {
+                    let mut masked = im.image.clone();
+                    imaging::apply_masks_rgba(&mut masked, ops);
+                    color_image(&masked)
+                }
+                None => color_image(&im.image),
+            };
+            let tex = match im.texture.take() {
+                Some((_, mut t)) => {
+                    t.set(color, egui::TextureOptions::LINEAR);
+                    t
+                }
+                None => ctx.load_texture("image", color, egui::TextureOptions::LINEAR),
+            };
+            im.texture = Some((shown, tex));
         }
-        let tex = im.texture.clone().expect("texture");
-        let (img_w, img_h) = (view.width() as f32, view.height() as f32);
+        let tex = im.texture.as_ref().expect("texture").1.clone();
+        let (img_w, img_h) = (im.image.width() as f32, im.image.height() as f32);
 
         let avail = ui.available_size();
         let scale = (avail.x / img_w).min(avail.y / img_h).min(4.0);
@@ -1499,18 +1507,17 @@ impl App {
         {
             let t = v.frame as f64 / v.info.fps.max(1.0);
             if let Ok(img) = ffmpeg::grab_frame(ff, &v.path, &v.info, t) {
-                v.preview = Some((v.frame, DynamicImage::ImageRgb8(img).to_rgba8()));
-                v.settled = std::time::Instant::now();
-            }
-        }
-        if let Some((_, img)) = &v.preview {
-            let size = [img.width() as usize, img.height() as usize];
-            let color = egui::ColorImage::from_rgba_unmultiplied(size, img.as_raw());
-            match &mut v.texture {
-                Some(t) => t.set(color, egui::TextureOptions::LINEAR),
-                None => {
-                    v.texture = Some(ctx.load_texture("video", color, egui::TextureOptions::LINEAR))
+                let img = DynamicImage::ImageRgb8(img).to_rgba8();
+                let color = color_image(&img);
+                match &mut v.texture {
+                    Some(t) => t.set(color, egui::TextureOptions::LINEAR),
+                    None => {
+                        v.texture =
+                            Some(ctx.load_texture("video", color, egui::TextureOptions::LINEAR))
+                    }
                 }
+                v.preview = Some((v.frame, img));
+                v.settled = std::time::Instant::now();
             }
         }
         // Read the frame on display once the slider has rested for a moment.
@@ -1740,6 +1747,11 @@ const SPEEDS: [(u32, bool, &str); 4] = [
     (2, false, "解析: 標準 (2フレームおき)"),
     (4, false, "解析: 速い (4フレームおき)"),
 ];
+
+fn color_image(img: &RgbaImage) -> egui::ColorImage {
+    let size = [img.width() as usize, img.height() as usize];
+    egui::ColorImage::from_rgba_unmultiplied(size, img.as_raw())
+}
 
 /// Colour of a good or bad status text.
 pub fn status_color(good: bool) -> Color32 {
