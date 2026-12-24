@@ -39,6 +39,15 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libpipewire-0.3-dev libclang-dev libxcb1-dev
       - run: cargo test --workspace
       - run: cargo build --release -p veilmask-app -p veilmask-cli
+      - name: Open the window and move the mouse over it
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: scripts/smoke-windows.ps1 target/release/veilmask.exe assets/brand/social-preview.png window-test
+      - uses: actions/upload-artifact@v6
+        if: always() && runner.os == 'Windows'
+        with:
+          name: window-test
+          path: window-test
 
   # End-to-end: generate a scrolling video with fake secrets, mask it, and
   # check that the verification pass reports no remaining findings.

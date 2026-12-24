@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod gpu;
 mod hints;
 mod history;
 mod items;
@@ -24,6 +25,7 @@ fn main() -> eframe::Result {
             .with_icon(
                 eframe::icon_data::from_png_bytes(ICON_PNG).expect("bundled icon is a valid PNG"),
             ),
+        wgpu_options: gpu::options(),
         ..Default::default()
     };
     eframe::run_native(

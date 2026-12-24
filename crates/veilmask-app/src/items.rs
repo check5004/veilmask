@@ -3,6 +3,7 @@
 use crate::hints::{self, ImageHint, Summary, TextHint};
 use image::{DynamicImage, RgbaImage};
 use std::path::{Path, PathBuf};
+use veilmask_core::imaging::MaskOp;
 use veilmask_core::ocr::{MapOptions, OcrLine, detect_in_lines, detect_text_in_lines};
 use veilmask_core::{Class, Detection, Engine, Finding, Profile, Rect, TextMasker};
 use veilmask_video::ffmpeg::VideoInfo;
@@ -87,7 +88,9 @@ pub struct ImageItem {
     pub masks: Vec<ImageMask>,
     /// Places any mode would hide, masked now or not.
     pub hints: Vec<ImageHint>,
-    pub texture: Option<egui::TextureHandle>,
+    /// What the editor shows, and the masks painted into it: `None` for the
+    /// original.
+    pub texture: Option<(Option<Vec<MaskOp>>, egui::TextureHandle)>,
     pub detecting: bool,
 }
 
@@ -203,6 +206,7 @@ pub struct VideoItem {
     pub info: VideoInfo,
     pub frame: u64,
     pub preview: Option<(u64, RgbaImage)>,
+    /// Holds `preview`.
     pub texture: Option<egui::TextureHandle>,
     pub manual: Vec<ManualMask>,
     /// Detections in the frame on display, once it has been read.

@@ -157,6 +157,8 @@ crates/
 起動時にコア数とメモリから `Low / Standard / High` を判定し、機能を切り替える（`veilmask-cli spec`）。
 OCR は Windows では DirectML、macOS では Core ML で GPU を使い、使えなければ CPU に切り替える（環境変数 `VEILMASK_NO_GPU=1` で常に CPU）。Linux は CPU。ライブマスクは `Standard` 以上で使え、取り込みの上限は毎秒 4 回（`High` は 10 回）。
 
+画面の描画（egui / wgpu）は、Windows では DirectX 12 を優先し、使えなければ Vulkan、OpenGL の順に切り替える（`gpu.rs`）。wgpu の既定は Vulkan だが、ドライバーによってはマウスが動いて描き直すたびにウィンドウがちらつく。環境変数 `WGPU_BACKEND`（`dx12` / `vulkan` / `gl`）で指定もできる。
+
 ## 既知の限界
 
 - OCR で読めない文字（極小、低コントラスト、手書き、強いモーションブラー）は自動検出できない。手動マスクを併用する
