@@ -1,0 +1,6 @@
+10:13:05 INFO  connect postgres://app:Sample-Passw0rd-2026@db01.internal/shop
+10:13:06 DEBUG Authorization: Bearer AKIAIOSFODNN7EXAMPLE
+10:13:07 INFO  login user=hanako.sato@example.com
+10:13:10 ERROR timeout user=hanako.sato@example.com
+10:13:12 INFO  login user=ichiro.tanaka@example.com
+10:13:15 ERROR timeout user=ichiro.tanaka@example.com

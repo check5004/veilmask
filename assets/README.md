@@ -60,6 +60,25 @@
 
 </details>
 
+### 紹介ページのイラスト（site/img/art-*.webp）
+
+2026-12-24 に、同じく **GPT Image 2.6 Sunburst** で生成しました（参照画像なし、WebP に変換）。`art-end.webp` は `brand/source/banner-background.png` を変換したものです。
+ページ内のほかの図は手作業（SVG）、画面写真は架空のデータで実際のアプリを撮ったものです（[scripts/site/README.md](../scripts/site/README.md)）。
+
+5 枚に共通の指定:
+
+> Bold flat vector illustration, clean geometric shapes, soft single light from top-left, simple two-tone shading, no outlines. Palette: teal #038A9E, deep navy #01154E, white, pale ice blue, coral #FD6951, a small touch of warm yellow. Absolutely no text, no letters, no numbers, no logos, no padlock, no shield, no eye symbol.
+
+<details><summary>各イラストの内容</summary>
+
+- `art-hero`（5:4、背景 #026F86）: A large silver laptop on a dark navy desk; on its screen a white app window with placeholder lines, four of them covered by solid opaque coral redaction bars. A long, sheer, translucent white veil sweeps in from the upper right and drapes across the right half of the screen. At the lower right, a cheerful young office worker with short dark hair and a coral sweater holds one index finger to their lips. Floating at the left: a document sheet, a photo card and a film strip, each with coral bars.
+- `art-ai`（3:2、背景 #C9EFF0）: A young developer hands a tall document of log lines, three of them redacted, to a friendly rounded blue robot.
+- `art-rec`（3:2、背景 #FFE6A8）: A tester in front of a big monitor being recorded; a wide film strip flows out, every frame with a coral bar at the same place.
+- `art-client`（3:2、背景 #FFD9D2）: Two business people, one hands the other a neat white report with coral redaction bars.
+- `art-meeting`（3:2、背景 #D3E2FF）: An online meeting on a laptop; the shared window has redacted lines under a sheer veil, with three video tiles of friendly people on the right.
+
+</details>
+
 ## 作り直し方
 
 Node.js + Playwright（Chromium）、Python 3 + Pillow + fonttools を使います。

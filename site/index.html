@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>veilmask の紹介と使い方</title>
+<meta name="description" content="スクリーンショット・録画・ログに写り込んだ API キーや個人情報を、PC の中だけで自動マスクする無料アプリ「veilmask」の紹介と使い方。Windows・Mac・Linux 対応。">
+<link rel="canonical" href="https://veilmask.tates.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="veilmask の紹介と使い方">
+<meta property="og:description" content="スクショも録画も、機密だけ隠して渡せる無料アプリ。PC の中だけで動きます。">
+<meta property="og:url" content="https://veilmask.tates.app/">
+<meta property="og:image" content="https://veilmask.tates.app/img/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#01154e">
+<link rel="icon" href="img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hand" viewBox="0 0 48 56"><path d="M17 30V8a5 5 0 0 1 10 0v15l13 3c4 1 6 4 5 8l-3 13c-1 4-4 7-9 7H23c-4 0-6-1-8-4L4 35c-3-5 3-9 7-6z" fill="#fff" stroke="#01154e" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="ok" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#038a9e"/><path d="M11 21l6 7 12-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ng" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d63a22"/><path d="M13 13l14 14M27 13L13 27" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="paper" viewBox="0 0 100 124"><path d="M10 0h58l32 32v82a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10V10A10 10 0 0 1 10 0z" fill="#fff"/><path d="M68 0l32 32H78a10 10 0 0 1-10-10z" fill="#c3d4ea"/></symbol>
+  <symbol id="arrow" viewBox="0 0 60 40"><path d="M4 20h44M34 6l16 14-16 14" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cloud" viewBox="0 0 120 80"><path d="M32 74a26 26 0 0 1-3-52A34 34 0 0 1 94 30a22 22 0 0 1-3 44z" fill="currentColor"/></symbol>
+  <symbol id="win" viewBox="0 0 200 140"><rect width="200" height="140" rx="12" fill="#fff"/><path d="M0 12A12 12 0 0 1 12 0h176a12 12 0 0 1 12 12v14H0z" fill="#b9d5f0"/><circle cx="15" cy="13" r="4.5" fill="#fd6951"/><circle cx="29" cy="13" r="4.5" fill="#ffc247"/><circle cx="43" cy="13" r="4.5" fill="#038a9e"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="./"><img src="img/mark.svg" width="34" height="34" alt="">veil<b>mask</b></a>
+  <nav class="scroll" aria-label="ページ内の目次">
+    <a href="#modes">選べるモード</a><a href="#start">はじめかた</a><a href="#image">画像</a><a href="#text">テキスト</a><a href="#video">動画</a><a href="#live">画面共有</a><a href="#help">困ったとき</a>
+  </nav>
+  <a class="open" href="#start">ダウンロード</a>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="say">
+    <h1>スクショも録画も、<wbr>機密だけ隠して<wbr>渡せるアプリ</h1>
+    <p>API キー、パスワード、氏名、メールアドレス。画面に写り込んだ機密を自動で見つけて塗りつぶします。ファイルが PC の外に出ることはありません。</p>
+    <p class="cta"><a class="btn" id="dl" href="#start">ダウンロード</a><a class="btn line" href="#image">使い方を見る</a></p>
+    <ul class="facts"><li>無料・オープンソース</li><li>PC の中だけで動く</li><li>Windows・Mac・Linux</li></ul>
+  </div>
+  <img class="hero-art" src="img/art-hero.webp" width="1536" height="1232" alt="ノートパソコンの画面の機密にだけ赤い帯がかかり、上から薄い布がかぶさっている。手前の人が指を口に当てている">
+</section>
+
+<section class="band" id="use">
+  <h2>見せたいのに、写ってはいけないものがあるとき</h2>
+  <ul class="four">
+    <li><img class="art" src="img/art-ai.webp" width="1536" height="1024" alt="" loading="lazy"><h3>AI にログや画面を渡す</h3><p>キーやパスワードだけを隠して、調べてほしい内容はそのまま読ませられます。</p></li>
+    <li><img class="art" src="img/art-rec.webp" width="1536" height="1024" alt="" loading="lazy"><h3>テストの録画を残す</h3><p>録画に写ったキーやアカウントを、スクロールしていても追いかけて隠します。</p></li>
+    <li><img class="art" src="img/art-client.webp" width="1536" height="1024" alt="" loading="lazy"><h3>お客さまに資料を出す</h3><p>ほかの会員の情報や社内のサーバー名まで、種類を選んでまとめて隠せます。</p></li>
+    <li><img class="art" src="img/art-meeting.webp" width="1536" height="1024" alt="" loading="lazy"><h3>会議で画面を見せる</h3><p>機密を隠した映像だけを別のウィンドウに出し、そちらを共有します。</p></li>
+  </ul>
+</section>
+
+<section class="band ink" id="modes">
+  <h2>どこまで隠すかは、モードで選ぶ</h2>
+  <p class="lead">同じ画面でも、相手によって見せてよい範囲は違います。モードを押すと、隠れる場所が変わります。</p>
+  <div class="demo">
+    <fieldset>
+      <legend class="vh">モード</legend>
+      <label><input type="radio" name="mode" value="none"><span><b>元の画面</b>何も隠していない状態</span></label>
+      <label><input type="radio" name="mode" value="log_analysis"><span><b>ログ解析</b>シークレットだけ</span></label>
+      <label><input type="radio" name="mode" value="ai_upload" checked><span><b>AI・ネットへのアップロード</b>＋ 個人情報</span></label>
+      <label><input type="radio" name="mode" value="screen_share"><span><b>画面共有・録画</b>＋ システム固有 ID</span></label>
+      <label><input type="radio" name="mode" value="customer_delivery"><span><b>顧客提出資料</b>＋ インフラ情報</span></label>
+      <label><input type="radio" name="mode" value="strict"><span><b>とにかく全部隠す</b>＋ 日時・金額など</span></label>
+    </fieldset>
+    <figure>
+      <div class="stage" id="stage">
+        <img data-m="none" src="img/demo-none.webp" width="1600" height="825" alt="架空の会員管理画面。氏名、メール、電話番号、注文番号、AWS のキーが見えている" loading="lazy">
+        <img data-m="log_analysis" src="img/demo-log_analysis.webp" width="1600" height="825" alt="AWS のキーとパスワードの行だけが黒く塗りつぶされている" loading="lazy">
+        <img data-m="ai_upload" class="on" src="img/demo-ai_upload.webp" width="1600" height="825" alt="キーに加えて、氏名、メール、電話番号、住所、会員 ID が塗りつぶされている" loading="lazy">
+        <img data-m="screen_share" src="img/demo-screen_share.webp" width="1600" height="825" alt="さらに注文番号や登録日が塗りつぶされている" loading="lazy">
+        <img data-m="customer_delivery" src="img/demo-customer_delivery.webp" width="1600" height="825" alt="さらに IP アドレスが塗りつぶされている" loading="lazy">
+        <img data-m="strict" src="img/demo-strict.webp" width="1600" height="825" alt="さらに金額が塗りつぶされている" loading="lazy">
+      </div>
+      <figcaption>画面の中身はすべて架空です。黒い塗りは、veilmask 0.1.1 が実際に付けたものです。</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sub">隠す種類は 5 つ</h3>
+  <ul class="kinds">
+    <li style="--c:#ff7d8a"><b>シークレット</b>API キー、パスワード、秘密鍵、トークン</li>
+    <li style="--c:#ffab66"><b>個人情報</b>氏名、メール、電話番号、住所、カード番号、マイナンバー</li>
+    <li style="--c:#45cdb4"><b>システム固有 ID</b>会員 ID、注文番号、長い番号、社名</li>
+    <li style="--c:#7db9f2"><b>インフラ情報</b>IP アドレス、社内のホスト名</li>
+    <li style="--c:#c59bff"><b>手がかり</b>日時、金額、読み取れなかった文字</li>
+  </ul>
+  <p>種類ごとのオン・オフも、ルール 1 つずつのオン・オフもできます。</p>
+</section>
+
+<section class="band" id="why">
+  <h2>渡したあとで困らないための作り</h2>
+  <div class="feats">
+    <article><svg viewBox="0 0 340 190" class="art t" aria-hidden="true"><g color="#fff"><use href="#cloud" x="204" y="18" width="110" height="74"/></g><path d="M178 92c30 4 46-8 60-22" fill="none" stroke="#01154e" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/><use href="#ng" x="188" y="62" width="40" height="40"/><rect x="36" y="62" width="142" height="92" rx="10" fill="#01154e"/><rect x="45" y="71" width="124" height="74" rx="4" fill="#fff"/><path d="M58 88h64M58 122h84" stroke="#b9d5f0" stroke-width="9" stroke-linecap="round"/><path d="M58 105h48" stroke="#fd6951" stroke-width="11" stroke-linecap="round"/><path d="M20 154h174l8 14H12z" fill="#7c97bd"/></svg>
+      <h3>ネットにつながない</h3><p>文字を読み取るモデルも、動画を扱う部品も同梱。使うときに通信はしません。</p></article>
+    <article><svg viewBox="0 0 340 190" class="art r" aria-hidden="true"><rect x="22" y="38" width="138" height="104" rx="12" fill="#fff"/><g transform="translate(40 66)"><path d="M0 0h17v17H0zM34 0h17v17H34zM68 17h17v17H68zM17 34h17v17H17zM51 34h17v17H51zM85 0h17v17H85z" fill="#7c97bd"/><path d="M17 0h17v17H17zM51 0h17v17H51zM0 17h17v17H0zM34 17h17v17H34zM68 34h17v17H68zM85 34h17v17H85z" fill="#b9cbe4"/><path d="M68 0h17v17H68zM17 17h17v17H17zM51 17h17v17H51zM85 17h17v17H85zM0 34h17v17H0zM34 34h17v17H34z" fill="#dce6f3"/></g><use href="#ng" x="138" y="118" width="42" height="42"/><rect x="180" y="38" width="138" height="104" rx="12" fill="#fff"/><rect x="198" y="66" width="102" height="51" rx="6" fill="#01154e"/><use href="#ok" x="296" y="118" width="42" height="42" transform="translate(-10)"/></svg>
+      <h3>復元できない塗りつぶし</h3><p>モザイクやぼかしは元の文字を推測されることがあるため、シークレットは必ず塗りつぶします。</p></article>
+    <article><svg viewBox="0 0 340 190" class="art y" aria-hidden="true"><g transform="rotate(-5 110 96)"><rect x="34" y="34" width="150" height="122" rx="8" fill="#fff"/><rect x="44" y="44" width="130" height="86" fill="#a9e3ec"/><path d="M44 130l42-50 30 32 18-18 40 36z" fill="#038a9e"/><circle cx="148" cy="66" r="11" fill="#fd6951"/></g><g transform="translate(206 26)" font-weight="900" font-size="17" fill="#01154e"><rect width="112" height="38" rx="19" fill="#fff"/><text x="56" y="25" text-anchor="middle">位置情報</text><rect y="50" width="112" height="38" rx="19" fill="#fff"/><text x="56" y="75" text-anchor="middle">撮影機器</text><rect y="100" width="112" height="38" rx="19" fill="#fff"/><text x="56" y="125" text-anchor="middle">字幕データ</text><path d="M8 19h96M8 69h96M8 119h96" stroke="#d63a22" stroke-width="5" stroke-linecap="round"/></g></svg>
+      <h3>見えない情報も消す</h3><p>写真の GPS や撮影機器、動画の位置情報や字幕データは、保存するときに取り除きます。</p></article>
+    <article><svg viewBox="0 0 340 190" class="art b" aria-hidden="true"><rect x="30" y="24" width="280" height="142" rx="12" fill="#fff"/><g font-size="19" font-weight="700" fill="#01154e"><text x="50" y="62">お名前</text><text x="50" y="104">住所</text><text x="50" y="146">会員 ID</text></g><g color="#038a9e"><use href="#arrow" x="124" y="44" width="36" height="24"/><use href="#arrow" x="124" y="86" width="36" height="24"/><use href="#arrow" x="124" y="128" width="36" height="24"/></g><path d="M186 56h64M186 98h96M186 140h78" stroke="#01154e" stroke-width="22" stroke-linecap="round"/></svg>
+      <h3>画面の並びも手がかりに</h3><p>「お名前」「住所」といった項目名の隣や、表の同じ列にある値もまとめて隠します。</p></article>
+    <article><svg viewBox="0 0 340 190" class="art t" aria-hidden="true"><rect x="16" y="46" width="308" height="98" rx="8" fill="#01154e"/><g fill="#fff"><path d="M28 53h12v9H28zM56 53h12v9H56zM84 53h12v9H84zM112 53h12v9h-12zM140 53h12v9h-12zM168 53h12v9h-12zM196 53h12v9h-12zM224 53h12v9h-12zM252 53h12v9h-12zM280 53h12v9h-12zM306 53h8v9h-8zM28 128h12v9H28zM56 128h12v9H56zM84 128h12v9H84zM112 128h12v9h-12zM140 128h12v9h-12zM168 128h12v9h-12zM196 128h12v9h-12zM224 128h12v9h-12zM252 128h12v9h-12zM280 128h12v9h-12zM306 128h8v9h-8z"/><rect x="26" y="68" width="66" height="54" rx="3"/><rect x="100" y="68" width="66" height="54" rx="3"/><rect x="174" y="68" width="66" height="54" rx="3"/><rect x="248" y="68" width="66" height="54" rx="3"/></g><path d="M36 110h36M110 100h36M184 90h36M258 80h36" stroke="#fd6951" stroke-width="11" stroke-linecap="round"/><use href="#ok" x="44" y="140" width="30" height="30"/><use href="#ok" x="118" y="140" width="30" height="30"/><use href="#ok" x="192" y="140" width="30" height="30"/><use href="#ok" x="266" y="140" width="30" height="30"/></svg>
+      <h3>動画は全フレームを見直す</h3><p>書き出しながらもう一度読み取り、隠すべき文字が残ったフレームを見つけたら直します。</p></article>
+    <article><svg viewBox="0 0 340 190" class="art r" aria-hidden="true"><g transform="translate(26 22)"><use href="#paper" width="118" height="146"/><text x="16" y="34" font-size="14" font-weight="900" fill="#01154e">常に隠す</text><g font-size="15" font-weight="700" fill="#01154e"><text x="16" y="66">自分の名前</text><text x="16" y="94">会社の名前</text><text x="16" y="122">家の住所</text></g></g><g color="#01154e"><use href="#arrow" x="152" y="80" width="44" height="30"/></g><use href="#win" x="204" y="46" width="118" height="83"/><path d="M216 78h54M216 94h40M216 110h72" stroke="#01154e" stroke-width="10" stroke-linecap="round"/></svg>
+      <h3>自分の言葉を登録できる</h3><p>名前や会社名を「常に隠す語句」に書いておくと、どのモードでも必ず隠します。</p></article>
+  </div>
+</section>
+
+<section class="band tint" id="start">
+  <h2>はじめかた</h2>
+  <p class="lead">パソコン用のアプリです。ダウンロードして展開すれば使えます。会員登録やインストールはありません。</p>
+  <ul class="os" id="os">
+    <li data-os="windows"><h3>Windows</h3><p>64 ビット版</p><a class="btn" href="https://github.com/check5004/veilmask/releases/latest">ダウンロード</a><small>veilmask-…-windows-x64.zip</small></li>
+    <li data-os="macos"><h3>Mac</h3><p>Apple シリコン（M1 以降）、macOS 12 以降</p><a class="btn" href="https://github.com/check5004/veilmask/releases/latest">ダウンロード</a><small>veilmask-…-macos-arm64.zip</small></li>
+    <li data-os="linux"><h3>Linux</h3><p>Ubuntu 24.04、Debian 13 以降（64 ビット）</p><a class="btn" href="https://github.com/check5004/veilmask/releases/latest">ダウンロード</a><small>veilmask-…-linux-x64.tar.gz</small></li>
+  </ul>
+
+  <h3 class="sub">はじめて開くとき</h3>
+  <p>開発元の証明書（有料）を付けていないため、Windows と Mac では最初に警告が出ます。次の手順で開けます。</p>
+  <div class="three">
+    <article><svg viewBox="0 0 340 210" class="art b" role="img" aria-label="Windows の警告画面。詳細情報を押してから、実行を押す"><rect x="42" y="22" width="256" height="166" rx="6" fill="#0a5fb4"/><text x="60" y="54" font-size="17" font-weight="700" fill="#fff">Windows によって PC が</text><text x="60" y="78" font-size="17" font-weight="700" fill="#fff">保護されました</text><text x="60" y="112" font-size="15" fill="#fff" text-decoration="underline">詳細情報</text><rect x="136" y="142" width="68" height="30" fill="#fff"/><text x="170" y="163" font-size="15" text-anchor="middle" font-weight="700" fill="#0a3b78">実行</text><rect x="212" y="142" width="72" height="30" fill="none" stroke="#fff" stroke-width="2"/><text x="248" y="163" font-size="14" text-anchor="middle" fill="#fff">実行しない</text><g transform="translate(142 107)"><circle r="13" fill="#fd6951"/><text y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#01154e">1</text></g><g transform="translate(136 142)"><circle r="13" fill="#fd6951"/><text y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#01154e">2</text></g></svg>
+      <h4>Windows</h4><p><code>veilmask.exe</code> を開き、「詳細情報」を押してから「実行」を押します。</p><p>起動しないときは、Microsoft の <a href="https://aka.ms/vc14/vc_redist.x64.exe">Visual C++ 再頒布可能パッケージ（x64）</a>を入れてください。</p></article>
+    <article><svg viewBox="0 0 340 210" class="art y" role="img" aria-label="Mac のシステム設定。プライバシーとセキュリティで、このまま開くを押す"><rect x="28" y="22" width="284" height="166" rx="14" fill="#fff"/><path d="M28 36a14 14 0 0 1 14-14h72v166H42a14 14 0 0 1-14-14z" fill="#e6edf5"/><circle cx="44" cy="38" r="5" fill="#fd6951"/><circle cx="59" cy="38" r="5" fill="#ffc247"/><circle cx="74" cy="38" r="5" fill="#45b98c"/><path d="M42 66h48M42 88h40M42 152h52" stroke="#b7c6d9" stroke-width="8" stroke-linecap="round"/><rect x="36" y="104" width="70" height="28" rx="7" fill="#1f6feb"/><path d="M46 118h48" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="126" y="56" font-size="13" font-weight="900" fill="#01154e">プライバシーとセキュリティ</text><text x="126" y="98" font-size="13" fill="#40506b">“veilmask” はブロック</text><text x="126" y="116" font-size="13" fill="#40506b">されました</text><rect x="176" y="136" width="122" height="32" rx="8" fill="#dfe7f1"/><text x="237" y="157" font-size="15" text-anchor="middle" font-weight="700" fill="#01154e">このまま開く</text><use href="#hand" x="276" y="150" width="34" height="40"/></svg>
+      <h4>Mac</h4><p><code>veilmask.app</code> を一度開いて警告を閉じます。「システム設定」→「プライバシーとセキュリティ」を下に進み、「このまま開く」を押します。</p></article>
+    <article><svg viewBox="0 0 340 210" class="art k" aria-hidden="true"><rect x="28" y="30" width="284" height="150" rx="12" fill="#0b1433"/><path d="M28 42a12 12 0 0 1 12-12h260a12 12 0 0 1 12 12v14H28z" fill="#3a4a78"/><g font-family="Consolas,monospace" font-size="17" fill="#dce8ff"><text x="46" y="92">$ tar xzf veilmask-…</text><text x="46" y="122">$ cd veilmask</text><text x="46" y="152">$ ./veilmask</text></g><rect x="172" y="138" width="11" height="18" fill="#fd6951"/></svg>
+      <h4>Linux</h4><p>展開したフォルダの <code>veilmask</code> を実行します。アプリ一覧への登録のしかたは <a href="https://github.com/check5004/veilmask#linux-でアプリメニューに登録する任意">README</a> にあります。</p></article>
+  </div>
+</section>
+
+<section class="band teal" id="image">
+  <h2>画像をマスクする</h2>
+  <p class="lead">入れる、確かめる、保存する。画像を入れると、文字の読み取りと検出は自動で始まります。</p>
+  <ol class="three num">
+    <li><svg viewBox="0 0 340 200" class="art b" aria-hidden="true"><use href="#win" x="96" y="26" width="214" height="150"/><rect x="120" y="70" width="166" height="86" rx="10" fill="none" stroke="#038a9e" stroke-width="5" stroke-dasharray="12 9"/><g transform="rotate(-8 90 110)"><rect x="34" y="66" width="104" height="82" rx="6" fill="#fff"/><rect x="41" y="73" width="90" height="56" fill="#a9e3ec"/><path d="M41 129l30-34 20 22 12-12 28 24z" fill="#038a9e"/></g><use href="#hand" x="112" y="128" width="40" height="47"/><g transform="translate(192 98)" font-size="17" font-weight="900" text-anchor="middle" fill="#01154e"><rect width="42" height="34" rx="7" fill="#e6edf5" stroke="#9db3cf" stroke-width="2"/><text x="21" y="23">Ctrl</text><rect x="52" width="34" height="34" rx="7" fill="#e6edf5" stroke="#9db3cf" stroke-width="2"/><text x="69" y="23">V</text></g></svg>
+      <h3>入れる</h3><p>ファイルをドロップするか、スクリーンショットを撮ってそのまま Ctrl+V。</p></li>
+    <li><svg viewBox="0 0 340 200" class="art y" aria-hidden="true"><use href="#win" x="60" y="26" width="220" height="154"/><path d="M80 74h42M80 104h52M80 134h36" stroke="#b7c6d9" stroke-width="11" stroke-linecap="round"/><rect x="146" y="62" width="110" height="24" fill="#ffab66" fill-opacity=".6" stroke="#ed8328" stroke-width="3"/><rect x="146" y="92" width="86" height="24" fill="#ff7d8a" fill-opacity=".6" stroke="#dc3545" stroke-width="3"/><rect x="146" y="122" width="98" height="24" fill="none" stroke="#1f9e87" stroke-width="3" stroke-dasharray="7 5"/><use href="#hand" x="226" y="130" width="40" height="47"/></svg>
+      <h3>確かめる</h3><p>色つきの枠が隠れる場所です。モードを変えると、その場で切り替わります。</p></li>
+    <li><svg viewBox="0 0 340 200" class="art r" aria-hidden="true"><use href="#win" x="40" y="34" width="190" height="133"/><path d="M60 80h36M60 106h46M60 132h32" stroke="#b7c6d9" stroke-width="10" stroke-linecap="round"/><path d="M124 80h72M116 106h60M112 132h74" stroke="#01154e" stroke-width="17"/><g transform="translate(246 60)"><path d="M0 78h64" stroke="#01154e" stroke-width="8" stroke-linecap="round"/><path d="M32 0v52M12 34l20 20 20-20" fill="none" stroke="#01154e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <h3>保存する</h3><p>「保存」でファイルに、「コピー」でそのまま貼り付けられます。</p></li>
+  </ol>
+</section>
+
+<section class="band" id="screen">
+  <h3 class="sub">画面の見かた</h3>
+  <div class="tour">
+    <figure class="pins"><a href="img/app-image.webp"><img src="img/app-image.webp" width="2000" height="1094" alt="veilmask の画面。上にモードと隠す種類、左にファイル、中央に色つきの枠が付いた画像が並ぶ" loading="lazy"></a>
+      <b style="left:12.5%;top:0%">1</b><b style="left:60%;top:0%">2</b><b style="left:52.4%;top:5.7%">3</b><b style="left:48%;top:36.6%">4</b><b style="left:67%;top:42.8%">5</b><b style="left:85.6%;top:11.9%">6</b></figure>
+    <ol class="keys">
+      <li><strong>モード（プロファイル）</strong>用途に近いものを選びます。</li>
+      <li><strong>隠す種類</strong>モードから少しだけ変えたいときに。</li>
+      <li><strong>余白</strong>文字のまわりをどこまで隠すか。次に開いたときも同じ値です。</li>
+      <li><strong>塗りの枠</strong>今の設定で隠れる場所。色は種類を表します。</li>
+      <li><strong>破線の枠</strong>今は隠れないけれど、ほかのモードなら隠れる場所。</li>
+      <li><strong>保存とコピー</strong>どちらも位置情報などを取り除いてから出します。</li>
+    </ol>
+  </div>
+  <div class="two">
+    <figure><img src="img/app-hover.webp" width="1240" height="700" alt="注文番号の破線にカーソルを合わせると、画面共有・録画などのモードなら隠れると表示される" loading="lazy"><figcaption><strong>破線にカーソルを合わせると</strong>、どのモードなら隠れるかが出ます。右クリックで、そこだけ隠せます。</figcaption></figure>
+    <figure><img src="img/app-finish.webp" width="1240" height="700" alt="仕上がりを表示をオンにした画面。氏名やメールが黒く塗りつぶされている" loading="lazy"><figcaption><strong>「仕上がりを表示」をオンにすると</strong>、保存したときの見た目を先に確かめられます。</figcaption></figure>
+  </div>
+
+  <h3 class="sub">自分の手で直す</h3>
+  <div class="three">
+    <article><svg viewBox="0 0 340 170" class="art t" aria-hidden="true"><rect x="40" y="26" width="260" height="118" rx="10" fill="#fff"/><path d="M62 54h70M62 86h54M62 118h84" stroke="#b7c6d9" stroke-width="11" stroke-linecap="round"/><rect x="150" y="50" width="116" height="60" fill="#fd6951" fill-opacity=".45" stroke="#d63a22" stroke-width="4"/><use href="#hand" x="256" y="100" width="42" height="49"/></svg>
+      <h4>足りないところは、ドラッグで足す</h4><p>手書きやロゴなど、文字として読めないものもここで隠します。</p></article>
+    <article><svg viewBox="0 0 340 170" class="art y" aria-hidden="true"><rect x="40" y="26" width="260" height="118" rx="10" fill="#fff"/><rect x="66" y="66" width="86" height="36" fill="#ffab66" fill-opacity=".7" stroke="#ed8328" stroke-width="4"/><g color="#01154e"><use href="#arrow" x="164" y="72" width="36" height="24"/></g><rect x="212" y="66" width="70" height="36" fill="none" stroke="#9db3cf" stroke-width="3" stroke-dasharray="4 6"/><g transform="translate(122 92)"><rect width="38" height="54" rx="19" fill="#fff" stroke="#01154e" stroke-width="4"/><path d="M19 2h0a17 17 0 0 1 17 17v5H19z" fill="#fd6951"/><path d="M19 2v22M2 24h34" stroke="#01154e" stroke-width="3"/></g></svg>
+      <h4>隠しすぎは、右クリックで外す</h4><p>もう一度右クリックすると戻ります。見出しなどが隠れたときに使います。</p></article>
+    <article><svg viewBox="0 0 340 170" class="art r" aria-hidden="true"><g font-size="22" font-weight="900" text-anchor="middle" fill="#01154e"><g transform="translate(54 54)"><rect y="7" width="78" height="56" rx="10" fill="#c5836f"/><rect width="78" height="56" rx="10" fill="#fff"/><text x="39" y="36">Ctrl</text></g><path d="M150 84h20M160 74v20" stroke="#01154e" stroke-width="6" stroke-linecap="round"/><g transform="translate(188 54)"><rect y="7" width="58" height="56" rx="10" fill="#c5836f"/><rect width="58" height="56" rx="10" fill="#fff"/><text x="29" y="36">Z</text></g></g><path d="M270 98c18-4 24-36-4-42M274 44l-12 12 13 11" fill="none" stroke="#01154e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h4>まちがえたら、Ctrl+Z で戻す</h4><p>Ctrl+Y でやり直し。選んだマスクは Delete キーで消せます。</p></article>
+  </div>
+</section>
+
+<section class="band tint" id="text">
+  <h2>テキストやログをマスクする</h2>
+  <p class="lead">ログファイルを入れるか、文章を貼り付けると、左に元の文、右にマスク後の文が並びます。下は「AI・ネットへのアップロード」で実際に出た結果です。</p>
+  <div class="logs">
+    <figure><figcaption>元のログ</figcaption><pre>10:13:05 INFO  connect postgres://<mark class="s">app:Sample-Passw0rd-2026@db01.internal</mark>/shop
+10:13:06 DEBUG Authorization: Bearer <mark class="s">AKIAIOSFODNN7EXAMPLE</mark>
+10:13:07 INFO  login user=<mark class="p">hanako.sato@example.com</mark>
+10:13:10 ERROR timeout user=<mark class="p">hanako.sato@example.com</mark>
+10:13:12 INFO  login user=<mark class="p">ichiro.tanaka@example.com</mark>
+10:13:15 ERROR timeout user=<mark class="p">ichiro.tanaka@example.com</mark></pre></figure>
+    <figure><figcaption>マスク後</figcaption><pre>10:13:05 INFO  connect postgres://<mark class="s">&lt;SECRET:url_credentials#1></mark>/shop
+10:13:06 DEBUG Authorization: Bearer <mark class="s">&lt;SECRET:aws_access_key_id#1></mark>
+10:13:07 INFO  login user=<mark class="p">&lt;PERSONAL:email#1></mark>
+10:13:10 ERROR timeout user=<mark class="p">&lt;PERSONAL:email#1></mark>
+10:13:12 INFO  login user=<mark class="p">&lt;PERSONAL:email#2></mark>
+10:13:15 ERROR timeout user=<mark class="p">&lt;PERSONAL:email#2></mark></pre></figure>
+  </div>
+  <p>同じ値には同じ番号が付くので、「#1 の人がログインしたあとにタイムアウトした」という流れを、AI は名前を知らないまま追えます。伏せ字（<code>*****</code>）にすることもできます。</p>
+</section>
+
+<section class="band ink" id="video">
+  <h2>動画をマスクする</h2>
+  <p class="lead">スクロールしても、ウィンドウを動かしても、マスクが付いていきます。</p>
+  <div class="duo">
+    <figure class="compare">
+      <video id="clip" src="img/video-compare.mp4" poster="img/video-compare.webp" width="960" height="1080" muted loop playsinline preload="none" aria-label="上が元の録画、下がマスク後。スクロールとウィンドウの移動に合わせて黒い帯が動く"></video>
+      <span>元の録画</span><span class="b">マスク後</span>
+      <button type="button" id="play">再生する</button>
+    </figure>
+    <ol class="keys">
+      <li><strong>動画を入れて、モードを選ぶ</strong>録画なら「画面共有・録画」がおすすめです。</li>
+      <li><strong>必要なら、ドラッグで手動マスクを足す</strong>その場面から最後まで、写っているものに付いていきます。</li>
+      <li><strong>「書き出し」を押す</strong>解析、書き出し、見直しが同時に進みます。見つかった隠し残しは自動で直して書き出し直します。</li>
+      <li><strong>急ぐときは、見直しをあとに回す</strong>「書き出し後に再検証」を切って書き出し、あとで「検証だけ実行」を押すと、隠すべき文字が見えているフレームの一覧が出ます。</li>
+    </ol>
+  </div>
+  <div class="tour">
+    <figure class="pins"><a href="img/app-video.webp"><img src="img/app-video.webp" width="2000" height="1094" alt="動画を開いた画面。解析の速さ、再検証、書き出しのボタンが並び、下に動画の 1 コマが映る" loading="lazy"></a>
+      <b style="left:42.5%;top:10.4%">1</b><b style="left:49.6%;top:10.2%">2</b><b style="left:78.5%;top:10.2%">3</b><b style="left:87.5%;top:10.2%">4</b><b style="left:38.3%;top:19.6%">5</b></figure>
+    <ol class="keys">
+      <li><strong>解析の速さ</strong>はじめは「標準（2 フレームおき）」です。</li>
+      <li><strong>書き出し後に再検証</strong>ふだんはオンのままにします。</li>
+      <li><strong>書き出し</strong>元の動画は変わりません。</li>
+      <li><strong>検証だけ実行</strong>書き出し済みの動画を見直します。</li>
+      <li><strong>フレーム</strong>見たい場面に動かします。</li>
+    </ol>
+  </div>
+  <div class="duo even">
+    <div>
+      <h3 class="sub">かかる時間の目安</h3>
+      <p>10 秒のスクロールし続ける録画（2228×1194、30fps）を、4 コアの CPU だけで処理したときの時間です。見直しも含みます。</p>
+      <p>Windows と Mac では、使えるときは GPU で文字を読み取ります。</p>
+    </div>
+    <div class="bars">
+      <div><span><strong>全フレーム</strong></span><i style="--w:100%"></i><b>約 2 分</b></div>
+      <div class="on"><span><strong>2 フレームおき</strong>標準</span><i style="--w:83%"></i><b>約 1 分 40 秒</b></div>
+      <div><span><strong>4 フレームおき</strong></span><i style="--w:71%"></i><b>約 1 分 25 秒</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live">
+  <h2>会議の画面共有をマスクする</h2>
+  <p class="lead">見せたいウィンドウを veilmask が取り込み、機密を隠した映像を「veilmask 共有用」というウィンドウに出します。会議では、そちらを共有します。</p>
+  <div class="relay">
+    <figure><figcaption>元の画面<em class="no">共有しない</em></figcaption><img src="img/live-source.webp" width="1240" height="880" alt="問い合わせ管理の画面。氏名やメールアドレスがそのまま見えている" loading="lazy"></figure>
+    <div class="via"><img src="img/mark.svg" width="72" height="72" alt="veilmask が読み取って隠す"><svg width="60" height="40" aria-hidden="true"><use href="#arrow"/></svg></div>
+    <figure><figcaption>veilmask 共有用<em>会議で共有する</em></figcaption><img src="img/live-share.webp" width="1240" height="880" alt="同じ画面で、氏名、メールアドレス、電話番号、キーが塗りつぶされている" loading="lazy"></figure>
+  </div>
+  <div class="tour">
+    <figure class="pins"><a href="img/app-live.webp"><img src="img/app-live.webp" width="2000" height="1094" alt="画面共有のライブマスクの操作画面。取り込むウィンドウの選択、終了、すぐに隠すが並び、下にプレビューが映る" loading="lazy"></a>
+      <b style="left:16%;top:15.9%">1</b><b style="left:65%;top:12.4%">2</b><b style="left:71.6%;top:12.4%">3</b><b style="left:56%;top:43%">4</b></figure>
+    <ol class="keys">
+      <li><strong>ライブマスクを開く</strong>左の「画面共有のライブマスク」を押します。</li>
+      <li><strong>ウィンドウを選んで「開始」</strong>会議アプリの共有では「veilmask 共有用」を選びます。</li>
+      <li><strong>すぐに隠す</strong>押すと、共有用ウィンドウが無地になります。</li>
+      <li><strong>必ず隠す場所</strong>プレビューの上をドラッグした場所は、文字が読めなくても隠します。</li>
+    </ol>
+  </div>
+  <div class="caution">
+    <svg viewBox="0 0 64 58" width="64" height="58" aria-hidden="true"><path d="M32 2l30 54H2z" fill="#ffc247" stroke="#ffc247" stroke-width="4" stroke-linejoin="round"/><path d="M32 20v18" stroke="#01154e" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="3.5" fill="#01154e"/></svg>
+    <div><h3>元の画面やデスクトップ全体は、共有しないでください</h3>
+      <ul><li>文字を読み終えた画面だけを出すので、元の画面より遅れます。4 コアの CPU だけなら、文字入力で 0.1〜0.3 秒、スクロールや画面の切り替えで 1〜3 秒ほどです。</li><li>動画のような見直しはできません。絶対に見せられないものは「必ず隠す場所」に指定するか、画面に出さないでください。</li><li>動作を確かめているのは Linux（X11）です。Windows と Mac では、会議の前に共有用ウィンドウで隠れ方を確かめてください。</li></ul></div>
+  </div>
+</section>
+
+<section class="band teal" id="custom">
+  <h2>自分の仕事に合わせる</h2>
+  <div class="three">
+    <article><img class="art shot" src="img/app-words.webp" width="488" height="262" alt="常に隠す語句の入力欄。1 行に 1 つ、名前や住所を書く" loading="lazy">
+      <h3>常に隠す語句</h3><p>左の「検出ルール」を開いて、1 行に 1 つ書きます。名前、フリガナ、住所、会社名を入れておくと安心です。</p></article>
+    <article><div class="code"><button type="button" data-copy="rule">コピー</button><pre id="rule">[[rules]]
+id = "member_id"
+name = "会員ID"
+class = "system"
+pattern = '\bM\d{8}\b'</pre></div>
+      <h3>独自のルール</h3><p>会員 ID のように形が決まっているものは、設定ファイルに書けます。<a href="https://github.com/check5004/veilmask/blob/main/examples/config.toml">書き方の見本</a>もあります。</p></article>
+    <article><div class="code"><button type="button" data-copy="cli">コピー</button><pre id="cli">veilmask-cli -p log_analysis \
+  text app.log -o app.masked.log
+veilmask-cli -p screen_share \
+  video rec.mp4 -o rec.masked.mp4
+veilmask-cli strip photo.jpg</pre></div>
+      <h3>コマンドで使う</h3><p>同梱の <code>veilmask-cli</code> で、まとめて処理したり、ほかのツールから呼び出したりできます。</p></article>
+  </div>
+  <dl class="kbd">
+    <div><dt><kbd>Ctrl</kbd><kbd>V</kbd></dt><dd>貼り付けて追加</dd></div><div><dt><kbd>Ctrl</kbd><kbd>O</kbd></dt><dd>ファイルを開く</dd></div><div><dt><kbd>Ctrl</kbd><kbd>S</kbd></dt><dd>保存・書き出し</dd></div><div><dt><kbd>Ctrl</kbd><kbd>C</kbd></dt><dd>マスク後の画像をコピー</dd></div><div><dt><kbd>Ctrl</kbd><kbd>Z</kbd></dt><dd>元に戻す</dd></div><div><dt><kbd>Delete</kbd></dt><dd>選んだマスクを消す</dd></div>
+  </dl>
+  <p>Mac では Ctrl の代わりに ⌘ を使います。</p>
+</section>
+
+<section class="band" id="help">
+  <h2>困ったとき</h2>
+  <div class="caution soft">
+    <svg viewBox="0 0 120 96" width="120" height="96" aria-hidden="true"><use href="#paper" x="0" y="0" width="76" height="94"/><path d="M14 30h30M14 46h46M14 62h22" stroke="#7c97bd" stroke-width="7" stroke-linecap="round"/><path d="M14 78h40" stroke="#01154e" stroke-width="10"/><circle cx="76" cy="52" r="24" fill="#a9e3ec" fill-opacity=".85" stroke="#01154e" stroke-width="6"/><path d="M94 70l18 18" stroke="#01154e" stroke-width="10" stroke-linecap="round"/></svg>
+    <div><h3>渡す前に、必ず自分の目で確かめてください</h3><p>隠せるのは、読み取れた文字だけです。とても小さい文字、薄い文字、手書きは見落とすことがあります。</p></div>
+  </div>
+  <div class="qa">
+    <article><h3>隠れていない文字がある</h3><p>その場所をドラッグして足してください。よく出る名前や会社名は「常に隠す語句」に入れておくと、次から隠れます。</p></article>
+    <article><h3>チャットの相手の名前が隠れない</h3><p>名前だけが並ぶ画面は見分けにくいため、上の「すべての文字を隠す」をオンにしてください。</p></article>
+    <article><h3>隠さなくてよいところまで隠れる</h3><p>右クリックで外せます。いつも同じものが隠れるなら、「検出ルール」でそのルールをオフにします。</p></article>
+    <article><h3>動画の書き出しに時間がかかる</h3><p>「解析」を「4 フレームおき」にするか、「書き出し後に再検証」を切って、あとから「検証だけ実行」してください。</p></article>
+    <article><h3>ライブマスクが使えない</h3><p>4 コア、メモリ 6 GB より性能の低い PC では使えません。Mac では「システム設定」→「プライバシーとセキュリティ」→「画面収録」で許可が必要です。</p></article>
+    <article><h3>不具合を見つけた、ほしい機能がある</h3><p><a href="https://github.com/check5004/veilmask/issues">GitHub の Issue</a> に書いてください。画面写真を付けるときは、機密を隠してからお願いします。</p></article>
+  </div>
+</section>
+
+<section class="band end">
+  <h2>まず 1 枚、スクリーンショットで試す</h2>
+  <p>撮って、Ctrl+V で貼るだけです。</p>
+  <p class="cta"><a class="btn" href="#start">ダウンロード</a><a class="btn line" href="https://github.com/check5004/veilmask">GitHub で見る</a></p>
+</section>
+</main>
+
+<footer class="band">
+  <p><a href="https://github.com/check5004/veilmask">ソースコード</a><a href="https://github.com/check5004/veilmask/releases">更新の一覧</a><a href="https://github.com/check5004/veilmask/blob/main/THIRD_PARTY_NOTICES.md">使っているソフトウェア</a></p>
+  <p>veilmask は MIT または Apache-2.0 ライセンスで公開しています。人物などのイラストは画像生成 AI で作りました。画面の見本に出てくる名前や番号は、すべて架空です。</p>
+</footer>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 **テキスト・画像・動画に写り込んだシークレットや個人情報を、完全ローカルで自動マスクするデスクトップアプリ**（Windows / macOS / Linux、Rust 製）
 
+📖 **イラストと画面写真つきの紹介・使い方ページ**: <https://veilmask.tates.app/>
+
 > Local-only, cross-platform tool that masks secrets and personal information in text, images and videos before you share them with AI or upload them. Written in Rust. MIT OR Apache-2.0.
 
 - 🔒 **完全ローカル**：ネットワークには一切接続しません。OCR モデルも同梱です。

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- 紹介ページの見本画面。氏名・住所・番号・キーはすべて架空（AWS のキーは AWS の説明書に載っている見本） -->
+<html lang="ja"><meta charset="utf-8"><title>会員管理</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:660px;font:16px/1.5 "Noto Sans CJK JP",sans-serif;color:#1c2733;background:#eef2f6;display:grid;grid-template-rows:56px 1fr;overflow:hidden}
+header{background:#1f3a5f;color:#fff;display:flex;align-items:center;padding:0 28px;font-weight:700;font-size:19px;gap:36px}
+header span{font-weight:400;font-size:15px;opacity:.85}
+main{padding:24px 28px;display:grid;grid-template-columns:470px 1fr;grid-template-rows:318px 1fr;gap:20px}
+section{background:#fff;border-radius:10px;padding:20px 24px;box-shadow:0 1px 4px #0002}
+dl{display:grid;grid-template-columns:130px 1fr;row-gap:14px;font-size:17px}
+dt{color:#66768a}
+table{margin-top:-6px;width:100%;border-collapse:collapse;font-size:16px}
+th{color:#66768a;font-weight:400;text-align:left;padding:8px 6px;border-bottom:2px solid #dbe2ea}
+td{padding:14px 6px;border-bottom:1px solid #e6ebf1}
+.t{grid-column:1/-1;background:#fffaf0;font:18px/2 "Noto Sans Mono CJK JP",monospace}
+</style>
+<header>会員管理<span>会員一覧</span><span>注文</span><span>ログ</span></header>
+<main>
+<section><dl>
+<dt>お名前</dt><dd>佐藤 花子</dd>
+<dt>メール</dt><dd>hanako.sato@example.com</dd>
+<dt>電話番号</dt><dd>090-0000-1234</dd>
+<dt>住所</dt><dd>東京都千代田区架空町1-2-3</dd>
+<dt>会員ID</dt><dd>M00482913</dd>
+<dt>登録日</dt><dd>2026-04-18</dd></dl></section>
+<section><table>
+<tr><th>注文番号</th><th>届け先</th><th>金額</th><th>状態</th></tr>
+<tr><td>250-4418207-3391846</td><td>佐藤 花子</td><td>¥12,800</td><td>発送ずみ</td></tr>
+<tr><td>250-4418207-3392015</td><td>田中 一郎</td><td>¥3,480</td><td>準備中</td></tr>
+<tr><td>250-4418207-3392290</td><td>鈴木 美咲</td><td>¥24,000</td><td>準備中</td></tr>
+<tr><td>250-4418207-3392377</td><td>高橋 健太</td><td>¥6,150</td><td>受付</td></tr></table></section>
+<section class="t">
+<div>AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE</div>
+<div>AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY</div>
+<div>DB_PASSWORD=Sample-Passw0rd-2026</div>
+<div>connect from 192.168.10.24 port 52114</div>
+<div>GET /health 200 elapsed=12ms</div></section>
+</main></html>
