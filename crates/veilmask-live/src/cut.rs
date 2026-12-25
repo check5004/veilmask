@@ -132,7 +132,7 @@ fn pieces(img: &RgbImage, edge: i32, dir: i32, out: &mut Vec<(Rect, [u8; 3])>) {
                     .filter(|b| b.ink_from.is_some_and(|y| y < depth))
                     .map(|b| b.depth)
             };
-            if let Some(d) = from.checked_sub(1).and_then(&joins) {
+            if let Some(d) = from.checked_sub(1).and_then(joins) {
                 from -= 1;
                 depth = depth.max(d);
             } else if let Some(d) = joins(to + 1) {
