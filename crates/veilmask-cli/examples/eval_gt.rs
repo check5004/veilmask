@@ -18,6 +18,9 @@
 //!   region of any class (boxes grown by a few pixels, as annotators draw
 //!   tight boxes). It is a rough over-masking measure, not an error count:
 //!   strict profiles are expected to hide more than the annotators listed.
+//! - `cut` is the share of hidden regions (`hit@50`) that still show part of
+//!   a character at an edge of the mask: more than 2 % of their ink.
+//! - `masked` is the share of all pixels that is masked.
 //! - `icon_fp` counts boxes the annotator marked as non-sensitive look-alikes
 //!   (mostly icons) that are more than half masked.
 use std::collections::BTreeMap;
@@ -225,6 +228,35 @@ impl Tally {
     }
 }
 
+/// Share of the ink inside `r` that `mask` leaves visible.
+fn visible_ink(im: &image::RgbImage, mask: &Bitmap, r: &Rect) -> f64 {
+    let (x0, y0, x1, y1) = mask.clip(r);
+    let at = |x: usize, y: usize| im.get_pixel(x as u32, y as u32).0;
+    let mut colours: BTreeMap<[u8; 3], u32> = BTreeMap::new();
+    for y in y0..y1 {
+        for x in x0..x1 {
+            *colours.entry(at(x, y).map(|c| c >> 3)).or_default() += 1;
+        }
+    }
+    let Some(paper) = colours.iter().max_by_key(|c| c.1).map(|c| *c.0) else {
+        return 0.0;
+    };
+    let (mut ink, mut seen) = (0u64, 0u64);
+    for y in y0..y1 {
+        for x in x0..x1 {
+            let p = at(x, y);
+            let d: u32 = (0..3)
+                .map(|c| p[c].abs_diff(paper[c] << 3 | 4) as u32)
+                .sum();
+            if d > 120 {
+                ink += 1;
+                seen += !mask.px[y * mask.w + x] as u64;
+            }
+        }
+    }
+    seen as f64 / ink.max(1) as f64
+}
+
 fn class_of(s: &str) -> Option<Class> {
     Class::ALL
         .into_iter()
@@ -254,6 +286,7 @@ fn main() {
     let mut by_lang: BTreeMap<String, Tally> = BTreeMap::new();
     let mut total = Tally::default();
     let (mut masked_px, mut over_px, mut icons, mut icon_fp) = (0u64, 0u64, 0u64, 0u64);
+    let (mut all_px, mut cut) = (0u64, 0u64);
     let mut per_image = Vec::new();
     let mut misses = Vec::new();
     // rule id -> (masks, masks that touch no ground-truth region)
@@ -268,15 +301,15 @@ fn main() {
             continue;
         }
         let cache = a.cache.join(format!("{id}.json"));
+        let im = image::open(a.gt.join(img["file"].as_str().unwrap()))
+            .expect("image")
+            .to_rgb8();
         let lines = match load_lines(&cache) {
             Some(l) => l,
             None => {
                 let o = ocr.get_or_insert_with(|| {
                     veilmask_ocr::PaddleOcr::load_default(&Default::default()).expect("OCR models")
                 });
-                let im = image::open(a.gt.join(img["file"].as_str().unwrap()))
-                    .expect("image")
-                    .to_rgb8();
                 let t = std::time::Instant::now();
                 let l = o.locate(&im).expect("ocr");
                 eprintln!(
@@ -312,6 +345,9 @@ fn main() {
             let cov = if n == 0 { 1.0 } else { cv as f64 / n as f64 };
             let kind = r["kind"].as_str().unwrap_or("?").to_string();
             total.add(cov);
+            if cov >= 0.5 && visible_ink(&im, &mask, &rect) > 0.02 {
+                cut += 1;
+            }
             img_t.add(cov);
             by_class.entry(cls.to_string()).or_default().add(cov);
             by_kind.entry(kind.clone()).or_default().add(cov);
@@ -353,6 +389,7 @@ fn main() {
         let m = mask.count();
         let o = mask.count_and_not(&gt_any);
         masked_px += m;
+        all_px += w as u64 * h as u64;
         over_px += o;
         let mut img_icon_fp = 0;
         for ns in img["non_sensitive"].as_array().into_iter().flatten() {
@@ -406,7 +443,11 @@ fn main() {
     } else {
         100.0 * over_px as f64 / masked_px as f64
     };
-    println!("overmask {overmask:.1}%   icon_fp {icon_fp}/{icons}");
+    let masked = Tally::pct(masked_px, all_px);
+    let cut = Tally::pct(cut, total.hit50);
+    println!(
+        "overmask {overmask:.1}%   icon_fp {icon_fp}/{icons}   cut {cut:.1}%   masked {masked:.2}%"
+    );
     if a.detail {
         println!();
         let mut kinds: Vec<_> = by_kind.iter().collect();
@@ -436,6 +477,8 @@ fn main() {
             "kind": by_kind.iter().map(|(k, t)| (k.clone(), t.to_json())).collect::<BTreeMap<_, _>>(),
             "lang": by_lang.iter().map(|(k, t)| (k.clone(), t.to_json())).collect::<BTreeMap<_, _>>(),
             "overmask": overmask / 100.0,
+            "cut": cut / 100.0,
+            "masked": masked / 100.0,
             "icon_fp": icon_fp, "icons": icons,
             "images": per_image,
             "misses": misses,

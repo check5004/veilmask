@@ -12,6 +12,7 @@ use oar_ocr::oarocr::{OAROCR, OAROCRBuilder};
 use oar_ocr::processors::LimitType;
 use std::path::{Path, PathBuf};
 use veilmask_core::Rect;
+use veilmask_core::glyphs::fit_char_boxes;
 use veilmask_core::ocr::{OcrError, OcrLine, TextLocator};
 
 pub const DET_MODEL: &str = "pp-ocrv5_mobile_det.onnx";
@@ -200,12 +201,14 @@ impl TextLocator for PaddleOcr {
                 .word_boxes
                 .as_ref()
                 .map(|v| v.iter().map(bbox_rect).collect::<Vec<_>>());
-            lines.push(OcrLine {
+            let mut line = OcrLine {
                 text,
                 bbox,
                 char_boxes,
                 confidence: region.confidence.unwrap_or(0.0),
-            });
+            };
+            fit_char_boxes(image, &mut line);
+            lines.push(line);
         }
         Ok(lines)
     }
