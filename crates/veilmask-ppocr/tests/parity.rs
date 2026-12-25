@@ -8,8 +8,8 @@ use ort::session::Session;
 use ort::value::TensorRef;
 use std::path::Path;
 use std::sync::Mutex;
-use veilmask_core::{Rect, TextLocator};
 use veilmask_core::ocr::OcrLine;
+use veilmask_core::{Rect, TextLocator};
 use veilmask_ocr::{DET_MODEL, DICT, OcrOptions, PaddleOcr, REC_MODEL};
 use veilmask_ppocr::{Batch, Decoded, Options, PpOcr, Runtime};
 
