@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/veilmask-core", "crates/veilmask-ocr", "crates/veilmask-video", "crates/veilmask-live", "crates/veilmask-cli", "crates/veilmask-app"]
+members = ["crates/veilmask-core", "crates/veilmask-ocr", "crates/veilmask-ppocr", "crates/veilmask-video", "crates/veilmask-live", "crates/veilmask-cli", "crates/veilmask-app", "crates/veilmask-web"]
 
 [workspace.package]
 version = "0.1.2"
@@ -13,6 +13,7 @@ authors = ["veilmask contributors"]
 [workspace.dependencies]
 veilmask-core = { path = "crates/veilmask-core" }
 veilmask-ocr = { path = "crates/veilmask-ocr" }
+veilmask-ppocr = { path = "crates/veilmask-ppocr" }
 veilmask-video = { path = "crates/veilmask-video" }
 veilmask-live = { path = "crates/veilmask-live" }
 anyhow = "1"
@@ -26,6 +27,8 @@ rustfft = "6.4"
 sysinfo = "0.40"
 log = "0.4"
 env_logger = "0.11"
+# std::time on the desktop; the browser has no clock in std.
+web-time = "1.1"
 clap = { version = "4", features = ["derive"] }
 
 [profile.release]

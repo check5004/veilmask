@@ -1,0 +1,19 @@
+[package]
+name = "veilmask-ppocr"
+description = "Portable pre- and post-processing for the PaddleOCR PP-OCRv5 models, for places where ONNX Runtime cannot be linked (the browser)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+veilmask-core.workspace = true
+image.workspace = true
+imageproc = { version = "0.27", default-features = false }
+
+[dev-dependencies]
+veilmask-ocr.workspace = true
+# The version oar-ocr uses.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray"] }
+oar-ocr = { version = "0.11.2", default-features = false }

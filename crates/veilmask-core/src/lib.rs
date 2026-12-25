@@ -7,6 +7,7 @@
 pub mod class;
 pub mod engine;
 pub mod geometry;
+pub mod hints;
 pub mod imaging;
 pub mod layout;
 pub mod ocr;

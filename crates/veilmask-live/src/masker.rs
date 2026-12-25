@@ -17,12 +17,13 @@
 
 use crate::cut::{self, differs, main_colour};
 use image::RgbImage;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use veilmask_core::imaging::{self, MaskOp};
 use veilmask_core::ocr::{self, Detection, MapOptions, OcrError, OcrLine, TextLocator};
 use veilmask_core::{Class, ImageStyle, Profile, Rect, Scanner};
 use veilmask_video::analyzer::dedup;
 use veilmask_video::motion::{self, Gray, PIXEL_TOLERANCE, Shift};
+use web_time::Instant;
 
 const MOTION_WIDTH: usize = 384;
 /// Rows of paper added at the edges of the frame before it is read.
@@ -543,30 +544,32 @@ fn settle(prev: &RgbImage, cur: &mut RgbImage) -> bool {
     let chunk = rows.div_ceil(threads).max(1) * row;
     let p: &[u8] = prev.as_raw();
     let c: &mut [u8] = cur;
+    let part = |p: &[u8], c: &mut [u8]| {
+        if p == c {
+            return false;
+        }
+        let mut changed = false;
+        let (p, c) = (p.as_chunks::<3>().0, c.as_chunks_mut::<3>().0);
+        for (a, b) in p.iter().zip(c) {
+            let d = a[0].abs_diff(b[0]) as u32
+                + a[1].abs_diff(b[1]) as u32
+                + a[2].abs_diff(b[2]) as u32;
+            if d > PIXEL_TOLERANCE {
+                changed = true;
+            } else if d > 0 {
+                *b = *a;
+            }
+        }
+        changed
+    };
+    if threads == 1 {
+        return part(p, c);
+    }
     std::thread::scope(|s| {
         let handles: Vec<_> = p
             .chunks(chunk)
             .zip(c.chunks_mut(chunk))
-            .map(|(p, c)| {
-                s.spawn(move || {
-                    if p == c {
-                        return false;
-                    }
-                    let mut changed = false;
-                    let (p, c) = (p.as_chunks::<3>().0, c.as_chunks_mut::<3>().0);
-                    for (a, b) in p.iter().zip(c) {
-                        let d = a[0].abs_diff(b[0]) as u32
-                            + a[1].abs_diff(b[1]) as u32
-                            + a[2].abs_diff(b[2]) as u32;
-                        if d > PIXEL_TOLERANCE {
-                            changed = true;
-                        } else if d > 0 {
-                            *b = *a;
-                        }
-                    }
-                    changed
-                })
-            })
+            .map(|(p, c)| s.spawn(move || part(p, c)))
             .collect();
         handles
             .into_iter()

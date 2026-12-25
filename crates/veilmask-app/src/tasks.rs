@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use veilmask_core::ocr::{OcrLine, TextLocator};
 use veilmask_core::{Profile, Scanner};
 use veilmask_ocr::{OcrOptions, PaddleOcr};
-use veilmask_video::{ManualMask, Progress, VideoJob, VideoOptions, VideoReport};
+use veilmask_video::{FfmpegMedia, ManualMask, Progress, VideoJob, VideoOptions, VideoReport};
 
 pub enum TaskResult {
     OcrLoaded(Result<Arc<PaddleOcr>, String>),
@@ -120,9 +120,6 @@ pub fn start_video(
             None
         };
         let job = VideoJob {
-            input,
-            output: output.clone(),
-            ffmpeg,
             profile: &profile,
             scanner,
             locator: ocr.as_deref().map(|o| o as &dyn TextLocator),
@@ -131,16 +128,20 @@ pub fn start_video(
             options,
         };
         let mut last = std::time::Instant::now();
-        let result = veilmask_video::process(&job, &mut |p| {
-            *p2.lock().unwrap() = Some(p);
-            if last.elapsed().as_millis() > 100 {
-                ctx.request_repaint();
-                last = std::time::Instant::now();
-            }
-            !c2.load(Ordering::Relaxed)
-        })
-        .map(Box::new)
-        .map_err(|e| e.to_string());
+        let mut run = |media: FfmpegMedia| {
+            veilmask_video::process(&job, &media, &mut |p| {
+                *p2.lock().unwrap() = Some(p);
+                if last.elapsed().as_millis() > 100 {
+                    ctx.request_repaint();
+                    last = std::time::Instant::now();
+                }
+                !c2.load(Ordering::Relaxed)
+            })
+        };
+        let result = FfmpegMedia::open(ffmpeg, input, output.clone())
+            .and_then(&mut run)
+            .map(Box::new)
+            .map_err(|e| e.to_string());
         let _ = tx.send(TaskResult::VideoDone {
             item_id,
             output,

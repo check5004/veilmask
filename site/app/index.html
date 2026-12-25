@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>veilmask ブラウザ版</title>
+<meta name="description" content="スクリーンショット・録画・ログに写り込んだ API キーや個人情報を自動でマスクします。インストール不要。ファイルはブラウザの中だけで処理し、どこにも送りません。">
+<link rel="canonical" href="https://veilmask.tates.app/app/">
+<meta name="theme-color" content="#01154e">
+<link rel="icon" href="../img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-256.png">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../img/mark.svg" width="28" height="28" alt="">veil<b>mask</b></a>
+  <span class="edition">ブラウザ版</span>
+  <span class="promise">ファイルはこのブラウザの中だけで処理し、どこにも送りません</span>
+  <span class="engine" id="engine" role="status"></span>
+  <a class="help" href="../#image" target="_blank" rel="noopener">使い方</a>
+</header>
+<div class="shell">
+  <aside id="side" aria-label="隠し方"></aside>
+  <main id="main"></main>
+</div>
+<div class="drop" id="drop" hidden><p>ここにドロップ</p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="notice bad">JavaScript を有効にしてください。</p></noscript>
+</body>
+</html>

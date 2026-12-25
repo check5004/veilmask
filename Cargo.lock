@@ -5623,6 +5623,7 @@ dependencies = [
  "veilmask-core",
  "veilmask-ocr",
  "veilmask-video",
+ "web-time",
  "xcap",
 ]
 
@@ -5638,6 +5639,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "veilmask-ppocr"
+version = "0.1.2"
+dependencies = [
+ "image",
+ "imageproc",
+ "oar-ocr",
+ "ort",
+ "veilmask-core",
+ "veilmask-ocr",
+]
+
+[[package]]
 name = "veilmask-video"
 version = "0.1.2"
 dependencies = [
@@ -5648,6 +5661,22 @@ dependencies = [
  "serde",
  "thiserror 2.0.21",
  "veilmask-core",
+ "web-time",
+]
+
+[[package]]
+name = "veilmask-web"
+version = "0.1.2"
+dependencies = [
+ "image",
+ "serde",
+ "serde_json",
+ "toml",
+ "veilmask-core",
+ "veilmask-live",
+ "veilmask-ppocr",
+ "veilmask-video",
+ "wasm-bindgen",
 ]
 
 [[package]]

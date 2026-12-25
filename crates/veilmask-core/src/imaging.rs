@@ -5,7 +5,7 @@ use crate::geometry::Rect;
 use crate::profile::ImageStyle;
 use image::codecs::jpeg::JpegEncoder;
 use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader, Rgb, RgbImage, RgbaImage};
-use std::io::{BufWriter, Cursor};
+use std::io::{BufWriter, Cursor, Seek, Write};
 use std::path::Path;
 
 /// A rectangle to mask, with the style to use.
@@ -127,18 +127,34 @@ pub fn save_clean(img: &DynamicImage, path: &Path) -> Result<(), ImageIoError> {
     let format = ImageFormat::from_path(path)
         .map_err(|_| ImageIoError::Unsupported(path.display().to_string()))?;
     let file = std::fs::File::create(path)?;
-    let mut w = BufWriter::new(file);
+    write_clean(img, &mut BufWriter::new(file), format)
+}
+
+/// [`save_clean`] into memory. `ext` is the file name extension.
+pub fn encode_clean(img: &DynamicImage, ext: &str) -> Result<Vec<u8>, ImageIoError> {
+    let format =
+        ImageFormat::from_extension(ext).ok_or_else(|| ImageIoError::Unsupported(ext.into()))?;
+    let mut buf = Cursor::new(Vec::new());
+    write_clean(img, &mut buf, format)?;
+    Ok(buf.into_inner())
+}
+
+fn write_clean<W: Write + Seek>(
+    img: &DynamicImage,
+    w: &mut W,
+    format: ImageFormat,
+) -> Result<(), ImageIoError> {
     match format {
         ImageFormat::Jpeg => {
-            let enc = JpegEncoder::new_with_quality(&mut w, 92);
+            let enc = JpegEncoder::new_with_quality(w, 92);
             img.to_rgb8().write_with_encoder(enc)?;
         }
         ImageFormat::Png | ImageFormat::Bmp | ImageFormat::Tiff | ImageFormat::Gif => {
-            img.write_to(&mut w, format)?;
+            img.write_to(w, format)?;
         }
         ImageFormat::WebP => {
             // The pure-Rust WebP encoder is lossless and needs RGB(A)8.
-            img.to_rgba8().write_to(&mut w, ImageFormat::WebP)?;
+            img.to_rgba8().write_to(w, ImageFormat::WebP)?;
         }
         other => return Err(ImageIoError::Unsupported(format!("{other:?}"))),
     }
