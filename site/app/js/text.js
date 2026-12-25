@@ -22,12 +22,16 @@ export class TextItem {
     return new TextItem(file.name, decode(new Uint8Array(bytes)));
   }
 
-  async rescan() {
+  /** Mask the text again and show the result. */
+  rescan() {
     const version = ++this.version;
     const { profile } = app;
-    const result = await app.backend.editor.call('scanText', { profile, text: this.original });
-    if (version === this.version) this.result = result;
-    return version === this.version;
+    this.scan = app.backend.editor.call('scanText', { profile, text: this.original }).then((result) => {
+      if (version !== this.version) return;
+      this.result = result;
+      this.update?.();
+    });
+    return this.scan;
   }
 
   repad() {}
@@ -39,20 +43,28 @@ export class TextItem {
   restore(original) {
     if (this.original === original) return;
     this.original = original;
-    this.rescan().then(() => app.render());
+    if (this.input) this.input.value = original;
+    this.rescan();
   }
 
   summary() {
     return summarize(this.result.findings.length, this.result.hints);
   }
 
+  /** Always the same elements, so that nothing disturbs the typing. */
   view() {
-    const input = h('textarea', { spellcheck: 'false', 'aria-label': '元のテキスト' });
+    this.el ??= this.build();
+    this.update();
+    return this.el;
+  }
+
+  build() {
+    const input = (this.input = h('textarea', { spellcheck: 'false', 'aria-label': '元のテキスト' }));
     input.value = this.original;
     const colours = h('pre', { class: 'colours', 'aria-hidden': 'true' });
     const output = h('pre', { class: 'masked', tabindex: 0, 'aria-label': 'マスク後のテキスト' });
     const top = h('div');
-    const update = () => {
+    this.update = () => {
       top.replaceChildren(legend(this.summary()));
       colours.replaceChildren(...this.coloured());
       output.textContent = this.result.masked;
@@ -62,16 +74,15 @@ export class TextItem {
         el.classList.toggle('lit', lit(el.dataset));
       }
     };
-    input.oninput = async () => {
+    input.oninput = () => {
       remember('typing');
       this.original = input.value;
-      if (await this.rescan()) update();
+      this.rescan();
     };
     input.onscroll = () => {
       colours.scrollTop = input.scrollTop;
       colours.scrollLeft = input.scrollLeft;
     };
-    update();
     return h(
       'section',
       { class: 'editor text' },
@@ -124,11 +135,13 @@ export class TextItem {
   }
 
   async copy() {
+    await this.scan;
     await navigator.clipboard.writeText(this.result.masked);
     toast('マスク後のテキストをコピーしました');
   }
 
-  save() {
+  async save() {
+    await this.scan;
     const ext = this.name.match(/\.([^.]+)$/)?.[1] ?? 'txt';
     download(new Blob([this.result.masked], { type: 'text/plain' }), maskedName(this.name, ext));
   }

@@ -4,6 +4,7 @@
 //   scripts/build-web.sh dist
 //   npm install --no-save playwright-core
 //   node scripts/e2e-web.mjs dist          (needs a display for the live mask)
+//   node scripts/e2e-web.mjs https://veilmask.tates.app    (the published one)
 
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -82,7 +83,7 @@ async function draw({ lines, video }) {
 
 // ------------------------------------------------------------------ steps
 
-const { server, origin } = await serve();
+const { server, origin } = /^https?:/.test(root) ? { origin: new URL(root).origin } : await serve();
 const browser = await chromium.launch({
   channel: process.env.PLAYWRIGHT ? undefined : 'chrome',
   headless: !process.env.DISPLAY,
@@ -154,6 +155,11 @@ try {
     check(/隠している箇所 [1-9]/.test(await page.locator('.status').textContent()), 'the live mask covers the address');
     await button('すぐに隠す').click();
     check(!(await share.locator('body.on').count()), 'the live mask can be taken down');
+    await button('また見せる').click();
+    await share.close();
+    const [again] = await Promise.all([page.waitForEvent('popup'), button('開く').click()]);
+    await again.locator('body.on').waitFor({ timeout: 25_000 });
+    check(true, 'a new window gets the picture although nothing has changed');
   } else {
     console.log('skipped: the live mask needs a display');
   }
@@ -165,4 +171,4 @@ try {
   process.exitCode = 1;
 }
 await browser.close();
-server.close();
+server?.close();

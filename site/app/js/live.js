@@ -55,8 +55,18 @@ export class Live {
       toast('ウィンドウを開けませんでした。このサイトのポップアップを許可してください', true);
       return;
     }
-    this.share.addEventListener('load', () => this.showCover());
+    this.share.addEventListener('load', () => this.meetShare());
     app.render();
+  }
+
+  /** Start with a page that has appeared in the window to share. */
+  meetShare() {
+    const page = this.share && !this.share.closed ? this.share.document : null;
+    if (!page?.getElementById('picture') || page === this.page) return;
+    this.page = page;
+    this.showCover();
+    // The engine only hands out pictures that have changed.
+    if (this.engine) this.fixedChanged();
   }
 
   /** Step 2: the window or screen to take. */
@@ -77,10 +87,11 @@ export class Live {
       return;
     }
     await this.stop();
+    this.lastSign = null;
+    const [track] = stream.getVideoTracks();
     this.why = null;
     this.state = 'starting';
     this.media = stream;
-    const [track] = stream.getVideoTracks();
     this.wholeScreen = track.getSettings().displaySurface === 'monitor';
     track.onended = () => this.end('画面の取り込みは終了しました');
     track.onmute = () => (this.mutedAt = performance.now());
@@ -148,13 +159,12 @@ export class Live {
     } else {
       e.bitmap.close();
     }
-    this.shown = true;
     if (first) app.render();
     else this.update?.();
   }
 
   canShow() {
-    return !this.paused && this.share && !this.share.closed && this.share.document?.getElementById('picture');
+    return !this.paused && this.share && !this.share.closed && this.share.document === this.page;
   }
 
   uncover() {
@@ -179,7 +189,6 @@ export class Live {
 
   takeDown() {
     this.generation++;
-    this.shown = false;
     this.showCover();
   }
 
@@ -209,7 +218,15 @@ export class Live {
 
   /** Once a second: is the source still alive, and the shared window visible? */
   watch() {
+    this.meetShare();
+    const hidden = !!this.share && !this.share.closed && this.share.document?.visibilityState === 'hidden';
+    const closed = !this.share || this.share.closed;
+    if (hidden !== this.hidden || closed !== this.closed) {
+      Object.assign(this, { hidden, closed });
+      app.render();
+    }
     if (!this.engine) return;
+    if (this.state === 'starting' && !this.lastSign) this.nudge();
     const now = performance.now();
     const silent = this.mutedAt && now - this.mutedAt > STALE_MS;
     if (silent && this.state === 'running') {
@@ -220,12 +237,19 @@ export class Live {
       this.state = 'starting';
       this.fixedChanged();
     }
-    const hidden = !!this.share && !this.share.closed && this.share.document?.visibilityState === 'hidden';
-    const closed = !this.share || this.share.closed;
-    if (hidden !== this.hidden || closed !== this.closed) {
-      Object.assign(this, { hidden, closed });
-      app.render();
-    }
+  }
+
+  /**
+   * Now and then Chrome sends no picture at all of a screen on which nothing
+   * moves. It sends one when somebody new asks, and then to everyone.
+   */
+  async nudge() {
+    const [track] = this.media.getVideoTracks();
+    if (!('MediaStreamTrackProcessor' in window) || track.readyState !== 'live') return;
+    const reader = new MediaStreamTrackProcessor({ track }).readable.getReader();
+    setTimeout(() => reader.cancel(), 900);
+    const { value } = await reader.read();
+    value?.close();
   }
 
   end(why) {

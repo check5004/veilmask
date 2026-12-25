@@ -79,10 +79,13 @@ app.render = () => {
   if (!app.catalog) return;
   app.renderSide();
   const { current } = app;
-  $('main').replaceChildren(
-    ...(app.items.length || current ? [tabs()] : []),
-    current ? current.view() : welcome(),
-  );
+  const main = $('main');
+  const view = current ? current.view() : welcome();
+  // A view that is still there stays in place: moving it would take the
+  // cursor out of its text.
+  for (const old of [...main.children]) if (old !== view) old.remove();
+  if (!view.isConnected) main.append(view);
+  if (app.items.length || current) main.prepend(tabs());
 };
 
 const step = (direction, label, keys) =>
@@ -189,7 +192,7 @@ async function addText(text) {
 function add(item) {
   app.items.push(item);
   show(item);
-  if (item.kind === 'text') item.rescan().then(app.render);
+  if (item.kind === 'text') item.rescan().then(app.renderSide);
 }
 
 function close(item) {
