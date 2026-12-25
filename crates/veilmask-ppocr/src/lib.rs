@@ -17,6 +17,7 @@ mod rec;
 mod resize;
 
 use image::RgbImage;
+use veilmask_core::glyphs::fit_char_boxes;
 use veilmask_core::ocr::{OcrError, OcrLine, TextLocator};
 
 /// Most likely class and its probability for every time step of a batch of
@@ -97,7 +98,11 @@ impl<R: Runtime> PpOcr<R> {
 
 impl<R: Runtime + Send + Sync> TextLocator for PpOcr<R> {
     fn locate(&self, image: &RgbImage) -> Result<Vec<OcrLine>, OcrError> {
-        self.read(image).map_err(OcrError::Engine)
+        let mut lines = self.read(image).map_err(OcrError::Engine)?;
+        for line in &mut lines {
+            fit_char_boxes(image, line);
+        }
+        Ok(lines)
     }
 
     fn name(&self) -> String {

@@ -8,7 +8,7 @@ use ort::session::Session;
 use ort::value::TensorRef;
 use std::path::Path;
 use std::sync::Mutex;
-use veilmask_core::TextLocator;
+use veilmask_core::{Rect, TextLocator};
 use veilmask_core::ocr::OcrLine;
 use veilmask_ocr::{DET_MODEL, DICT, OcrOptions, PaddleOcr, REC_MODEL};
 use veilmask_ppocr::{Batch, Decoded, Options, PpOcr, Runtime};
@@ -79,32 +79,26 @@ impl Ort {
     }
 }
 
-/// Share of the characters in `a` that `b` reads in the same line of text at
-/// the same place (each side within 3 pixels).
+/// How many of the characters in `a` have a twin in `b`: the same line of text
+/// and the same place (each side within 3 pixels).
 fn agreement(a: &[OcrLine], b: &[OcrLine]) -> (usize, usize) {
+    let near = |x: i32, y: i32| (x - y).abs() <= 3;
+    let across = |p: &Rect, q: &Rect| near(p.x, q.x) && near(p.right(), q.right());
     let (mut same, mut all) = (0, 0);
     for l in a {
         let n = l.text.chars().count();
         all += n;
-        let near = |x: i32, y: i32| (x - y).abs() <= 3;
-        let twin = b.iter().any(|m| {
+        let twin = b.iter().find(|m| {
             m.text == l.text
-                && near(m.bbox.x, l.bbox.x)
+                && across(&m.bbox, &l.bbox)
                 && near(m.bbox.y, l.bbox.y)
-                && near(m.bbox.right(), l.bbox.right())
                 && near(m.bbox.bottom(), l.bbox.bottom())
-                && match (&m.char_boxes, &l.char_boxes) {
-                    (Some(p), Some(q)) => {
-                        p.len() == q.len()
-                            && p.iter()
-                                .zip(q)
-                                .all(|(p, q)| near(p.x, q.x) && near(p.right(), q.right()))
-                    }
-                    (p, q) => n == 0 || p.is_none() == q.is_none(),
-                }
         });
-        if twin {
-            same += n;
+        let boxes = twin.map(|m| (&m.char_boxes, &l.char_boxes));
+        if let Some((Some(p), Some(q))) = boxes {
+            // One character may end a little earlier or later than another
+            // when there is no clear gap: see `fit_char_boxes`.
+            same += p.iter().zip(q).filter(|(p, q)| across(p, q)).count();
         }
     }
     (same, all)
