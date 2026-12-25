@@ -17,21 +17,19 @@
 //!    target name after all of the above succeeded.
 
 use crate::analyzer::{Analyzer, AnalyzerOptions, FrameKind};
-use crate::ffmpeg::{
-    self, EncoderChoice, FfmpegError, FrameReader, FrameWriter, VideoInfo, WriterOptions,
-};
+use crate::ffmpeg::FfmpegError;
+use crate::media::{FrameRead, FrameWrite, Media};
 use crate::motion::{self, Gray, Shift};
 use crate::track::{self, ManualMask};
 use image::RgbImage;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
-use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{SyncSender, sync_channel};
-use std::time::Instant;
 use veilmask_core::imaging::{MaskOp, apply_masks_rgb};
 use veilmask_core::ocr::TextLocator;
 use veilmask_core::{Class, Profile, Rect, Scanner};
+use web_time::Instant;
 
 #[derive(Debug, Clone)]
 pub struct VideoOptions {
@@ -135,6 +133,9 @@ pub enum VideoError {
     Ffmpeg(#[from] FfmpegError),
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),
+    /// Reading or writing the video failed outside of FFmpeg.
+    #[error("{0}")]
+    Media(String),
     #[error("cancelled")]
     Cancelled,
     #[error("automatic detection needs the OCR models: {0}")]
@@ -142,9 +143,6 @@ pub enum VideoError {
 }
 
 pub struct VideoJob<'a> {
-    pub input: PathBuf,
-    pub output: PathBuf,
-    pub ffmpeg: PathBuf,
     pub profile: &'a Profile,
     pub scanner: Scanner,
     pub locator: Option<&'a dyn TextLocator>,
@@ -164,18 +162,22 @@ struct FrameMasks {
 /// Progress callback: return `false` to cancel.
 pub type ProgressFn<'a> = dyn FnMut(Progress) -> bool + 'a;
 
-pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport, VideoError> {
+pub fn process(
+    job: &VideoJob,
+    media: &dyn Media,
+    progress: &mut ProgressFn,
+) -> Result<VideoReport, VideoError> {
     if job.options.auto_detect && job.locator.is_none() {
         return Err(VideoError::NoOcr("OCR engine not loaded".into()));
     }
-    let info = ffmpeg::probe(&job.ffmpeg, &job.input)?;
+    let info = media.info();
     if job.options.check_only {
         if job.locator.is_none() {
             return Err(VideoError::NoOcr("OCR engine not loaded".into()));
         }
-        let t = std::time::Instant::now();
+        let t = Instant::now();
         let total = info.estimated_frames();
-        let leaks = verify(job, &info, &job.input, 0, total, progress)?;
+        let leaks = verify(job, &mut *media.read_input()?, 0, total, progress)?;
         return Ok(VideoReport {
             width: info.width,
             height: info.height,
@@ -188,28 +190,18 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
             ..Default::default()
         });
     }
-    let encoder = ffmpeg::pick_encoder(&job.ffmpeg, &job.output)?;
     let mut report = VideoReport {
         width: info.width,
         height: info.height,
         fps: info.fps,
-        encoder: encoder.name.clone(),
+        encoder: media.encoder()?,
         ..Default::default()
     };
 
-    let t0 = std::time::Instant::now();
-    let tmp = temp_output(&job.output);
+    let t0 = Instant::now();
     let can_verify = job.options.verify && job.locator.is_some();
     let stream_verify = can_verify && !job.options.verify_output_file;
-    let (mut masks, first_leaks) = first_pass(
-        job,
-        &info,
-        &encoder,
-        &tmp,
-        stream_verify,
-        &mut report,
-        progress,
-    )?;
+    let (mut masks, first_leaks) = first_pass(job, media, stream_verify, &mut report, progress)?;
     report.frames = masks.len() as u64;
     let total = masks.len() as u64;
     let mut first_leaks = Some(first_leaks);
@@ -231,12 +223,10 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
             };
             let (leaks, secs) = render(
                 job,
-                &info,
-                &encoder,
+                media,
                 &masks,
                 &extra,
                 &full_frame,
-                &tmp,
                 round,
                 total,
                 check,
@@ -259,7 +249,7 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
             Some(l) => l,
             None => {
                 let t = Instant::now();
-                let l = verify(job, &info, &tmp, round, total, progress)?;
+                let l = verify(job, &mut *media.read_output()?, round, total, progress)?;
                 report.seconds_verify += t.elapsed().as_secs_f64();
                 l
             }
@@ -276,12 +266,10 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
             report.full_frame_masked = full_frame.clone();
             render(
                 job,
-                &info,
-                &encoder,
+                media,
                 &masks,
                 &extra,
                 &full_frame,
-                &tmp,
                 round + 1,
                 total,
                 None,
@@ -308,17 +296,8 @@ pub fn process(job: &VideoJob, progress: &mut ProgressFn) -> Result<VideoReport,
     // Free memory before the rename.
     masks.clear();
     report.seconds_total = t0.elapsed().as_secs_f64();
-    std::fs::rename(&tmp, &job.output).or_else(|_| {
-        std::fs::copy(&tmp, &job.output)?;
-        std::fs::remove_file(&tmp)
-    })?;
+    media.commit()?;
     Ok(report)
-}
-
-fn temp_output(output: &Path) -> PathBuf {
-    let ext = output.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
-    let stem = output.file_stem().and_then(|s| s.to_str()).unwrap_or("out");
-    output.with_file_name(format!(".{stem}.veilmask-partial.{ext}"))
 }
 
 /// Called for every analysed frame with all masks known so far.
@@ -326,13 +305,13 @@ type FrameSink<'s> = dyn FnMut(u64, &RgbImage, &[FrameMasks]) -> Result<(), Vide
 
 fn analyze(
     job: &VideoJob,
-    info: &VideoInfo,
+    media: &dyn Media,
     report: &mut VideoReport,
     progress: &mut ProgressFn,
     sink: &mut FrameSink,
 ) -> Result<Vec<FrameMasks>, VideoError> {
-    let total = info.estimated_frames();
-    let mut reader = FrameReader::open(&job.ffmpeg, &job.input, info)?;
+    let total = media.info().estimated_frames();
+    let mut reader = media.read_input()?;
     let mut analyzer = match (job.options.auto_detect, job.locator) {
         (true, Some(loc)) => Some(Analyzer::new(
             loc,
@@ -491,12 +470,10 @@ fn masks_for(
 #[allow(clippy::too_many_arguments)]
 fn render(
     job: &VideoJob,
-    info: &VideoInfo,
-    encoder: &EncoderChoice,
+    media: &dyn Media,
     masks: &[FrameMasks],
     extra: &BTreeMap<u64, Vec<(Rect, Class)>>,
     full_frame: &[u64],
-    tmp: &Path,
     round: u32,
     total: u64,
     check: Option<&BTreeSet<u64>>,
@@ -519,17 +496,8 @@ fn render(
         acc.1 += fm.shift.1 as i64;
         prefix.push(acc);
     }
-    let mut reader = FrameReader::open(&job.ffmpeg, &job.input, info)?;
-    let mut writer = FrameWriter::create(
-        &job.ffmpeg,
-        &job.input,
-        tmp,
-        info,
-        encoder,
-        &WriterOptions {
-            keep_audio: job.options.keep_audio,
-        },
-    )?;
+    let mut reader = media.read_input()?;
+    let mut writer = media.write_output(job.options.keep_audio)?;
     let pad = job.options.effective_pad() as usize;
     let mut j = 0usize;
     while let Some(mut frame) = reader.next_frame()? {
@@ -585,39 +553,34 @@ type Leaks = BTreeMap<u64, Vec<(Rect, Class)>>;
 /// Analysis, rendering and the first verification in one pass over the
 /// input. A frame is masked and sent to the encoder as soon as the masks of
 /// all frames it takes padding from are known, and to the checker thread,
-/// which OCRs it again with its own engine while analysis goes on.
-#[allow(clippy::too_many_arguments)]
+/// which OCRs it again with its own engine while analysis goes on. Where
+/// there are no threads (the browser), it is checked right away.
 fn first_pass(
     job: &VideoJob,
-    info: &VideoInfo,
-    encoder: &EncoderChoice,
-    tmp: &Path,
+    media: &dyn Media,
     stream_verify: bool,
     report: &mut VideoReport,
     progress: &mut ProgressFn,
 ) -> Result<(Vec<FrameMasks>, Option<Leaks>), VideoError> {
-    let writer = FrameWriter::create(
-        &job.ffmpeg,
-        &job.input,
-        tmp,
-        info,
-        encoder,
-        &WriterOptions {
-            keep_audio: job.options.keep_audio,
-        },
-    )?;
+    let info = media.info();
+    let writer = media.write_output(job.options.keep_audio)?;
     let cancel = AtomicBool::new(false);
     let checked = AtomicU64::new(0);
     std::thread::scope(|s| {
         let mut checker_thread = None;
-        let mut tx = None;
-        if stream_verify && let Some(loc) = job.verify_locator.or(job.locator) {
+        let mut check = Check::Off;
+        let checker = job.verify_locator.or(job.locator).filter(|_| stream_verify);
+        if let Some(loc) = checker
+            && cfg!(target_family = "wasm")
+        {
+            check = Check::Here(Box::new(Checker::new(job, loc)), 0.0);
+        } else if let Some(loc) = checker {
             // Enough frames to smooth out slow frames on either side,
             // within about 400 MB.
             let frame_bytes = (info.width as usize * info.height as usize * 3).max(1);
             let cap = (400_000_000 / frame_bytes).clamp(4, 64);
             let (t, rx) = sync_channel::<(u64, RgbImage, Vec<Rect>)>(cap);
-            tx = Some(t);
+            check = Check::Thread(t);
             let (cancel, checked) = (&cancel, &checked);
             checker_thread = Some(s.spawn(move || {
                 let mut c = Checker::new(job, loc);
@@ -646,24 +609,42 @@ fn first_pass(
                 pending: VecDeque::new(),
                 prefix: Vec::new(),
                 writer,
-                tx,
+                check,
                 pad: job.options.effective_pad() as usize,
                 seconds: 0.0,
             };
             let t = Instant::now();
-            let masks = analyze(job, info, report, progress, &mut |i, frame, masks| {
+            let masks = analyze(job, media, report, progress, &mut |i, frame, masks| {
                 st.push(job, i, frame, masks)
             })?;
             st.finish(job, &masks)?;
-            report.seconds_analyze = t.elapsed().as_secs_f64() - st.seconds;
-            report.seconds_render = st.seconds;
-            let Streamer { writer, tx, .. } = st;
-            drop(tx);
+            let Streamer {
+                writer,
+                check,
+                seconds,
+                ..
+            } = st;
+            report.seconds_analyze = t.elapsed().as_secs_f64() - seconds;
+            report.seconds_render = seconds;
+            let leaks = match check {
+                Check::Here(mut c, busy) => {
+                    let t = Instant::now();
+                    c.finish();
+                    report.seconds_verify = busy + t.elapsed().as_secs_f64();
+                    report.seconds_render -= busy;
+                    Some(c.leaks)
+                }
+                Check::Thread(tx) => {
+                    drop(tx); // This ends the thread.
+                    None
+                }
+                Check::Off => None,
+            };
             let t = Instant::now();
             writer.finish()?;
             report.seconds_render += t.elapsed().as_secs_f64();
             let Some(h) = checker_thread else {
-                return Ok((masks, None));
+                return Ok((masks, leaks));
             };
             while !h.is_finished() {
                 if !progress(Progress {
@@ -687,17 +668,25 @@ fn first_pass(
     })
 }
 
+/// How the masked frames of the first pass are checked.
+enum Check<'a> {
+    Off,
+    Thread(SyncSender<(u64, RgbImage, Vec<Rect>)>),
+    /// On this thread; with the seconds spent.
+    Here(Box<Checker<'a>>, f64),
+}
+
 /// Masks frames of the first pass in order, as soon as their padding is known.
-struct Streamer {
+struct Streamer<'a> {
     pending: VecDeque<(u64, RgbImage)>,
     prefix: Vec<(i64, i64)>,
-    writer: FrameWriter,
-    tx: Option<SyncSender<(u64, RgbImage, Vec<Rect>)>>,
+    writer: Box<dyn FrameWrite>,
+    check: Check<'a>,
     pad: usize,
     seconds: f64,
 }
 
-impl Streamer {
+impl Streamer<'_> {
     fn push(
         &mut self,
         job: &VideoJob,
@@ -743,9 +732,15 @@ impl Streamer {
         let rects: Vec<Rect> = items.iter().map(|&(r, _)| r).collect();
         mask_frame(job, &mut frame, items);
         self.writer.write(&frame)?;
-        if let Some(tx) = &self.tx {
+        match &mut self.check {
+            Check::Off => {}
             // A closed channel means the checker stopped; its result says why.
-            let _ = tx.send((j, frame, rects));
+            Check::Thread(tx) => _ = tx.send((j, frame, rects)),
+            Check::Here(c, seconds) => {
+                let t = Instant::now();
+                c.check(j, frame, rects);
+                *seconds += t.elapsed().as_secs_f64();
+            }
         }
         Ok(())
     }
@@ -844,8 +839,7 @@ impl<'a> Checker<'a> {
 
 fn verify(
     job: &VideoJob,
-    info: &VideoInfo,
-    tmp: &Path,
+    reader: &mut dyn FrameRead,
     round: u32,
     total: u64,
     progress: &mut ProgressFn,
@@ -853,14 +847,6 @@ fn verify(
     let Some(loc) = job.verify_locator.or(job.locator) else {
         return Ok(BTreeMap::new());
     };
-    let out_info = ffmpeg::probe(&job.ffmpeg, tmp)?;
-    let info = VideoInfo {
-        width: out_info.width,
-        height: out_info.height,
-        fps: info.fps,
-        ..out_info
-    };
-    let mut reader = FrameReader::open(&job.ffmpeg, tmp, &info)?;
     let mut checker = Checker::new(job, loc);
     let mut j = 0u64;
     while let Some(frame) = reader.next_frame()? {

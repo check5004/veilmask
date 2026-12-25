@@ -2,13 +2,15 @@
 
 # veilmask
 
-**テキスト・画像・動画に写り込んだシークレットや個人情報を、完全ローカルで自動マスクするデスクトップアプリ**（Windows / macOS / Linux、Rust 製）
+**テキスト・画像・動画に写り込んだシークレットや個人情報を、完全ローカルで自動マスクするアプリ**（ブラウザ版 / Windows / macOS / Linux、Rust 製）
+
+🌐 **インストールせずに使う（ブラウザ版）**: <https://veilmask.tates.app/app/>
 
 📖 **イラストと画面写真つきの紹介・使い方ページ**: <https://veilmask.tates.app/>
 
 > Local-only, cross-platform tool that masks secrets and personal information in text, images and videos before you share them with AI or upload them. Written in Rust. MIT OR Apache-2.0.
 
-- 🔒 **完全ローカル**：ネットワークには一切接続しません。OCR モデルも同梱です。
+- 🔒 **完全ローカル**：アプリはネットワークに一切接続しません。OCR モデルも同梱です。ブラウザ版も処理はすべてブラウザの中で行い、ファイルをどこにも送りません。
 - 🗂 **機密レベルで分類**：シークレット / 個人情報 / システム固有ID / インフラ情報 / 手がかり（日時・金額・番号）の 5 段階。用途別プロファイルで「ログ解析ではシークレットだけ隠す」などを切り替え。
 - 🎞 **動画で 1 フレームもマスクが剥がれない設計**：変化した部分だけを読む解析 + スクロール・ウィンドウ移動への追従 + 書き出しと同時に全フレームを再検証。書き出し済みの動画を後から「検証だけ実行」もできます。
 - 📡 **画面共有のライブマスク**：会議で見せる画面を取り込み、機密を隠した映像だけを専用ウィンドウに出します。会議アプリではそのウィンドウを共有します。
@@ -17,7 +19,26 @@
 - ✍️ **手動マスク**：画像・動画の上をドラッグで追加。動画では内容に追従します。
 - 📋 **Ctrl+V で追加**：クリップボードの画像・ファイル・テキストをそのまま貼り付け。
 
-## 使い方
+## ブラウザ版
+
+<https://veilmask.tates.app/app/> を開くだけで使えます。テキスト・画像・動画・画面共有のライブマスクに対応し、検出のルールとマスクの処理はアプリ版と同じ Rust のコードです（WebAssembly）。
+
+- パソコンの Chrome / Edge の新しい版をおすすめします。初回だけ OCR モデルなど約 30 MB を読み込みます。
+- ファイルを送る先がありません。ページの Content Security Policy で、配信元のサーバー以外との通信をブラウザに禁止させています（[`site/_headers`](site/_headers)）。
+- マスクの余白、常に隠す語句、独自ルールなどの設定は、そのブラウザの中（localStorage）だけに保存します。
+
+アプリ版との違い:
+
+| | ブラウザ版 | アプリ版 |
+|---|---|---|
+| 動画の処理時間（4 コア、CPU だけ） | アプリ版のおよそ 3 倍 | — |
+| 動画の大きさ | 書き出した動画をメモリに置くため、長い録画には不向き | 制限なし |
+| 読み込める動画 | ブラウザが再生できる形式（MP4 / MOV / WebM / MKV など） | FFmpeg が読める形式すべて |
+| ライブマスク | Chrome / Edge。共有用ウィンドウは一部でも見える位置に置く | アプリのウィンドウとして動く |
+| まとめて処理・自動化 | できない | `veilmask-cli` |
+| ネット接続 | 開くときに必要 | 不要 |
+
+## 使い方（アプリ版）
 
 1. [Releases](../../releases) から OS に合ったファイルをダウンロードして展開します。
 2. `veilmask`（Windows は `veilmask.exe`、macOS は `veilmask.app`）を起動します。
@@ -140,6 +161,13 @@ cargo run -p veilmask-app               # GUI
 cargo test --workspace
 scripts/e2e.sh target/release/veilmask-cli   # 動画の E2E テスト (ffmpeg, Pillow が必要)
 scripts/e2e-live.sh target/release/veilmask-cli target/release/examples/live_video   # ライブマスクの E2E テスト
+```
+
+ブラウザ版は次の手順で作ります。できあがった `dist/` を配信すれば動きます（`site/_headers` のヘッダーが必要です）。
+
+```sh
+scripts/build-web.sh dist
+npm install --no-save playwright-core && node scripts/e2e-web.mjs dist   # Chrome での E2E テスト
 ```
 
 Linux でのビルドには `libpipewire-0.3-dev libclang-dev libxcb1-dev` が必要です。

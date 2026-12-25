@@ -19,6 +19,9 @@ crates/
   veilmask-live   画面の取り込みとライブマスク
   veilmask-cli    コマンドライン
   veilmask-app    デスクトップ GUI (egui / eframe)
+  veilmask-ppocr  ONNX Runtime に依存しない PP-OCRv5 の前後処理（ブラウザ版用）
+  veilmask-web    ブラウザ版のエンジン（WebAssembly）
+site/app/         ブラウザ版の画面とワーカー（ビルドなしの HTML / CSS / JS）
 ```
 
 | 領域 | 採用 | ライセンス | 理由 |
@@ -151,6 +154,30 @@ crates/
 画面全体を取り込むときは、共有用ウィンドウの場所を灰色で塗ってから処理する（合わせ鏡を防ぐ）。Windows の「キャプチャから除外」は会議アプリからも見えなくなるので使えない。
 
 テスト: `testing.rs` の疑似 OCR による単体テスト（スクロール、繰り返す行、フェード、設定変更、OCR 失敗）と、`scripts/e2e-live.sh`（スクロール動画をライブマスクに通し、`--check-only` で全フレームを確認。CI で実行）。
+
+## ブラウザ版（veilmask-web、site/app/）
+
+検出・配置の推定・マスク・動画の解析と検証・ライブマスクは、アプリ版と同じクレートを WebAssembly にしたもの。環境に依存する次の 3 つだけを差し替える。
+
+| | アプリ版 | ブラウザ版 |
+|---|---|---|
+| OCR | oar-ocr（veilmask-ocr） | veilmask-ppocr + onnxruntime-web |
+| 動画の読み書き | FFmpeg の子プロセス（`FfmpegMedia`） | WebCodecs + Mediabunny（`Media` trait の `WebMedia`） |
+| 画面の取り込み | xcap | `getDisplayMedia` |
+
+```
+ページ (main.js) ── engine-worker × 用途ごと（編集・読み取り・動画・ライブ）
+                      │  └── ocr-worker ── reader-worker × N（認識を 1 行ずつ分担）
+                      └── media-worker（動画の読み書き）
+```
+
+- **同期呼び出し**：エンジンは OCR や動画の読み書きを普通の関数として呼ぶ。ワーカーの中で `SharedArrayBuffer` と `Atomics.wait` を使って答えを待つ（sync.js）。このためページは cross-origin isolated でなければならない（`site/_headers`）。
+- **OCR の一致**：`veilmask-ppocr` は oar-ocr と同じ手順（縮小・枠の抽出・切り出し・4 行ずつの幅揃え・CTC）を移植したもので、`tests/parity.rs` が両者の読み取り結果を比べる。認識モデルには読み込むときに ArgMax と ReduceMax を付け足し、大きな確率表を持ち帰らずに済ませる（models.js）。
+- **GPU**：まず CPU で使えるようにし、裏で WebGPU を準備する。試し読みで CPU と結果が同じで、しかも速い場合だけ切り替える。途中で失敗したら CPU に戻る。
+- **動画**：各フレームの時刻は元の動画のまま（可変フレームレートも保つ）。マスク後の画素だけをエンコーダーに渡し、題名や位置情報は書かない。H.264 が書けないブラウザでは WebM にする。
+- **送信しないことの担保**：Content Security Policy の `connect-src 'self'` で、配信元以外への通信をブラウザに禁止させる。配信元は静的なファイルを返すだけで、受け取る口がない。
+- **ライブマスク**：設定が変わると世代番号を進め、共有用ウィンドウをすぐ無地にする。古い世代で作ったフレームは捨てる。取り込みが終わったり、ワーカーが止まったりしたときも無地にする。
+- **公開**：Cloudflare Pages が `scripts/build-web.sh dist` を実行し、`dist` を配信する。1 ファイル 25 MiB の制限があるため、WebGPU 用の ONNX Runtime は gzip で置いて読み込むときに展開する。
 
 ## 性能とスペック判定
 

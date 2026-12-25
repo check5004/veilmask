@@ -11,7 +11,7 @@ use veilmask_core::ocr::{
 use veilmask_core::spec::Capabilities;
 use veilmask_core::{Engine, Profile};
 use veilmask_ocr::{OcrOptions, PaddleOcr};
-use veilmask_video::{ManualMask, VideoJob, VideoOptions};
+use veilmask_video::{FfmpegMedia, ManualMask, VideoJob, VideoOptions};
 
 #[derive(Parser)]
 #[command(
@@ -288,10 +288,8 @@ fn main() -> Result<()> {
             } else {
                 None
             };
+            let media = FfmpegMedia::open(ffmpeg, input, out.clone())?;
             let job = VideoJob {
-                input,
-                output: out.clone(),
-                ffmpeg,
                 profile: &profile,
                 scanner: engine.scanner(&profile),
                 locator: ocr.as_ref().map(|o| o as &dyn TextLocator),
@@ -303,7 +301,7 @@ fn main() -> Result<()> {
                 options,
             };
             let mut last = std::time::Instant::now();
-            let report = veilmask_video::process(&job, &mut |p| {
+            let report = veilmask_video::process(&job, &media, &mut |p| {
                 if last.elapsed().as_millis() > 500 {
                     eprint!("\r{:?} {}/{}      ", p.stage, p.frame, p.total);
                     last = std::time::Instant::now();

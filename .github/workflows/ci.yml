@@ -1,12 +1,13 @@
 name: CI
 
-# The web page (site/) and the docs do not affect the build.
+# The intro page (site/ without the browser version in site/app/) and the docs
+# do not affect the build.
 on:
   push:
     branches: [main]
-    paths-ignore: ["site/**", "scripts/site/**", "**.md"]
+    paths: ["**", "!site/**", "site/app/**", "site/_headers", "!scripts/site/**", "!**.md"]
   pull_request:
-    paths-ignore: ["site/**", "scripts/site/**", "**.md"]
+    paths: ["**", "!site/**", "site/app/**", "site/_headers", "!scripts/site/**", "!**.md"]
 
 permissions:
   contents: read
@@ -56,6 +57,7 @@ jobs:
   # check that the verification pass reports no remaining findings.
   e2e:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
@@ -72,3 +74,18 @@ jobs:
         env:
           VEILMASK_MODELS: models
         run: scripts/e2e-live.sh target/release/veilmask-cli target/release/examples/live_video
+
+  # Build the browser version, and use it in Chrome: text, an image, a video
+  # and the live mask.
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: scripts/build-web.sh dist
+      - run: npm install --no-save playwright-core@1.66.1
+      - run: xvfb-run -a -s "-screen 0 1600x1200x24" node scripts/e2e-web.mjs dist

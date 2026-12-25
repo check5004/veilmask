@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>veilmask の紹介と使い方</title>
-<meta name="description" content="スクリーンショット・録画・ログに写り込んだ API キーや個人情報を、PC の中だけで自動マスクする無料アプリ「veilmask」の紹介と使い方。Windows・Mac・Linux 対応。">
+<meta name="description" content="スクリーンショット・録画・ログに写り込んだ API キーや個人情報を、PC の中だけで自動マスクする無料アプリ「veilmask」の紹介と使い方。ブラウザ版はインストール不要。Windows・Mac・Linux 対応。">
 <link rel="canonical" href="https://veilmask.tates.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="veilmask の紹介と使い方">
@@ -37,7 +37,7 @@
   <nav class="scroll" aria-label="ページ内の目次">
     <a href="#modes">選べるモード</a><a href="#start">はじめかた</a><a href="#image">画像</a><a href="#text">テキスト</a><a href="#video">動画</a><a href="#live">画面共有</a><a href="#help">困ったとき</a>
   </nav>
-  <a class="open" href="#start">ダウンロード</a>
+  <a class="open" href="app/">ブラウザで使う</a>
 </header>
 
 <main>
@@ -45,8 +45,8 @@
   <div class="say">
     <h1>スクショも録画も、<wbr>機密だけ隠して<wbr>渡せるアプリ</h1>
     <p>API キー、パスワード、氏名、メールアドレス。画面に写り込んだ機密を自動で見つけて塗りつぶします。ファイルが PC の外に出ることはありません。</p>
-    <p class="cta"><a class="btn" id="dl" href="#start">ダウンロード</a><a class="btn line" href="#image">使い方を見る</a></p>
-    <ul class="facts"><li>無料・オープンソース</li><li>PC の中だけで動く</li><li>Windows・Mac・Linux</li></ul>
+    <p class="cta"><a class="btn" href="app/">ブラウザで使う</a><a class="btn line" id="dl" href="#start">ダウンロード</a><a class="btn line" href="#image">使い方を見る</a></p>
+    <ul class="facts"><li>無料・オープンソース</li><li>PC の中だけで動く</li><li>インストール不要</li><li>Windows・Mac・Linux</li></ul>
   </div>
   <img class="hero-art" src="img/art-hero.webp" width="1536" height="1232" alt="ノートパソコンの画面の機密にだけ赤い帯がかかり、上から薄い布がかぶさっている。手前の人が指を口に当てている">
 </section>
@@ -118,14 +118,23 @@
 
 <section class="band tint" id="start">
   <h2>はじめかた</h2>
-  <p class="lead">パソコン用のアプリです。ダウンロードして展開すれば使えます。会員登録やインストールはありません。</p>
+  <p class="lead">ブラウザ版なら、開くだけで使えます。会員登録はありません。</p>
+  <div class="web">
+    <div><h3>ブラウザ版</h3>
+      <p>パソコンの Chrome か Edge の新しい版で開いてください。画像、テキスト、動画、画面共有のすべてに対応しています。</p>
+      <p>ファイルはブラウザの中だけで処理し、どこにも送りません。最初に読み取り用のデータ（約 30 MB）を読み込みます。</p></div>
+    <a class="btn" href="app/">ブラウザで使う</a>
+  </div>
+
+  <h3 class="sub">アプリ版</h3>
+  <p>動画の書き出しはアプリ版のほうが速く終わります。長い録画をよく扱う人や、ネットにつながらない PC で使う人に向いています。ダウンロードして展開すれば使えます。</p>
   <ul class="os" id="os">
     <li data-os="windows"><h3>Windows</h3><p>64 ビット版</p><a class="btn" href="https://github.com/check5004/veilmask/releases/latest">ダウンロード</a><small>veilmask-…-windows-x64.zip</small></li>
     <li data-os="macos"><h3>Mac</h3><p>Apple シリコン（M1 以降）、macOS 12 以降</p><a class="btn" href="https://github.com/check5004/veilmask/releases/latest">ダウンロード</a><small>veilmask-…-macos-arm64.zip</small></li>
     <li data-os="linux"><h3>Linux</h3><p>Ubuntu 24.04、Debian 13 以降（64 ビット）</p><a class="btn" href="https://github.com/check5004/veilmask/releases/latest">ダウンロード</a><small>veilmask-…-linux-x64.tar.gz</small></li>
   </ul>
 
-  <h3 class="sub">はじめて開くとき</h3>
+  <h3 class="sub">アプリ版をはじめて開くとき</h3>
   <p>開発元の証明書（有料）を付けていないため、Windows と Mac では最初に警告が出ます。次の手順で開けます。</p>
   <div class="three">
     <article><svg viewBox="0 0 340 210" class="art b" role="img" aria-label="Windows の警告画面。詳細情報を押してから、実行を押す"><rect x="42" y="22" width="256" height="166" rx="6" fill="#0a5fb4"/><text x="60" y="54" font-size="17" font-weight="700" fill="#fff">Windows によって PC が</text><text x="60" y="78" font-size="17" font-weight="700" fill="#fff">保護されました</text><text x="60" y="112" font-size="15" fill="#fff" text-decoration="underline">詳細情報</text><rect x="136" y="142" width="68" height="30" fill="#fff"/><text x="170" y="163" font-size="15" text-anchor="middle" font-weight="700" fill="#0a3b78">実行</text><rect x="212" y="142" width="72" height="30" fill="none" stroke="#fff" stroke-width="2"/><text x="248" y="163" font-size="14" text-anchor="middle" fill="#fff">実行しない</text><g transform="translate(142 107)"><circle r="13" fill="#fd6951"/><text y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#01154e">1</text></g><g transform="translate(136 142)"><circle r="13" fill="#fd6951"/><text y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#01154e">2</text></g></svg>
@@ -310,7 +319,7 @@ veilmask-cli strip photo.jpg</pre></div>
 <section class="band end">
   <h2>まず 1 枚、スクリーンショットで試す</h2>
   <p>撮って、Ctrl+V で貼るだけです。</p>
-  <p class="cta"><a class="btn" href="#start">ダウンロード</a><a class="btn line" href="https://github.com/check5004/veilmask">GitHub で見る</a></p>
+  <p class="cta"><a class="btn" href="app/">ブラウザで使う</a><a class="btn line" href="#start">ダウンロード</a><a class="btn line" href="https://github.com/check5004/veilmask">GitHub で見る</a></p>
 </section>
 </main>
 

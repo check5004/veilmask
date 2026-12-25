@@ -8,10 +8,11 @@ use crate::geometry::Rect;
 use crate::layout::{self, LineHit};
 use crate::text::Scanner;
 use image::RgbImage;
+use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
 /// One recognised line of text.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct OcrLine {
     pub text: String,
     /// Bounding box of the whole line.

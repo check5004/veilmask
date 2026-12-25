@@ -13,6 +13,10 @@ veilmask-video.workspace = true
 image.workspace = true
 log.workspace = true
 thiserror.workspace = true
+web-time.workspace = true
+
+# Capturing the screen. In the browser, getDisplayMedia does it.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
 xcap = "0.11"
 mouse_position = "0.1.4"
 

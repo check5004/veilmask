@@ -355,50 +355,53 @@ pub fn change_map_ignoring(
         .unwrap_or(1)
         .clamp(1, 16);
     let chunk = (h as usize).div_ceil(threads).max(1) as i32;
-    let parts: Vec<(Vec<u32>, Vec<u32>)> = std::thread::scope(|scope| {
-        let handles: Vec<_> = (0..threads as i32)
-            .map(|t| {
-                scope.spawn(move || {
-                    let (y0, y1) = (t * chunk, ((t + 1) * chunk).min(h));
-                    let mut row_counts = Vec::with_capacity((y1 - y0).max(0) as usize);
-                    let mut tile_count = vec![0u32; tiles_x * tiles_y];
-                    for y in y0..y1 {
-                        let mut count = 0u32;
-                        let row = y * w;
-                        let skip: &[(i32, i32)] = ignored_x
-                            .get(y as usize)
-                            .map(|v| v.as_slice())
-                            .unwrap_or(&[]);
-                        for x in 0..w {
-                            let ci = ((row + x) * 3) as usize;
-                            if px_eq(c, ci, p, ci) {
-                                continue;
-                            }
-                            if skip.iter().any(|&(a, b)| x >= a && x < b) {
-                                continue;
-                            }
-                            let explained = shifts.iter().any(|&(dx, dy)| {
-                                let (sx, sy) = (x - dx, y - dy);
-                                sx >= 0
-                                    && sy >= 0
-                                    && sx < w
-                                    && sy < h
-                                    && px_eq(c, ci, p, ((sy * w + sx) * 3) as usize)
-                            });
-                            if !explained {
-                                count += 1;
-                                tile_count[(y as u32 / TILE) as usize * tiles_x
-                                    + (x as u32 / TILE) as usize] += 1;
-                            }
-                        }
-                        row_counts.push(count);
-                    }
-                    (row_counts, tile_count)
-                })
-            })
-            .collect();
-        handles.into_iter().map(|h| h.join().unwrap()).collect()
-    });
+    let part = move |t: i32| {
+        let (y0, y1) = (t * chunk, ((t + 1) * chunk).min(h));
+        let mut row_counts = Vec::with_capacity((y1 - y0).max(0) as usize);
+        let mut tile_count = vec![0u32; tiles_x * tiles_y];
+        for y in y0..y1 {
+            let mut count = 0u32;
+            let row = y * w;
+            let skip: &[(i32, i32)] = ignored_x
+                .get(y as usize)
+                .map(|v| v.as_slice())
+                .unwrap_or(&[]);
+            for x in 0..w {
+                let ci = ((row + x) * 3) as usize;
+                if px_eq(c, ci, p, ci) {
+                    continue;
+                }
+                if skip.iter().any(|&(a, b)| x >= a && x < b) {
+                    continue;
+                }
+                let explained = shifts.iter().any(|&(dx, dy)| {
+                    let (sx, sy) = (x - dx, y - dy);
+                    sx >= 0
+                        && sy >= 0
+                        && sx < w
+                        && sy < h
+                        && px_eq(c, ci, p, ((sy * w + sx) * 3) as usize)
+                });
+                if !explained {
+                    count += 1;
+                    tile_count
+                        [(y as u32 / TILE) as usize * tiles_x + (x as u32 / TILE) as usize] += 1;
+                }
+            }
+            row_counts.push(count);
+        }
+        (row_counts, tile_count)
+    };
+    let parts: Vec<(Vec<u32>, Vec<u32>)> = if threads == 1 {
+        vec![part(0)]
+    } else {
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = (0..threads as i32)
+                .map(|t| scope.spawn(move || part(t)))
+                .collect();
+            handles.into_iter().map(|h| h.join().unwrap()).collect()
+        })
+    };
     let mut tile_count = vec![0u32; tiles_x * tiles_y];
     let mut row_counts = Vec::with_capacity(h as usize);
     for (rows, tiles) in parts {
