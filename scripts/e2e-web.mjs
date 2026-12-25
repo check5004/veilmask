@@ -30,16 +30,18 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 async function serve() {
   const rules = [];
   for (const line of (await readFile(join(root, '_headers'), 'utf8')).split('\n')) {
-    if (line.startsWith('/')) rules.push([line.trim().replace('*', ''), []]);
+    if (line.startsWith('/')) rules.push([line.trim(), []]);
     else if (/^\s+\S/.test(line)) rules.at(-1)[1].push(line.trim().split(/: (.*)/s));
   }
   const server = createServer(async (req, res) => {
-    let path = normalize(new URL(req.url, 'http://x').pathname);
+    const asked = normalize(new URL(req.url, 'http://x').pathname);
+    let path = asked;
     if (path.endsWith('/')) path += 'index.html';
     if (!existsSync(join(root, path))) return res.writeHead(404).end();
     res.setHeader('Content-Type', TYPES[extname(path)] ?? 'application/octet-stream');
-    for (const [prefix, headers] of rules) {
-      if (path.startsWith(prefix)) for (const [k, v] of headers) res.setHeader(k, v);
+    for (const [rule, headers] of rules) {
+      const fits = rule.endsWith('*') ? asked.startsWith(rule.slice(0, -1)) : asked === rule;
+      if (fits) for (const [k, v] of headers) res.setHeader(k, v);
     }
     res.end(await readFile(join(root, path)));
   });
