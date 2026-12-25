@@ -8,7 +8,6 @@ pub mod class;
 pub mod engine;
 pub mod geometry;
 pub mod glyphs;
-pub mod glyphs;
 pub mod hints;
 pub mod imaging;
 pub mod layout;
