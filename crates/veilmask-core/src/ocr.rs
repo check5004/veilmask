@@ -65,8 +65,8 @@ pub struct MapOptions {
 impl Default for MapOptions {
     fn default() -> Self {
         MapOptions {
-            pad_ratio: 0.25,
-            min_pad: 3,
+            pad_ratio: DEFAULT_PADDING_PERCENT as f32 / 100.0,
+            min_pad: min_pad(DEFAULT_PADDING_PERCENT),
             join_adjacent_lines: true,
             layout: true,
         }
@@ -74,20 +74,26 @@ impl Default for MapOptions {
 }
 
 /// Default margin around detected text, in percent of the line height.
-pub const DEFAULT_PADDING_PERCENT: u32 = 25;
+pub const DEFAULT_PADDING_PERCENT: u32 = 0;
 /// Largest margin that can be chosen.
 pub const MAX_PADDING_PERCENT: u32 = 150;
 
+/// Smallest margin in pixels at `percent`, for tiny text: 3 from 25% on,
+/// shrinking along with the margin below that, so that 0 means none at all.
+const fn min_pad(percent: u32) -> i32 {
+    if percent >= 25 {
+        3
+    } else {
+        (3 * percent / 25) as i32
+    }
+}
+
 impl MapOptions {
     /// Set the margin around detected text, in percent of the line height.
-    /// Below the default, the minimum in pixels shrinks along with it, so
-    /// that 0 means no margin at all.
     pub fn with_padding_percent(mut self, percent: u32) -> MapOptions {
         let percent = percent.min(MAX_PADDING_PERCENT);
-        let default = MapOptions::default();
         self.pad_ratio = percent as f32 / 100.0;
-        self.min_pad = (default.min_pad * percent as i32 / DEFAULT_PADDING_PERCENT as i32)
-            .min(default.min_pad);
+        self.min_pad = min_pad(percent);
         self
     }
 
@@ -287,11 +293,13 @@ mod tests {
             at(DEFAULT_PADDING_PERCENT),
             MapOptions::default().pad(r, 20)
         );
+        assert_eq!(at(25), r.pad(5));
         assert_eq!(at(100), r.pad(20));
         assert_eq!(at(1000), at(MAX_PADDING_PERCENT));
-        // Small text keeps the minimum margin from the default upwards.
+        // Small text keeps the minimum margin from 25% upwards.
         let small = |p| MapOptions::default().with_padding_percent(p).pad(r, 4);
-        assert_eq!(small(DEFAULT_PADDING_PERCENT), r.pad(3));
+        assert_eq!(small(0), r);
+        assert_eq!(small(25), r.pad(3));
         assert_eq!(small(50), r.pad(3));
     }
 

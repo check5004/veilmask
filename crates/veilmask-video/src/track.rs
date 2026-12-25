@@ -202,7 +202,7 @@ impl Tracker {
 fn mismatch(prev: &RgbImage, cur: &RgbImage, rect: Rect, shift: Shift) -> Option<f32> {
     let r = rect.clip(cur.width(), cur.height())?;
     let (total, bad) = motion::region_mismatch(prev, cur, r, shift);
-    (total >= 32).then(|| bad as f32 / total as f32)
+    (total >= 32).then_some(bad as f32 / total as f32)
 }
 
 /// Motions found in the area around `rect` only. Picks up motion that is too

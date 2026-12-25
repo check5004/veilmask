@@ -4,7 +4,7 @@
 //! ```text
 //! cargo run --release -p veilmask-cli --example eval_gt -- \
 //!     [--gt eval/ground-truth] [--cache target/eval-ocr] \
-//!     [--profile strict] [--all-text] [--json out.json] [--detail] [--only 30,41]
+//!     [--profile strict] [--all-text] [--json out.json] [--detail] [--only 30,41] [--padding 25]
 //! ```
 //!
 //! OCR results are cached per image in `--cache`, so a second run only re-runs
@@ -25,7 +25,9 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 use veilmask_core::geometry::Rect;
-use veilmask_core::ocr::{MapOptions, OcrLine, TextLocator, detect_in_lines};
+use veilmask_core::ocr::{
+    DEFAULT_PADDING_PERCENT, MapOptions, OcrLine, TextLocator, detect_in_lines,
+};
 use veilmask_core::{Class, Engine};
 
 struct Args {
@@ -36,6 +38,7 @@ struct Args {
     detail: bool,
     all_text: bool,
     only: Option<Vec<String>>,
+    padding: u32,
 }
 
 fn parse_args() -> Args {
@@ -47,6 +50,7 @@ fn parse_args() -> Args {
         detail: false,
         all_text: false,
         only: None,
+        padding: DEFAULT_PADDING_PERCENT,
     };
     let mut it = std::env::args().skip(1);
     while let Some(k) = it.next() {
@@ -57,6 +61,12 @@ fn parse_args() -> Args {
             "--json" => a.json = Some(it.next().expect("--json file").into()),
             "--detail" => a.detail = true,
             "--all-text" => a.all_text = true,
+            "--padding" => {
+                a.padding = it
+                    .next()
+                    .and_then(|p| p.parse().ok())
+                    .expect("--padding percent")
+            }
             "--only" => {
                 a.only = Some(
                     it.next()
@@ -236,6 +246,7 @@ fn main() {
         }
     }
     let scanner = engine.scanner(&profile);
+    let map = MapOptions::default().with_padding_percent(a.padding);
     let mut ocr: Option<veilmask_ocr::PaddleOcr> = None;
 
     let mut by_class: BTreeMap<String, Tally> = BTreeMap::new();
@@ -281,7 +292,7 @@ fn main() {
             img["width"].as_u64().unwrap() as u32,
             img["height"].as_u64().unwrap() as u32,
         );
-        let dets = detect_in_lines(&scanner, &lines, MapOptions::default());
+        let dets = detect_in_lines(&scanner, &lines, map);
         let mut mask = Bitmap::new(w, h);
         for d in &dets {
             mask.fill(&d.rect);
