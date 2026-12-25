@@ -6,6 +6,7 @@
 #   app/wasm/     the engine (crates/veilmask-web)
 #   app/vendor/   onnxruntime-web and mediabunny, as published on npm
 #   app/models/   the OCR models
+# Cloudflare Pages runs this to publish https://veilmask.tates.app/.
 # Downloads are checked against the SHA-256 below and kept in $WEB_CACHE.
 set -euo pipefail
 OUT="${1:?usage: scripts/build-web.sh <out-dir>}"
@@ -48,6 +49,16 @@ fi
 cp -r "$ROOT/site/." "$OUT/"
 
 cd "$ROOT"
+if ! command -v cargo >/dev/null; then
+  # The build machines of Cloudflare Pages come without Rust.
+  curl -fsSL --retry 5 --retry-delay 3 -o "$CACHE/rustup-init" \
+    https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init
+  echo "dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13  $CACHE/rustup-init" | sha256sum -c --quiet
+  chmod +x "$CACHE/rustup-init"
+  "$CACHE/rustup-init" -y --quiet --no-modify-path --profile minimal --default-toolchain 1.100.1
+  export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
+fi
+if command -v rustup >/dev/null; then rustup target add wasm32-unknown-unknown; fi
 RUSTFLAGS="-C target-feature=+simd128" \
   cargo build --release --locked -p veilmask-web --target wasm32-unknown-unknown
 target="${CARGO_TARGET_DIR:-$ROOT/target}/wasm32-unknown-unknown/release"

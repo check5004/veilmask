@@ -42,6 +42,16 @@ configure options are in `FFMPEG-SOURCE.txt`.
 Linked statically through the `ort` crate. Copyright Microsoft Corporation.
 https://github.com/microsoft/onnxruntime
 
+The browser version uses the unmodified `onnxruntime-web` package from npm
+(`app/vendor/ort-*`), under the same license.
+
+## Mediabunny — MPL-2.0 (browser version)
+
+`app/vendor/mediabunny-*/mediabunny.min.mjs` is the unmodified bundle from the
+npm package `mediabunny`, which reads and writes video files in the browser.
+Copyright Vanilagy and contributors. The license text is next to the file.
+Source code: https://github.com/Vanilagy/mediabunny
+
 ## DirectML — Microsoft DirectML license (Windows archive)
 
 `DirectML.dll` is the unmodified DirectML redistributable that ships with the
@@ -78,9 +88,11 @@ Main ones:
 | Crate | License |
 |---|---|
 | egui / eframe | MIT OR Apache-2.0 |
+| wasm-bindgen, web-time (browser version) | MIT OR Apache-2.0 |
 | oar-ocr | Apache-2.0 |
 | ort | MIT OR Apache-2.0 |
 | image | MIT OR Apache-2.0 |
+| imageproc (browser version) | MIT |
 | regex | MIT OR Apache-2.0 |
 | rustfft | MIT OR Apache-2.0 |
 | xcap (screen capture) | Apache-2.0 |
