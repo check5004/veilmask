@@ -7,9 +7,16 @@ use std::path::{Path, PathBuf};
 use veilmask_core::UserConfig;
 use veilmask_core::ocr::{DEFAULT_PADDING_PERCENT, MAX_PADDING_PERCENT};
 
+/// 1: the margin starts at 0% instead of 25%.
+const DEFAULTS: u32 = 1;
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
+    /// Version of the defaults the file was written with. Files from before
+    /// this field existed count as 0.
+    #[serde(default)]
+    defaults: u32,
     /// Margin around automatic masks, in percent of the line height.
     pub mask_padding_percent: u32,
     /// Outline places that only other modes would hide.
@@ -19,6 +26,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Settings {
+            defaults: DEFAULTS,
             mask_padding_percent: DEFAULT_PADDING_PERCENT,
             show_hints: true,
         }
@@ -40,6 +48,12 @@ impl Settings {
             log::warn!("ignoring {}: {e}", path.display());
             Settings::default()
         });
+        // The file holds every value, also those never touched: an old 25%
+        // is the old default, not a choice.
+        if s.defaults < 1 && s.mask_padding_percent == 25 {
+            s.mask_padding_percent = DEFAULT_PADDING_PERCENT;
+        }
+        s.defaults = DEFAULTS;
         s.mask_padding_percent = s.mask_padding_percent.min(MAX_PADDING_PERCENT);
         s
     }
@@ -65,6 +79,7 @@ mod tests {
         let s = Settings {
             mask_padding_percent: 70,
             show_hints: false,
+            ..Default::default()
         };
         s.save(&path).unwrap();
         assert_eq!(Settings::load(&path), s);
@@ -75,6 +90,31 @@ mod tests {
         );
         std::fs::write(&path, "not toml at all [").unwrap();
         assert_eq!(Settings::load(&path), Settings::default());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+    #[test]
+    fn old_default_margin_is_replaced_but_choices_are_kept() {
+        let dir = std::env::temp_dir().join(format!("veilmask-margin-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("settings.toml");
+        let old = |p: u32| {
+            std::fs::write(
+                &path,
+                format!("mask_padding_percent = {p}\nshow_hints = false\n"),
+            )
+            .unwrap();
+            Settings::load(&path)
+        };
+        assert_eq!(old(25).mask_padding_percent, DEFAULT_PADDING_PERCENT);
+        assert!(!old(25).show_hints);
+        assert_eq!(old(40).mask_padding_percent, 40);
+        // 25% chosen in this version stays.
+        let s = Settings {
+            mask_padding_percent: 25,
+            ..Default::default()
+        };
+        s.save(&path).unwrap();
+        assert_eq!(Settings::load(&path), s);
         std::fs::remove_dir_all(&dir).ok();
     }
 }
