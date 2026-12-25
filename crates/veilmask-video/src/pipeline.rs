@@ -626,7 +626,6 @@ fn first_pass(
             } = st;
             report.seconds_analyze = t.elapsed().as_secs_f64() - seconds;
             report.seconds_render = seconds;
-            // Dropping the sender ends the thread.
             let leaks = match check {
                 Check::Here(mut c, busy) => {
                     let t = Instant::now();
@@ -635,7 +634,11 @@ fn first_pass(
                     report.seconds_render -= busy;
                     Some(c.leaks)
                 }
-                Check::Thread(_) | Check::Off => None,
+                Check::Thread(tx) => {
+                    drop(tx); // This ends the thread.
+                    None
+                }
+                Check::Off => None,
             };
             let t = Instant::now();
             writer.finish()?;
