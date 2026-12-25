@@ -5563,7 +5563,7 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 
 [[package]]
 name = "veilmask-app"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "arboard",
  "eframe",
@@ -5583,7 +5583,7 @@ dependencies = [
 
 [[package]]
 name = "veilmask-cli"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -5598,7 +5598,7 @@ dependencies = [
 
 [[package]]
 name = "veilmask-core"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "dirs",
  "image",
@@ -5613,7 +5613,7 @@ dependencies = [
 
 [[package]]
 name = "veilmask-live"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "image",
@@ -5629,7 +5629,7 @@ dependencies = [
 
 [[package]]
 name = "veilmask-ocr"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "dirs",
  "image",
@@ -5640,7 +5640,7 @@ dependencies = [
 
 [[package]]
 name = "veilmask-ppocr"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "image",
  "imageproc",
@@ -5652,7 +5652,7 @@ dependencies = [
 
 [[package]]
 name = "veilmask-video"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "image",
  "log",
@@ -5666,7 +5666,7 @@ dependencies = [
 
 [[package]]
 name = "veilmask-web"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "image",
  "serde",
